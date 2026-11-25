@@ -8,7 +8,7 @@ import { DM_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Toaster } from "sonner";
 import Footer from "@/components/layout/Footer";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
@@ -17,14 +17,22 @@ import ActiveSectionContextProvider from "@/context/ActiveSectionContextProvider
 import ThemeContextProvider from "@/context/ThemeContext";
 import { routing } from "@/i18n/routing";
 import { getRecentPostsInfo } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
 const dmSans = DM_Sans({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
-	title: "Behzat Bilgin Erdem | Frontend Developer",
-	description:
-		"Behzat Bilgin is a frontend developer based in Ankara, Turkey with +5 years of experience.",
-};
+export async function generateMetadata({
+	params,
+}: Readonly<{ params: Promise<{ locale: string }> }>): Promise<Metadata> {
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: "Metadata" });
+
+	return {
+		metadataBase: new URL(SITE_URL),
+		title: t("title"),
+		description: t("description"),
+	};
+}
 
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));

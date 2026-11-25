@@ -22,12 +22,7 @@ export default function Header({
 	const t = useTranslations("Navigation");
 	const [isOpen, setIsOpen] = useState(false);
 
-	const checkRecentPost = recentPostCount > 1 ? "s" : "";
-
-	const newContentLabel =
-		recentPostCount > 0
-			? `${recentPostCount} new blog post${checkRecentPost} available`
-			: "New content available";
+	const newContentLabel = t("newPosts", { count: recentPostCount });
 
 	return (
 		<header className="relative z-999">
@@ -46,7 +41,7 @@ export default function Header({
 					type="button"
 					className="flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-black/5 dark:text-gray-300 dark:hover:bg-white/10"
 					onClick={() => setIsOpen(!isOpen)}
-					aria-label="Toggle menu"
+					aria-label={t("toggleMenu")}
 				>
 					{isOpen ? <X size={24} /> : <Menu size={24} />}
 				</button>

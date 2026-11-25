@@ -5,29 +5,17 @@ export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
 }
 
-export const validateString = (value: unknown, maxLength: number) => {
-	if (!value || typeof value !== "string" || value.length > maxLength) {
-		return false;
-	}
-
-	return true;
-};
-
-export const getErrorMessage = (error: unknown) => {
-	let message: string;
-
-	if (error instanceof Error) {
-		message = error.message;
-	} else if (error && typeof error === "object" && "message" in error) {
-		message = String(error.message);
-	} else if (typeof error === "string") {
-		message = error;
-	} else {
-		message = "Something went wrong";
-	}
-
-	return message;
-};
+// Pinned to UTC so a post shows the same day on the build server and in the browser.
+export function formatPostDate(
+	publishDate: string,
+	locale: string,
+	options: Intl.DateTimeFormatOptions,
+) {
+	return new Date(publishDate).toLocaleDateString(locale === "tr" ? "tr-TR" : "en-US", {
+		...options,
+		timeZone: "UTC",
+	});
+}
 
 export function isNewContent(dateString: string | Date): boolean {
 	try {

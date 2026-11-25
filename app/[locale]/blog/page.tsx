@@ -7,6 +7,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getAllPosts } from "@/lib/blog";
+import { formatPostDate } from "@/lib/utils";
 
 type Props = {
 	params: Promise<{ locale: string }>;
@@ -58,14 +59,11 @@ export default async function BlogPage(props: Readonly<Props>) {
 							<div className="flex flex-1 flex-col p-6 sm:p-8">
 								<div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
 									<time dateTime={post.publishDate}>
-										{new Date(post.publishDate).toLocaleDateString(
-											locale === "tr" ? "tr-TR" : "en-US",
-											{
-												month: "short",
-												day: "numeric",
-												year: "numeric",
-											},
-										)}
+										{formatPostDate(post.publishDate, locale, {
+											month: "short",
+											day: "numeric",
+											year: "numeric",
+										})}
 									</time>
 									<span>&bull;</span>
 									<span>

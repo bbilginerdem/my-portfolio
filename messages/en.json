@@ -1,4 +1,8 @@
 {
+	"Metadata": {
+		"title": "Behzat Bilgin Erdem | Frontend Developer",
+		"description": "Behzat Bilgin is a frontend developer based in Ankara, Turkey with +5 years of experience."
+	},
 	"Blog": {
 		"title": "My Blog",
 		"description": "Sharing my thoughts on frontend development, mobile apps, and more.",
@@ -6,14 +10,40 @@
 		"backToBlogs": "Back to all blogs",
 		"published": "Published",
 		"readTime": "Read Time",
-		"minRead": "min read"
+		"minRead": "min read",
+		"latest": "Latest Blogs",
+		"viewAll": "View All Blogs",
+		"postNotFound": "Post Not Found"
 	},
 	"Navigation": {
 		"Home": "Home",
 		"Projects": "Projects",
 		"Skills": "Skills",
 		"Contact": "Contact",
-		"Blog": "Blog"
+		"Blog": "Blog",
+		"toggleMenu": "Toggle menu",
+		"newPosts": "{count, plural, =0 {New content available} one {# new blog post available} other {# new blog posts available}}"
+	},
+	"Share": {
+		"button": "Share Post",
+		"sharing": "Sharing...",
+		"inProgress": "Sharing in progress",
+		"ariaLabel": "Share post: {title}",
+		"ariaLabelFallback": "Share this post",
+		"defaultTitle": "Check out this post",
+		"successShared": "Shared successfully.",
+		"successCopied": "Link copied to clipboard.",
+		"errorFallback": "Please copy the link manually.",
+		"manualTitle": "Copy Link Manually",
+		"manualBody": "Your browser does not support automatic sharing or copying. Please select and copy the link below:",
+		"manualCopy": "Copy",
+		"manualCopyAria": "Copy to clipboard",
+		"manualClose": "Understood"
+	},
+	"NotFound": {
+		"title": "Page Not Found",
+		"description": "Sorry, we couldn't find the page you're looking for.",
+		"backHome": "Go back home"
 	},
 	"Intro": {
 		"greeting": "Hello, I'm Bilgin.",
@@ -22,6 +52,7 @@
 	},
 	"Projects": {
 		"title": "My Projects",
+		"openProject": "Visit {title}",
 		"NexArb": {
 			"title": "NexArb",
 			"description": "I am working as a frontend developer on this open source project for about 6 months and ongoing. Objective of the project is for users to be able to do transactions on solana using their wallet with ease."

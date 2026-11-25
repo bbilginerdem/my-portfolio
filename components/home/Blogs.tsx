@@ -1,10 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useLocale, useTranslations } from "next-intl";
 import PostTags from "@/components/blog/PostTags";
 import { Link } from "@/i18n/navigation";
 import { useSectionInView } from "@/lib/hooks";
 import type { BlogMetadata } from "@/lib/types";
+import { formatPostDate } from "@/lib/utils";
 import SectionHeader from "../ui/SectionHeader";
 
 interface BlogsProps {
@@ -13,10 +15,12 @@ interface BlogsProps {
 
 export default function Blogs({ posts }: Readonly<BlogsProps>) {
 	const { ref } = useSectionInView("Blog", 0.5);
+	const t = useTranslations("Blog");
+	const locale = useLocale();
 
 	return (
 		<section ref={ref} id="blog" className="mb-28 max-w-5xl scroll-mt-28 text-center sm:mb-40">
-			<SectionHeader mb="mb8">Latest Blogs</SectionHeader>
+			<SectionHeader mb="mb8">{t("latest")}</SectionHeader>
 			<div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
 				{posts.map((post, index) => (
 					<motion.div
@@ -33,14 +37,16 @@ export default function Blogs({ posts }: Readonly<BlogsProps>) {
 							<div className="flex flex-1 flex-col p-6 sm:p-8">
 								<div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
 									<time dateTime={post.publishDate}>
-										{new Date(post.publishDate).toLocaleDateString("en-US", {
+										{formatPostDate(post.publishDate, locale, {
 											month: "short",
 											day: "numeric",
 											year: "numeric",
 										})}
 									</time>
 									<span>&bull;</span>
-									<span>{post.readingTime} min read</span>
+									<span>
+										{post.readingTime} {t("minRead")}
+									</span>
 								</div>
 								<h3 className="mt-4 text-xl leading-tight font-bold transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
 									{post.title}
@@ -64,7 +70,7 @@ export default function Blogs({ posts }: Readonly<BlogsProps>) {
 					href="/blog"
 					className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-8 py-3.5 font-medium text-white transition-all hover:scale-105 hover:bg-gray-950 active:scale-95 dark:bg-white/10 dark:hover:bg-white/20"
 				>
-					View All Blogs
+					{t("viewAll")}
 				</Link>
 			</motion.div>
 		</section>

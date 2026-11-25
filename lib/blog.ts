@@ -5,24 +5,49 @@ import type { BlogMetadata } from "./types";
 
 const BLOG_DIRECTORY = path.resolve(process.cwd(), "content/blog");
 
+// Slugs come from the URL, so reject anything that could escape the blog directory.
+const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function resolvePost(slug: string, locale: string) {
+	const realSlug = slug.replace(/\.mdx$/, "");
+
+	if (!SAFE_SLUG.test(realSlug)) {
+		return null;
+	}
+
+	return { realSlug, filePath: path.resolve(BLOG_DIRECTORY, locale, `${realSlug}.mdx`) };
+}
+
+export async function postExists(slug: string, locale: string) {
+	const post = resolvePost(slug, locale);
+
+	if (!post) {
+		return false;
+	}
+
+	try {
+		await fs.access(post.filePath);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 export async function getPostBySlug(slug: string, locale = "en") {
 	try {
-		const realSlug = slug.replace(/\.mdx$/, "");
-		const filePath = path.resolve(BLOG_DIRECTORY, locale, `${realSlug}.mdx`);
+		const post = resolvePost(slug, locale);
 
-		try {
-			await fs.access(filePath);
-		} catch {
+		if (!post) {
 			return null;
 		}
 
-		const fileContent = await fs.readFile(filePath, "utf-8");
+		const fileContent = await fs.readFile(post.filePath, "utf-8");
 		const { data, content } = matter(fileContent);
 
 		return {
 			metadata: {
 				...data,
-				slug: realSlug,
+				slug: post.realSlug,
 			} as BlogMetadata,
 			content,
 		};

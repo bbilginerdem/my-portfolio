@@ -1,4 +1,8 @@
 {
+	"Metadata": {
+		"title": "Behzat Bilgin Erdem | Frontend Geliştirici",
+		"description": "Behzat Bilgin, Ankara'da yaşayan, +5 yıllık deneyime sahip bir frontend geliştiricisidir."
+	},
 	"Blog": {
 		"title": "Blog",
 		"description": "Frontend geliştirme, mobil uygulamalar ve daha fazlası hakkında yazılarım.",
@@ -6,14 +10,40 @@
 		"backToBlogs": "Tüm yazılara dön",
 		"published": "Yayınlanma",
 		"readTime": "Okuma Süresi",
-		"minRead": "dk okuma"
+		"minRead": "dk okuma",
+		"latest": "Son Yazılar",
+		"viewAll": "Tüm Yazıları Gör",
+		"postNotFound": "Yazı Bulunamadı"
 	},
 	"Navigation": {
 		"Home": "Ana Sayfa",
 		"Projects": "Projeler",
 		"Skills": "Yetenekler",
 		"Contact": "İletişim",
-		"Blog": "Blog"
+		"Blog": "Blog",
+		"toggleMenu": "Menüyü aç veya kapat",
+		"newPosts": "{count, plural, =0 {Yeni içerik var} other {# yeni blog yazısı yayınlandı}}"
+	},
+	"Share": {
+		"button": "Yazıyı Paylaş",
+		"sharing": "Paylaşılıyor...",
+		"inProgress": "Paylaşım sürüyor",
+		"ariaLabel": "Yazıyı paylaş: {title}",
+		"ariaLabelFallback": "Bu yazıyı paylaş",
+		"defaultTitle": "Bu yazıya göz atın",
+		"successShared": "Başarıyla paylaşıldı.",
+		"successCopied": "Bağlantı panoya kopyalandı.",
+		"errorFallback": "Lütfen bağlantıyı manuel olarak kopyalayın.",
+		"manualTitle": "Bağlantıyı Manuel Kopyalayın",
+		"manualBody": "Tarayıcınız otomatik paylaşımı veya kopyalamayı desteklemiyor. Lütfen aşağıdaki bağlantıyı seçip kopyalayın:",
+		"manualCopy": "Kopyala",
+		"manualCopyAria": "Panoya kopyala",
+		"manualClose": "Anladım"
+	},
+	"NotFound": {
+		"title": "Sayfa Bulunamadı",
+		"description": "Aradığınız sayfayı bulamadık.",
+		"backHome": "Ana sayfaya dön"
 	},
 	"Intro": {
 		"greeting": "Merhaba, ben Bilgin.",
@@ -22,6 +52,7 @@
 	},
 	"Projects": {
 		"title": "Projelerim",
+		"openProject": "{title} projesini ziyaret et",
 		"NexArb": {
 			"title": "NexArb",
 			"description": "Yaklaşık 6 aydır bu açık kaynaklı projede frontend geliştirici olarak çalışıyorum ve devam ediyorum. Projenin amacı, kullanıcıların cüzdanlarını kullanarak solana üzerinde kolaylıkla işlem yapabilmelerini sağlamaktır."

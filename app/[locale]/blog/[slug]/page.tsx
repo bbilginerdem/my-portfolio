@@ -6,11 +6,25 @@ import PostTags from "@/components/blog/PostTags";
 import ShareButton from "@/components/blog/ShareButton";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
-import { getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getPostBySlug, postExists } from "@/lib/blog";
+import { SITE_OWNER, SITE_URL } from "@/lib/site";
+import { formatPostDate } from "@/lib/utils";
 
 type Props = Readonly<{
 	params: Promise<{ slug: string; locale: string }>;
 }>;
+
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+	const paramsPerLocale = await Promise.all(
+		routing.locales.map(async (locale) =>
+			(await getAllPosts(locale)).map((post) => ({ locale, slug: post.slug })),
+		),
+	);
+
+	return paramsPerLocale.flat();
+}
 
 export async function generateMetadata({ params }: Props) {
 	const { slug, locale } = await params;
@@ -21,17 +35,36 @@ export async function generateMetadata({ params }: Props) {
 		};
 	}
 
+	const t = await getTranslations({ locale, namespace: "Blog" });
 	const post = await getPostBySlug(slug, locale);
 
 	if (!post) {
 		return {
-			title: "Post Not Found",
+			title: t("postNotFound"),
 		};
 	}
 
+	const path = `/blog/${slug}`;
+
+	const availableLocales = await Promise.all(
+		routing.locales.map(async (candidate) =>
+			candidate === locale || (await postExists(slug, candidate)) ? candidate : null,
+		),
+	);
+
+	const languages = Object.fromEntries(
+		availableLocales
+			.filter((candidate) => candidate !== null)
+			.map((candidate) => [candidate, `${SITE_URL}/${candidate}${path}`]),
+	);
+
 	return {
-		title: `${post.metadata.title} | Behzat Bilgin Erdem`,
+		title: `${post.metadata.title} | ${SITE_OWNER}`,
 		description: post.metadata.seo?.metaDescription || post.metadata.excerpt,
+		alternates: {
+			canonical: `${SITE_URL}/${locale}${path}`,
+			languages,
+		},
 	};
 }
 
@@ -73,14 +106,11 @@ export default async function BlogPostPage({ params }: Props) {
 								className="font-medium text-gray-900 dark:text-gray-200"
 								dateTime={post.metadata.publishDate}
 							>
-								{new Date(post.metadata.publishDate).toLocaleDateString(
-									locale === "tr" ? "tr-TR" : "en-US",
-									{
-										year: "numeric",
-										month: "long",
-										day: "numeric",
-									},
-								)}
+								{formatPostDate(post.metadata.publishDate, locale, {
+									year: "numeric",
+									month: "long",
+									day: "numeric",
+								})}
 							</time>
 						</div>
 						<div className="hidden h-8 w-px bg-black/10 sm:block dark:bg-white/10" />
@@ -104,7 +134,6 @@ export default async function BlogPostPage({ params }: Props) {
 				</header>
 
 				<div className="prose prose-slate dark:prose-invert prose-lg prose-img:rounded-2xl prose-pre:bg-transparent prose-pre:p-0 prose-headings:font-bold prose-a:text-blue-600 prose-code:text-blue-600 prose-headings:text-gray-900 prose-p:text-gray-600 prose-strong:text-gray-900 prose-p:leading-relaxed prose-headings:tracking-tight prose-a:no-underline prose-img:shadow-xl prose-code:before:content-none prose-code:after:content-none hover:prose-a:underline dark:prose-a:text-blue-400 dark:prose-code:text-blue-400 dark:prose-headings:text-white dark:prose-p:text-gray-300 dark:prose-strong:text-white max-w-none">
-					{/* @ts-ignore */}
 					<MDXRemote
 						source={post.content}
 						options={{
