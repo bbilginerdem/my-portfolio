@@ -1,0 +1,136 @@
+---
+title: "Ternary Bonsai 2.5 27B: 5,93 GB'lık Gerçek Bir Kodlama Ajanı"
+publishDate: "2026-11-25T10:15:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "PrismML'in yeni sürümü, 53,8 GB'lık bir modelin ajan tabanlı kodlama yeteneğinin %90'ını bir telefon oyunundan küçük bir dosyada koruyor. Ternary ağırlıklar ve Hadamard rotasyonu bunu nasıl başarıyor, hangi rakamlar gerçekten tutuyor ve kurulumda akşamınızı çöpe atacak tuzaklar neler?"
+readingTime: 9
+tags:
+  - Yapay Zeka
+  - Yerel LLM
+  - Kuantizasyon
+  - Ajanlar
+  - Açık Kaynak
+category: "Teknoloji"
+---
+
+# Ternary Bonsai 2.5 27B: 5,93 GB'lık Gerçek Bir Kodlama Ajanı
+
+PrismML, 24 Kasım 2026'da Ternary Bonsai 2.5 27B'yi Apache 2.0 lisansıyla yayınladı. Manşet rakamı söylemesi kolay, inanması zor cinsten: **53,8 GB'lık FP16 modelden türetilen 27,36 milyar parametre, 5,93 GB'lık bir dosyada.** Yani dokuzda biri — ve halihazırda sahip olduğunuz bir ekran kartının belleğine sığıyor.
+
+Asıl ilginç olan ise diğer rakam. Üç ajan tabanlı kodlama kıyaslamasında Bonsai 2.5, tam hassasiyetli skorun **%90'ını koruyor.** Önceki sürüm Bonsai 2'de bu oran %63'tü ve model tek bir DeepSWE görevi bile çözememişti. Bu iki sürüm arasında olan biten, buradaki asıl hikâye; çünkü bu bir sıkıştırma hikâyesi değil. *Hangi* yeteneklerin sıkıştırmaya dayandığının hikâyesi.
+
+## Ne Değişti, Ne Değişmedi
+
+Mimari kıpırdamadı. Bonsai 2.5, Qwen3.8-27B hibrit dikkat (hybrid-attention) tasarımını ve Bonsai 2'den gelen ternary ağırlık formatını koruyor. Parametre bütçesi şöyle dağılıyor: 64 bloktan oluşan 24,35B dil modeli, 27 blokluk 0,47B görme kulesi (vision tower) ve gömme/çıktı katmanı için 2,54B. Bağlam penceresi 262K token. Efektif hassasiyet ağırlık başına 1,76 bit.
+
+Değişen şey, uzun ve araç odaklı işlerdeki davranışı. PrismML bu sürümün uzun ufuklu görevleri hedeflediğini söylüyor ve kıyaslamalar bir ara sürüm için alışılmadık biçimde bunu doğruluyor:
+
+| Kıyaslama | Qwen3.8 27B (FP16) | Bonsai 2 27B | Bonsai 2.5 27B |
+| --- | --- | --- | --- |
+| SWE-bench Verified | 80,6 | 60,8 | **75,6** |
+| DeepSWE v1.1 | 30,1 | 0,0 | **27,0** |
+| Terminal-Bench 2.1 | 70,8 | 52,8 | **60,1** |
+| AppWorld | 93,2 | 51,2 | **90,5** |
+| τ²-Bench | 80,6 | — | **82,0** |
+| τ³-Bench | 72,8 | 69,1 | **73,9** |
+| BigCodeBench | 61,5 | 57,2 | **60,3** |
+| LiveCodeBench v6 | 87,6 | 83,8 | **83,0** |
+
+Listeyi baştan sona okuyunca bir örüntü ortaya çıkıyor. Kazanımlar, modelin *tekrar tekrar eyleme geçip kendini toparlaması* gereken kıyaslamalarda yoğunlaşmış: SWE-bench, DeepSWE, AppWorld ve τ-Bench ailesi. Modelin tek bir doğru çıktı üretmesi gereken yerlerde ise kazanım yok, hatta hafif bir gerileme var — LiveCodeBench 83,8'den 83,0'a düşmüş.
+
+Bu anlamlı bir takas ve bence doğru olanı. Ajan işi "doğru bir fonksiyon yaz" demek değildir. "On iki araç çağır, dört hata mesajı oku, planını iki kez revize et ve test paketi yeşil olduğunda dur" demektir. Tek atışlık kaliteyi, başkasının GPU'sundaki daha büyük bir model zaten iyi karşılıyor. Çok turlu güvenilirlik ise *yerel* bir ajanı çalıştırmaya değip değmeyeceğini belirleyen şey.
+
+Beş araç çağırma kıyaslamasının ortalamasında Bonsai 2.5, FP16'nın 77,7 puanına karşılık 77,2 alıyor. Bu "sıkıştırılmış bir model için yakın" demek değil. Bu, ayırt edilemez demek — ve PrismML'in karşılaştırdığı tüm geleneksel düşük bitli derlemeleri, kendisinden 1,7 kat büyük olanlar dâhil, geride bırakıyor.
+
+## Numara: Üç Değerli Ağırlıklar
+
+27B'lik bir modelin altı gigabaytın altına sığmasının nedeni, neredeyse her ağırlığın üç sayıdan biri olması.
+
+Ternary Bonsai, PrismML'in **Ternary g128** dediği formatı kullanıyor. Her ağırlık -1, 0 ve +1 kümesinden seçiliyor, yoğun trit'ler (dense trits) halinde paketleniyor ve 128 ağırlıktan oluşan gruplar içinde FP16 bir ölçek paylaşılıyor. Ağırlık başına iki trit artı paylaşılan ölçek, 1,76 bit ediyor.
+
+Üç değerli ağırlıklar yeni bir fikir değil ve tek başlarına yeterli de değil. Beklenen başarısızlık modu gayet açık: gerçek ağırlık dağılımlarında aykırı değerler (outlier) bulunur ve bir satırdaki birkaç çok büyük ağırlığın hepsi aynı ternary değere yuvarlanarak o satırın kodladığı yönü yok eder. Buradaki çözüm, anlaşılması asıl gereken kısım.
+
+Ternary atamasından önce her matris, **blok bazında dik (ortogonal) bir Hadamard rotasyonuyla dönüştürülüyor.** Hadamard rotasyonu enerjiyi bir blok içinde eşit şekilde yayıyor; bu da aykırı değerleri düzleştiriyor ve geriye kalan dağılımı üç seviyeli bir kuantizer için çok daha elverişli hale getiriyor. Rotasyon çevrimdışı olarak saklanan ağırlıkların içine katılıyor, dolayısıyla ne ekstra bit ne de ekstra ağırlık trafiği maliyeti doğuruyor. Çıkarım (inference) sırasında çalışma zamanı bunun karşılığı olan dönüşümü *aktivasyonlara* uyguluyor.
+
+Bu son ayrıntı sizi yakalayacak olan, o yüzden not edin: bu, rastgele bir çalışma zamanına teslim edebileceğiniz bir dosya formatı değil. Rotasyonun bir yerde geri alınması gerekiyor ve çalışma zamanı bundan haberdar değilse, sorunsuz yüklenen ama gürültü üreten bir model elde edersiniz.
+
+Sürüm, aynı ağırlıkların üç farklı paketlemesiyle geliyor:
+
+- **PTQ1_0** — 5,93 GB, yoğun trit'ler. Ölçülen her NVIDIA GPU'sunda en hızlı çözme (decode). PrismML'in llama.cpp çatallanmasını (fork) gerektirir.
+- **PQ2_0** — Apple Metal'de kıyaslama standardı ve MLX aktarımının kaynağı. Bu da yalnızca çatallanmış sürümde çalışır.
+- **Q2_0** — yaklaşık 7,91 GB, standart llama.cpp 2-bit tipi. Orijinal (stock) derlemelerde çalışır; Ollama veya LM Studio kullanıyorsanız istediğiniz bu.
+
+Ayrıca **çoklu token tahmini (MTP) taslak kafası** taşıyan `-mtp.gguf` varyantları var: sonraki birkaç token'ı tahmin eden ekstra bir katman; tam model bu tahminleri tek geçişte doğruluyor. NVIDIA GPU'larında bu, çözme hızında 1,5–1,8 kat kazanç sağlıyor. H200'de taslak kullanımı açık ve kapalı durumlar arasında ölçülen ortalama KL ıraksaması 5,2 × 10⁻⁵ — yani farklı bir metin değil, aynı metni daha hızlı alıyorsunuz. Ancak yeni kernel'lere de sahip değilseniz önişlemeyi (prefill) %9–23 yavaşlatıyor ki bu, çok okuyup az yazan bir ajanınız varsa önemli.
+
+## Çalıştırmak: Dört Tuzak
+
+Kurulum, model kartını okursanız basit; okumazsanız sefil. Özellikle dört nokta:
+
+**1. Orijinal llama.cpp için b11556 veya daha yenisi gerekiyor.** O sürüm, bu ağırlıkların ihtiyaç duyduğu Hadamard aktivasyon çalışma zamanını ekledi. Başarısızlık modu en kötü cinsten: **eski derlemeler Q2_0 dosyasını hiçbir uyarı vermeden yükler ve çöp üretir.** Bir saatinizi "model kötüymüş" diyerek geçirmeden önce `llama-cli --version` çalıştırın. Kendi llama.cpp'sini paketleyen her şey — masaüstü uygulamaları, sarmalayıcılar — b11556 ve sonrası bir motor gerektirir.
+
+**2. PTQ1_0 ve PQ2_0 orijinal llama.cpp'de hiç çalışmıyor.** Bunlar CUDA, Metal ve SYCL kernel'lerini taşıyan PrismML çatallanmasını istiyor. Q2_0 için Hadamard desteği upstream'e birleşmiş durumda, ama PTQ1_0 hâlâ inceleme aşamasında.
+
+**3. Token bütçenizi düşük tutmayın.** Sohbet şablonu varsayılan olarak `xhigh` akıl yürütme çabasında çalışıyor ve `low` desteklenmiyor — seçerseniz model yine `xhigh`'a yakın davranıyor. 256 token gibi bir sınır, üretimi herhangi bir cevap verilmeden önce düşüncenin ortasında kesiyor. `-n 16384` gibi bir değere ihtiyacınız var. İnsanların "model işe yarar hiçbir şey üretmiyor" demesinin en yaygın sebebi bu.
+
+**4. Küçük kartlarda sunucu yuvalarını sınırlayın.** Otomatik paralellikle sunucu, birleşik bir KV önbelleğini paylaşan dört yuvayla başlayabiliyor. RTX 3080 10 GB üzerinde bir topluluk raporunda toplam GPU bellek kullanımı yaklaşık 9,5 GB ölçülmüş; `-np 1` eklendikten sonra ise yaklaşık 7,8 GB.
+
+Çalışan bir çağrı şöyle görünüyor:
+
+```bash title="PrismML llama.cpp fork, NVIDIA GPU üzerinde PTQ1_0" {4-6}
+hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF \
+  Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --local-dir .
+
+./bin/llama-cli -m Ternary-Bonsai-2.5-27B-PTQ1_0.gguf \
+  -ngl 99 -fa on -c 32768 -n 16384 \
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 \
+  -p "Bu modülü dairesel import'u kaldıracak şekilde yeniden düzenle."
+```
+
+Örnekleme parametreleri modlar arasında değiştirilebilir değil. Düşünme modu sıcaklık 1.0, top_p 0.95, top_k 20, min_p 0 ve cezasız ayarlar istiyor. Instruct modu ise sıcaklık 0.7, top_p 0.80, top_k 20 ve 1.5 presence penalty istiyor. Ve `--min-p 0` değerini açıkça geçin; çünkü llama.cpp varsayılan olarak 0.05 kullanır ve bu, çıktı dağılımını sessizce değiştirir.
+
+Bunların hiçbirini düşünmek istemiyorsanız, Ollama Q2_0 dosyasıyla çalışıyor:
+
+```bash
+ollama run hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0
+```
+
+## Hız ve Asıl Ne İşe Yaradığı
+
+H200'de PTQ1_0 ile çözme hızı düz modda 189 token/s; önişleme rakamları ise şaşırtıcı olanlar — 3.000 token/s'e yakın. PrismML, H100'de MTP ile 291 token/s, RTX 4090'da 204 token/s üretim bildiriyor; her ikisinde de prompt işleme 3.000 token/s civarı veya üzerinde. Apple M5 Pro'da MLX derlemesi 348 token/s önişleme ve 21,7 token/s çözme yapıyor.
+
+Bu önişleme-çözme oranı, modelin özellikle ajanlar için ilgi çekici olmasının nedeni. **Ajan iş yükleri önişleme ağırlıklıdır.** Her araç sonucu, her dosya okuması, her test hatası prompt'a girer. Saniyede 3.000 token yutan ve 200 token üreten bir model, on iki turlu bir ajan döngüsünü, çıktı kalitesi ne kadar iyi olursa olsun yavaş önişlemeli bir modelin asla başaramayacağı kadar akıcı hissettirir.
+
+Rakamlardan çıkan kullanım alanları:
+
+- **Yerel kodlama ve terminal ajanları.** 8 GB VRAM'e sığan bir dosyadan SWE-bench 75,6 ve Terminal-Bench 60,1; tüm depoyu okumak için 262K bağlam hâlâ kullanılabilir.
+- **Araç çağırma ve müşteriye dönük ajanlar.** Arkasında bir veri merkezi modeli olmadan FP16 seviyesinde çok turlu araç kullanımı.
+- **Çevrimdışı ve cihaz üstü işler.** Apple Silicon ve Core Ultra dizüstüler çalıştırıyor; prompt'lar cihazı hiç terk etmiyor. Bu gerçek bir özellik, pazarlama değil — özel mülk koda yönlendirebileceğiniz bir ajan ile yönlendiremeyeceğiniz bir ajan arasındaki fark tam olarak bu.
+- **Tek GPU'lu ajan sunumu.** MTP kafasıyla H200 ve B200'de yaklaşık 300 token/s çözme.
+
+Bir telefon yolu da mevcut — Galaxy S26 Ultra'da tüm modeli Hexagon NPU üzerinde çalıştırmak ölçülmüş — ancak henüz yayınlanmamış bir düzeltmeye bağlı. Bunu yol haritası olarak görün, bu hafta sonu yapabileceğiniz bir şey olarak değil.
+
+## Dürüst Uyarılar
+
+Sıkıştırmanın hâlâ bir maliyeti var ve bunun nerede olduğunu adlandırmakta fayda var.
+
+**BFCL v4** üzerinde Bonsai 2.5, FP16'nın 3,6 puan gerisinde kalıyor ve geleneksel bir IQ2_S derlemesine 0,5 puan kaybediyor. Kendisinden küçük her şeyden kayıtsız şartsız üstün değil.
+
+**Genel yetenekte**, beş kategorinin ortalaması FP16'nın 84,3 puanına karşılık 82,1. İş yükünüz araç kullanımı değil de akıl yürütme, matematik veya uzun biçimli sentez ise, 48 GB tasarruf etmek için kabaca iki puan veriyorsunuz — zaten bir GPU'nuz varsa bu takas pekâlâ değmeyebilir.
+
+Ekosistem bağımlılığı da gerçek. En hızlı paketlemesi için belirli bir çatallanma, taşınabilir olanı için belirli bir upstream derleme numarasına ve çalışma zamanında eşleşen bir aktivasyon dönüşümüne ihtiyaç duyan bir format, düz bir Q4 GGUF'tan daha kırılgandır. Ağırlık başına 1,76 bitin bedeli bu. Q2_0 yolunun upstream'e birleşmiş olması gerçekten güven verici, ama PTQ1_0 ve PQ2_0 kernel'leri henüz orada değil.
+
+## Bu Sürüm Neden Önemli
+
+Düşük bitli modeller yeterince uzun süredir var; "küçük model dizüstünde çalışıyor" artık haber değil. Yeni olan, kaybın *biçimi*.
+
+Kuantizasyon tarihinin büyük bölümünde sıkıştırma, tam da ajanların en az hasar alması gereken yerde en sert vuruyordu: çok adımlı güvenilirlik. Tek bir kötü eylem uzun bir bölümü raydan çıkarır ve hatalar, tek atışlı üretimde olmadığı şekilde turlar boyunca birikir. Bonsai 2 bunun kanıtı: ajan kodlamada korunan %63, çözülen sıfır DeepSWE görevi. Böyle bir model sohbet botu olarak idare eder, ajan olarak işe yaramaz.
+
+Bonsai 2.5 bunu tersine çeviriyor. Araç çağırma konusunda tam hassasiyetle başa baş, iki τ-Bench varyantında onun üzerinde ve ajan kodlamada %90'da. Kaybettiği yetenek ise yerel kullanımda zaten en az ihtiyaç duyacağınız şey: ham tek atışlık kıyaslama gücü — ki onu bir API çağırarak çok daha iyi karşılarsınız.
+
+Bu, pratik sorunun değiştiği anlamına geliyor. Eskiden "yerel bir model, çekilecek zahmete değecek kadar iyi mi?" diye sorardık. 10 GB altındaki ajan biçimli işler için bu sorunun artık savunulabilir bir "evet" cevabı var. Daha sessiz olan devam sorusu ise şu: yetenekli bir kodlama ajanı zaten sahip olduğunuz bir dizüstünde, çevrimdışı, ücretsiz ve Apache 2.0 altında çalışıyorsa — onu geliştirdiğiniz her araca koymamanız için ne engel var?
+
+Büyük ölçüde hiçbir şey. Dikkat edilmesi gereken kısım tam olarak bu.
+
+---
+
+*Ağırlıklar, kıyaslamalar ve teknik rapor (whitepaper) [PrismML duyurusunda](https://prismml.com/news/bonsai-2-5-27b) ve [Hugging Face model kartında](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF). Burada aktarılan rakamlar PrismML'in kendi ölçümleri; aynı temel modelin geleneksel düşük bitli derlemelerine karşı, xhigh akıl yürütme çabasında düşünme modunda ölçülmüş — ki bu doğru karşılaştırma, ama yine de bir üretici karşılaştırması. Taahhüt vermeden önce kendi iş yükünüzde doğrulayın.*

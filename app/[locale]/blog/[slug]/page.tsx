@@ -2,6 +2,7 @@ import rehypeShiki from "@shikijs/rehype";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import PostTags from "@/components/blog/PostTags";
 import ShareButton from "@/components/blog/ShareButton";
 import { Link } from "@/i18n/navigation";
@@ -133,11 +134,12 @@ export default async function BlogPostPage({ params }: Props) {
 					</div>
 				</header>
 
-				<div className="prose prose-slate dark:prose-invert prose-lg prose-img:rounded-2xl prose-pre:bg-transparent prose-pre:p-0 prose-headings:font-bold prose-a:text-blue-600 prose-code:text-blue-600 prose-headings:text-gray-900 prose-p:text-gray-600 prose-strong:text-gray-900 prose-p:leading-relaxed prose-headings:tracking-tight prose-a:no-underline prose-img:shadow-xl prose-code:before:content-none prose-code:after:content-none hover:prose-a:underline dark:prose-a:text-blue-400 dark:prose-code:text-blue-400 dark:prose-headings:text-white dark:prose-p:text-gray-300 dark:prose-strong:text-white max-w-none">
+				<div className="prose prose-slate dark:prose-invert prose-lg prose-img:rounded-2xl prose-pre:bg-transparent prose-pre:p-0 prose-headings:font-bold prose-a:text-blue-600 prose-code:text-blue-600 prose-headings:text-gray-900 prose-p:text-gray-600 prose-strong:text-gray-900 prose-p:leading-relaxed prose-headings:tracking-tight prose-a:no-underline prose-img:shadow-xl prose-code:before:content-none prose-code:after:content-none prose-table:block prose-table:w-full prose-table:overflow-x-auto hover:prose-a:underline dark:prose-a:text-blue-400 dark:prose-code:text-blue-400 dark:prose-headings:text-white dark:prose-p:text-gray-300 dark:prose-strong:text-white max-w-none">
 					<MDXRemote
 						source={post.content}
 						options={{
 							mdxOptions: {
+								remarkPlugins: [remarkGfm],
 								rehypePlugins: [[rehypeShiki, { theme: "github-dark-dimmed" }]],
 							},
 						}}
