@@ -84,27 +84,35 @@ export default async function BlogPostPage({ params }: Props) {
 	}
 
 	return (
-		<main className="relative flex flex-col items-center px-4 py-20">
-			<article className="glass-container relative mb-28 w-full max-w-5xl overflow-hidden rounded-3xl p-8 text-left shadow-2xl backdrop-blur-xl sm:p-14 dark:bg-black/20">
-				<Link
-					href="/blog"
-					className="group mb-12 flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-gray-900 dark:hover:text-white"
-				>
-					<span className="transition-transform group-hover:-translate-x-1">&larr;</span>{" "}
-					{t("backToBlogs")}
-				</Link>
-				<header className="mb-12 text-pretty">
+		<main className="relative px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+			<article className="mx-auto w-full max-w-4xl">
+				<div className="mx-auto mb-10 w-full max-w-3xl">
+					<Link
+						href="/blog"
+						className="group inline-flex items-center gap-2 rounded text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:hover:text-white"
+					>
+						<span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">
+							&larr;
+						</span>
+						{t("backToBlogs")}
+					</Link>
+				</div>
+
+				<header className="mx-auto mb-14 w-full max-w-3xl">
 					<PostTags tags={post.metadata.tags} variant="header" maxVisible={5} />
-					<h1 className="mb-8 text-4xl leading-[1.1] font-extrabold tracking-tight text-gray-900 sm:text-6xl dark:text-white">
+					<h1 className="text-4xl leading-[1.08] font-bold tracking-[-0.035em] text-balance text-gray-950 sm:text-5xl dark:text-white">
 						{post.metadata.title}
 					</h1>
-					<div className="flex items-center gap-4 border-y border-black/5 py-6 text-sm text-gray-500 dark:border-white/5">
+					<p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-gray-600 sm:text-xl dark:text-gray-400">
+						{post.metadata.excerpt}
+					</p>
+					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 border-y border-black/10 py-5 text-sm dark:border-white/10">
 						<div className="flex flex-col">
-							<span className="mb-0.5 text-xs font-semibold tracking-tighter text-gray-400 uppercase dark:text-gray-500">
+							<span className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
 								{t("published")}
 							</span>
 							<time
-								className="font-medium text-gray-900 dark:text-gray-200"
+								className="mt-1 font-medium text-gray-900 dark:text-gray-200"
 								dateTime={post.metadata.publishDate}
 							>
 								{formatPostDate(post.metadata.publishDate, locale, {
@@ -114,17 +122,20 @@ export default async function BlogPostPage({ params }: Props) {
 								})}
 							</time>
 						</div>
-						<div className="hidden h-8 w-px bg-black/10 sm:block dark:bg-white/10" />
+						<div className="hidden h-9 w-px bg-black/10 sm:block dark:bg-white/10" />
 						<div className="flex flex-col">
-							<span className="mb-0.5 text-xs font-semibold tracking-tighter text-gray-400 uppercase dark:text-gray-500">
+							<span className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
 								{t("readTime")}
 							</span>
-							<span className="font-medium text-gray-900 dark:text-gray-200">
+							<span className="mt-1 font-medium text-gray-900 dark:text-gray-200">
 								{post.metadata.readingTime} {t("minRead")}
 							</span>
 						</div>
-						<div className="ml-auto flex items-center gap-3">
-							<div className="flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-tr from-blue-500 to-purple-500 text-[10px] font-bold text-white">
+						<div className="flex items-center gap-3 sm:ml-auto">
+							<div
+								aria-hidden="true"
+								className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-tr from-blue-500 to-purple-500 text-xs font-bold text-white"
+							>
 								BE
 							</div>
 							<span className="hidden font-semibold text-gray-900 sm:inline dark:text-gray-200">
@@ -134,9 +145,10 @@ export default async function BlogPostPage({ params }: Props) {
 					</div>
 				</header>
 
-				<div className="prose prose-slate dark:prose-invert prose-lg prose-img:rounded-2xl prose-pre:bg-transparent prose-pre:p-0 prose-headings:font-bold prose-a:text-blue-600 prose-code:text-blue-600 prose-headings:text-gray-900 prose-p:text-gray-600 prose-strong:text-gray-900 prose-p:leading-relaxed prose-headings:tracking-tight prose-a:no-underline prose-img:shadow-xl prose-code:before:content-none prose-code:after:content-none prose-table:block prose-table:w-full prose-table:overflow-x-auto hover:prose-a:underline dark:prose-a:text-blue-400 dark:prose-code:text-blue-400 dark:prose-headings:text-white dark:prose-p:text-gray-300 dark:prose-strong:text-white max-w-none">
+				<div className="blog-content prose prose-slate dark:prose-invert prose-headings:font-sans prose-table:block prose-table:w-full prose-table:overflow-x-auto mx-auto max-w-[68ch]">
 					<MDXRemote
 						source={post.content}
+						components={{ h1: () => null }}
 						options={{
 							mdxOptions: {
 								remarkPlugins: [remarkGfm],
@@ -146,10 +158,10 @@ export default async function BlogPostPage({ params }: Props) {
 					/>
 				</div>
 
-				<div className="mt-20 flex items-center justify-between border-t border-black/5 pt-10 dark:border-white/5">
+				<footer className="mx-auto mt-16 flex w-full max-w-3xl flex-wrap items-center justify-between gap-6 border-t border-black/10 pt-8 dark:border-white/10">
 					<PostTags tags={post.metadata.tags} variant="footer" maxVisible={5} />
 					<ShareButton title={post.metadata.title} />
-				</div>
+				</footer>
 			</article>
 		</main>
 	);

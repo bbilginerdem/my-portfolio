@@ -4,7 +4,7 @@ import NextProgressBar from "@/components/ui/NextProgressBar";
 import "@/app/globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
-import { DM_Sans } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -19,7 +19,15 @@ import { routing } from "@/i18n/routing";
 import { getRecentPostsInfo } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-const dmSans = DM_Sans({ subsets: ["latin"] });
+const dmSans = DM_Sans({
+	subsets: ["latin", "latin-ext"],
+	variable: "--font-dm-sans",
+});
+
+const newsreader = Newsreader({
+	subsets: ["latin", "latin-ext"],
+	variable: "--font-newsreader",
+});
 
 export async function generateMetadata({
 	params,
@@ -55,10 +63,12 @@ export default async function RootLayout({
 	const messages = await getMessages();
 
 	return (
-		<html lang={locale} className="scroll-smooth!" data-scroll-behavior="smooth">
-			<body
-				className={`${dmSans.className} relative bg-gray-50 pt-28 text-gray-950 sm:pt-36 dark:bg-gray-900 dark:text-gray-50/90`}
-			>
+		<html
+			lang={locale}
+			className={`${dmSans.variable} ${newsreader.variable} scroll-smooth!`}
+			data-scroll-behavior="smooth"
+		>
+			<body className="relative bg-gray-50 pt-28 font-sans text-gray-950 sm:pt-36 dark:bg-gray-900 dark:text-gray-50/90">
 				<div className="absolute -top-24 right-44 -z-10 h-125 w-125 rounded-full bg-[#fbe2e3] blur-[10rem] sm:w-275 dark:bg-[#946263]" />
 				<div className="absolute -top-4 -left-140 -z-10 h-200 w-125 rounded-full bg-[#dbd7fb] blur-[10rem] sm:w-275 md:-left-132 lg:-left-112 xl:-left-60 2xl:-left-20 dark:bg-[#676394]" />
 				<NextIntlClientProvider messages={messages}>
