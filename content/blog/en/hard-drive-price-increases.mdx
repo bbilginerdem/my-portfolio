@@ -1,0 +1,126 @@
+---
+title: "Why Hard Drives Got Expensive Again—and What the New AI Storage Research Really Shows"
+publishDate: "2026-11-27T09:00:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "HDD prices rose across retail samples while cloud buyers locked up nearline supply. A new WD-sponsored IDC survey explains why AI keeps data around—but it is not proof of what caused the price spike."
+readingTime: 9
+tags:
+  - AI
+  - Storage
+  - Hardware
+  - Data Centers
+  - Research
+category: "Technology"
+---
+
+# Why Hard Drives Got Expensive Again—and What the New AI Storage Research Really Shows
+
+For years, the hard drive was the unglamorous escape hatch from expensive storage. Need another backup, a bigger media library, or a few more terabytes for a home lab? Buy an HDD. Capacity was predictable, prices generally improved, and the technology was mature enough to disappear into the background.
+
+By late 2026, that escape hatch had acquired a lock. Large HDDs became harder to find, discounts thinned out, and the price of a terabyte began moving in the wrong direction. The frustrating part is that the explanation is often reduced to one word: AI. That is directionally right and analytically lazy.
+
+The short version is more specific: **persistent AI-related data growth met an HDD industry already running close to capacity, while long-term cloud contracts redirected supply and pricing power away from retail buyers.** Newly published IDC research strengthens the demand-side case. It does not establish how much of the price increase AI caused.
+
+## The Price Increase Is Real, but No Single Number Tells the Story
+
+There is no universal November 2026 HDD price index, so the honest approach is to compare dated snapshots rather than pretend they measure exactly the same thing.
+
+| Snapshot | Window and sample | Reported change |
+| --- | --- | --- |
+| [ComputerBase analysis reported by Tom's Hardware](https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim) | September 2025 to January 2026; 12 mainstream European drive models | **+46% average**, ranging from +23% to +66% |
+| [eRacks street-price tracking](https://blog.eracks.com/2026/09/hard-drive-price-per-tb-tracking-2026-08/) | March to August 2026; lowest observed US retail price per terabyte across six drive lines | **+15% to +92%**; desktop +92%, NAS +55% to +66%, enterprise +15% to +48% |
+
+These are different markets, time windows, products, and methods. ComputerBase tracks listed prices for a selected set of popular drives; eRacks records the lowest price per terabyte it finds each month, and eRacks is itself a storage seller. They should not be averaged together. Together, however, they show that this was not one suspicious marketplace listing or one unlucky model.
+
+Enterprise pricing had also been moving before the retail spike became obvious. Digitimes figures cited by [Tom's Hardware in December 2025](https://www.tomshardware.com/pc-components/hdds/hdd-prices-spike-as-ai-infrastructure-and-chinas-pc-push-collide-hard-drives-record-biggest-price-increase-in-eight-quarters-suppliers-warn-pressure-will-continue) put HDD contract prices up roughly 4% quarter over quarter in Q4 2025, the largest increase in eight quarters.
+
+## AI Stores Much More Than Model Weights
+
+Training datasets get the attention, but the storage footprint of an AI system is the entire data lifecycle around the model:
+
+- training corpora and checkpoints;
+- inference outputs and application logs;
+- synthetic data and evaluation artifacts;
+- embeddings and retrieval indexes;
+- historical data pulled back into retrieval-augmented generation, or RAG;
+- backups and retained versions of all of the above.
+
+The last two are easy to underestimate. AI does not only create new bytes. It can make old bytes worth keeping, worth copying, and worth making available again. A model training run may finish. The data it generated does not necessarily leave.
+
+That is the subject of the September 2026 IDC white paper [*Built for Scale: The Enduring Role of HDDs in the AI Era*](https://www.westerndigital.com/resources/white-paper/idc-hdds-ai-era). The study was **sponsored by Western Digital** and surveyed 763 IT and business decision-makers at manager level or above, all with direct responsibility for AI infrastructure or storage decisions across seven countries. IDC also interviewed three senior storage-industry leaders.
+
+Among organizations in the survey:
+
+- **94.7%** said they were storing more data because of AI and generative AI over the previous 12 months; **61%** reported AI-related growth of at least 25%.
+- **74.3%** said AI and generative AI had caused them to retain data longer.
+- **75.9%** reported bringing increasing volumes of archived cold-tier data back online for AI workloads.
+- **96%** expected to need faster archive retrieval to support inference and RAG.
+- **74.6%** of enterprise data was reported to reside in warm, cool, or cold tiers, and **98.2%** considered total cost of ownership per terabyte important or very important.
+
+The important word is *compounding*. Inference can create data that becomes tomorrow's training input. Longer retention turns a temporary archive into a continuing capacity commitment. Retrieval makes formerly dormant data active again. None of that requires every workload to move onto an HDD; it requires the storage system to hold an expanding amount of data somewhere.
+
+## Why More Demand Became a Price Problem
+
+Demand alone does not explain a price spike. The supply side has to be unable to respond quickly—and HDD supply is unusually good at not responding quickly.
+
+High-capacity drives depend on precision magnetic media, specialized read/write heads, controllers, and high manufacturing yields. Those components and processes cannot be scaled up as casually as deploying another server. TrendForce reported in September 2025 that nearline HDD lead times had stretched from a few weeks to more than 52 weeks, with manufacturers having expanded capacity too cautiously for the surge in demand.
+
+There is also an inventory history here. After years of pricing pressure and industry consolidation, manufacturers had limited appetite for aggressive speculative expansion. Full utilization sounds healthy for a supplier, but it means there is little spare production waiting for the next demand shock.
+
+Then long-term agreements changed who got the available output. In July 2026, Seagate CEO Dave Mosley said that, based on existing agreements, [the vast majority of its nearline exabytes were allocated into calendar 2028](https://www.tomshardware.com/pc-components/hdds/seagate-to-start-qualifying-record-setting-50tb-hdds-in-2027-most-drives-are-sold-out-through-2028). Those agreements cover not just volume, but product configuration and prices.
+
+Western Digital gave a similar picture earlier in 2026. Its CEO said the company was [pretty much sold out for the calendar year](https://www.tomshardware.com/pc-components/hdds/western-digital-is-already-sold-out-of-hard-drives-for-all-of-2026-chief-says-some-long-term-agreements-for-2027-and-2028-already-in-place), backed by firm purchase orders from its top seven customers and long-term agreements extending into 2027 and 2028. The same report put cloud at 89% of revenue versus 5% for consumer products.
+
+That does not mean consumer drives vanished. It means the largest buyers had already committed to future exabytes, and retail buyers were competing for a much less predictable remainder.
+
+Component costs added another layer. HDDs use DRAM for cache and have their own controllers and electronics, so elevated memory prices can raise the bill of materials. But memory costs are a contributing factor, not a complete explanation for a market-wide repricing.
+
+## Why Your NAS Drive Paid for a Cloud Contract
+
+Consumer and enterprise HDDs are not identical products, but they share manufacturing capacity, component suppliers, engineering investments, and many of the same high-capacity technologies. When nearline demand absorbs output, smaller buyers inherit tighter allocation and higher prices.
+
+The eRacks snapshot makes that distribution visible. Between March and August 2026, its lowest tracked desktop price per terabyte rose 92%, NAS lines rose 55% to 66%, and the enterprise lines in its sample rose a smaller 15% to 48%. Those enterprise lines are not immune to repricing; many already had supply agreements behind them.
+
+AI was not the only demand source, either. The December 2025 reporting also cited renewed Chinese PC HDD demand alongside US data-center expansion. The useful conclusion is not "AI explains every terabyte." It is that several sources of demand arrived while supply was already tight, and cloud-scale commitments determined who could still buy with confidence.
+
+## Why SSDs Do Not Reset Prices Overnight
+
+The obvious counterargument is to replace spinning disks with SSDs. For some workloads, that is exactly what organizations should do. For bulk cold storage, it is not an instant economic reset.
+
+TrendForce notes that QLC enterprise SSDs can use roughly 30% less power than comparable nearline HDDs, which matters at data-center scale. But large-scale substitution still faces acquisition cost, limited high-capacity NAND supply, software compatibility, and data-management changes. An SSD can be faster and more power-efficient while remaining much more expensive per stored terabyte.
+
+The AI storage system is therefore becoming more tiered, not simply all-flash: fast flash for active data and high-capacity disk for the much larger cold and warm bulk. That is also why the IDC survey's finding on cost per terabyte matters more than a generic endorsement of one medium.
+
+## What the New Research Proves—and What It Does Not
+
+The IDC paper is useful because it measures organizational behavior on the demand side. It is not a causal pricing study, and the distinction matters.
+
+First, it was published after prices had already begun rising. It can help explain why pressure might persist, but it cannot explain the timing of an earlier price increase.
+
+Second, the sample consists of people responsible for AI infrastructure or storage decisions. That is the right audience for understanding AI-heavy deployments, but it is not a representative poll of every business, including organizations that have not adopted AI.
+
+Third, the findings are self-reported. The study does not provide a control group that separates AI-related growth from broader cloud expansion, digitalization, logging, backup practices, or economic activity.
+
+Fourth, Western Digital sponsored the research. Sponsorship does not make the survey invalid, but it is a material conflict to disclose when an HDD vendor's product category is central to the framing.
+
+Most importantly, the published findings do not provide a model that allocates the price increase among AI demand, PC demand, manufacturing costs, inventory behavior, supplier pricing strategy, and long-term contracting. Read it as evidence for a demand mechanism—not as a verdict on why a particular drive costs what it costs today.
+
+## What Would Actually Bring Prices Down
+
+Relief requires more than an announcement. Several things would help:
+
+- **Qualified capacity:** more media and head production, better yields, and reliable ramps of higher-capacity platforms.
+- **Faster technology adoption:** technologies such as HAMR can increase terabytes per disk, although qualification and volume ramps take time. Seagate expects 50 TB-class drives to begin qualification in late 2027, with shipments in 2028.
+- **Less supply lock-in:** output becoming available beyond existing multi-year allocations would give smaller buyers more room.
+- **Slower storage growth or smarter retention:** deleting what has no value, deduplicating, and applying lifecycle policies can reduce the capacity added.
+- **Cheaper alternatives:** materially better SSD economics and software support could shift some warm or cold workloads away from HDDs.
+
+None of those has a clean on/off date. Higher capacity per drive also does not automatically translate into lower retail prices when suppliers can sell every exabyte they produce.
+
+For buyers, the least dramatic advice is still the most reliable: compare **price per terabyte**, buy the capacity you actually need, leave room to expand, and avoid paying today's shortage premium for data that will not exist for three years.
+
+AI did not make spinning disks obsolete. It made their scarcity visible. The new research helps explain why the data keeps arriving; manufacturing constraints and supply contracts explain why your drive got expensive.
+
+---
+
+*Primary research: [IDC, Built for Scale: The Enduring Role of HDDs in the AI Era](https://www.westerndigital.com/resources/white-paper/idc-hdds-ai-era), document US54789026, September 2026, sponsored by Western Digital. Market context: [Tom's Hardware retail tracking](https://www.tomshardware.com/pc-components/hdds/hard-drive-prices-have-surged-by-an-average-of-46-percent-since-september-iconic-24tb-seagate-barracuda-now-usd500-as-ai-claims-another-victim), [eRacks price-per-terabyte tracking](https://blog.eracks.com/2026/09/hard-drive-price-per-tb-tracking-2026-08/), [Tom's Hardware on Q4 2025 contract pricing](https://www.tomshardware.com/pc-components/hdds/hdd-prices-spike-as-ai-infrastructure-and-chinas-pc-push-collide-hard-drives-record-biggest-price-increase-in-eight-quarters-suppliers-warn-pressure-will-continue), [Western Digital's 2026 allocation](https://www.tomshardware.com/pc-components/hdds/western-digital-is-already-sold-out-of-hard-drives-for-all-of-2026-chief-says-some-long-term-agreements-for-2027-and-2028-already-in-place), [Seagate's nearline commitments](https://www.tomshardware.com/pc-components/hdds/seagate-to-start-qualifying-record-setting-50tb-hdds-in-2027-most-drives-are-sold-out-through-2028), and [TrendForce on nearline lead times and SSD substitution](https://www.trendforce.com/presscenter/news/20250915-12714.html). Price snapshots use different dated samples; none is a universal current retail index.*
