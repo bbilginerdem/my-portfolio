@@ -28,10 +28,10 @@ function ExpandButton({ isExpanded, onToggle, variant }: Readonly<ExpandButtonPr
 			"bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 p-1";
 	} else if (isFooter) {
 		containerClasses =
-			"bg-black/5 text-gray-500 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 px-2.5 py-1.5";
+			"bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10 px-2.5 py-1.5";
 	} else {
 		containerClasses =
-			"bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 dark:text-blue-400 dark:hover:bg-blue-500/20 p-1";
+			"bg-blue-500/10 text-blue-800 hover:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/20 p-1";
 	}
 
 	const iconClasses = isCard ? "h-3 w-3" : "h-3.5 w-3.5";
@@ -48,7 +48,7 @@ function ExpandButton({ isExpanded, onToggle, variant }: Readonly<ExpandButtonPr
 		<button
 			type="button"
 			onClick={handleClick}
-			className={`inline-flex cursor-pointer items-center justify-center rounded-full transition-colors ${containerClasses}`}
+			className={`inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full transition-colors ${containerClasses}`}
 			aria-label={isExpanded ? "Collapse tags" : "Expand tags"}
 			title={isExpanded ? "Collapse tags" : "Expand tags"}
 		>
@@ -70,7 +70,7 @@ function TagLink({ tag, variant }: Readonly<{ tag: string; variant: PostTagVaria
 		return (
 			<Link
 				href={`/blog?tag=${tag}`}
-				className="rounded-full bg-blue-500/10 px-3 py-1 text-[10px] font-bold tracking-widest text-blue-600 uppercase transition-colors hover:bg-blue-500/20 dark:text-blue-400 dark:hover:bg-blue-500/20"
+				className="rounded-full bg-blue-500/10 px-3 py-1 text-[10px] font-bold tracking-widest text-blue-800 uppercase transition-colors hover:bg-blue-500/20 dark:text-blue-300 dark:hover:bg-blue-500/20"
 			>
 				{tag}
 			</Link>
@@ -80,7 +80,7 @@ function TagLink({ tag, variant }: Readonly<{ tag: string; variant: PostTagVaria
 	return (
 		<Link
 			href={`/blog?tag=${tag}`}
-			className="rounded-full bg-black/5 px-4 py-2 text-xs font-semibold text-gray-500 transition-colors hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10"
+			className="rounded-full bg-black/5 px-4 py-2 text-xs font-semibold text-gray-600 transition-colors hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10"
 		>
 			#{tag}
 		</Link>

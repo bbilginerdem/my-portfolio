@@ -32,10 +32,11 @@ function Intro() {
 					<Image
 						src={profilePic}
 						alt="Profile Pictures"
-						quality="95"
+						quality={75}
 						priority={true}
 						width={160}
 						height={160}
+						sizes="160px"
 						className="rounded-full border-[0.35rem] border-white object-contain shadow-xl"
 					/>
 					<motion.span
@@ -56,7 +57,7 @@ function Intro() {
 
 			<motion.h1
 				className="mt-4 mb-10 px-4 text-xl leading-normal! font-medium sm:text-3xl"
-				initial={{ opacity: 0, y: 100 }}
+				initial={false}
 				animate={{ opacity: 1, y: 0 }}
 			>
 				{t.rich("greeting", {
@@ -72,7 +73,7 @@ function Intro() {
 
 			<motion.div
 				className="flex flex-col items-center justify-center gap-4 px-4 text-base font-medium sm:flex-row"
-				initial={{ opacity: 0, y: 100 }}
+				initial={false}
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ delay: 0.1 }}
 			>

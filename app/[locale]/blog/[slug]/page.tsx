@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
 				<div className="mx-auto mb-10 w-full max-w-3xl">
 					<Link
 						href="/blog"
-						className="group inline-flex items-center gap-2 rounded text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:hover:text-white"
+						className="group inline-flex items-center gap-2 rounded text-sm font-medium text-gray-700 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-gray-300 dark:hover:text-white"
 					>
 						<span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">
 							&larr;
