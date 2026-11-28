@@ -24,23 +24,23 @@ function Project({ title, tags, imageUrl, link }: ProjectProps) {
 		<motion.div
 			ref={ref}
 			style={{ scale: scaleProgress, opacity: opacityProgress }}
-			className="group relative mb-3 last:mb-0 sm:mb-8"
+			className="group relative mb-2 last:mb-0 sm:mb-4"
 		>
 			<a
 				href={link}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="relative block max-w-2xl overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition hover:bg-gray-200 sm:h-80 sm:pr-8 sm:group-even:pl-8 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+				className="relative block max-w-2xl overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition hover:bg-gray-200 sm:h-72 sm:pr-8 sm:group-even:pl-8 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
 			>
-				<div className="flex h-full flex-col px-5 py-4 pb-7 sm:max-w-[50%] sm:pt-10 sm:pr-2 sm:pl-10 sm:group-even:ml-72">
+				<div className="flex h-full flex-col px-4 py-3 pb-5 sm:max-w-[50%] sm:pt-6 sm:pr-2 sm:pl-6 sm:group-even:ml-72">
 					<h3 className="text-lg font-semibold sm:text-xl">{title}</h3>
-					<p className="mt-2 leading-relaxed text-gray-950 dark:text-white/90">
+					<p className="mt-1.5 leading-normal text-gray-950 dark:text-white/90">
 						{t(`${title}.description`)}
 					</p>
-					<ul className="mt-4 flex flex-wrap gap-2 sm:mt-auto">
+					<ul className="mt-3 flex flex-wrap gap-2 sm:mt-auto">
 						{tags.map((tag) => (
 							<li
-								className="rounded-full bg-black px-3 py-1 text-[0.7rem] tracking-wider text-white uppercase dark:text-white"
+								className="rounded-full bg-black px-3 py-0.5 text-[0.7rem] tracking-wider text-white uppercase dark:text-white"
 								key={tag}
 							>
 								{tag}
@@ -53,7 +53,7 @@ function Project({ title, tags, imageUrl, link }: ProjectProps) {
 					alt={title}
 					quality={75}
 					sizes="(min-width: 640px) 452px, 1px"
-					className="absolute top-8 -right-40 hidden w-113 rounded-t-lg shadow-2xl transition group-even:right-[initial] group-even:-left-40 group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:scale-[1.04] group-hover:-rotate-2 group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2 sm:block"
+					className="absolute top-6 -right-40 hidden w-113 rounded-t-lg shadow-2xl transition group-even:right-[initial] group-even:-left-40 group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:scale-[1.04] group-hover:-rotate-2 group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2 sm:block"
 				/>
 			</a>
 		</motion.div>

@@ -64,6 +64,10 @@
 		"Final App": {
 			"title": "Final App",
 			"description": "A cross platform mobile application for high school students to just video, from variety of topics."
+		},
+		"Kromaweft": {
+			"title": "Kromaweft",
+			"description": "A browser-based studio for creating, previewing, and exporting geometry-driven OKLCH colour palettes."
 		}
 	},
 	"Skills": {

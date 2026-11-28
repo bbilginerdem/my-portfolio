@@ -2,6 +2,7 @@ import { Briefcase, Code, GraduationCap } from "lucide-react";
 import React from "react";
 import finalImg from "@/public/images/final.webp";
 import itransl8Img from "@/public/images/itransl8.png";
+import kromaweftImg from "@/public/images/kromaweft.webp";
 import nextArbImg from "@/public/images/nexarb.png";
 
 export const links = [
@@ -78,6 +79,14 @@ export const projectsData = [
 		tags: ["React Native", "Expo", "Context API", "Styled Components"],
 		imageUrl: finalImg,
 		link: "https://play.google.com/store/apps/details?id=com.finalokullari.finalvideo&pli=1",
+	},
+	{
+		title: "Kromaweft",
+		description:
+			"A browser-based studio for creating, previewing, and exporting geometry-driven OKLCH colour palettes.",
+		tags: ["React", "Vite", "OKLCH", "PWA"],
+		imageUrl: kromaweftImg,
+		link: "https://3d-colour-plate.vercel.app/",
 	},
 ] as const;
 

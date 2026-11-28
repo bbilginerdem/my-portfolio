@@ -64,6 +64,10 @@
 		"Final App": {
 			"title": "Final App",
 			"description": "Lise öğrencileri için çeşitli konulardaki eğitim videolarını izleyebilecekleri çapraz platform mobil uygulama."
+		},
+		"Kromaweft": {
+			"title": "Kromaweft",
+			"description": "Geometriye dayalı OKLCH renk paletlerini oluşturmak, önizlemek ve dışa aktarmak için tarayıcı tabanlı bir stüdyo."
 		}
 	},
 	"Skills": {

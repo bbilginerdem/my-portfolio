@@ -12,8 +12,8 @@ function Projects() {
 	const t = useTranslations("Projects");
 
 	return (
-		<section ref={ref} id="projects" className="mb-28 scroll-mt-28">
-			<SectionHeading mb="mb8">{t("title")}</SectionHeading>
+		<section ref={ref} id="projects" className="mb-20 scroll-mt-28">
+			<SectionHeading mb="mb6">{t("title")}</SectionHeading>
 			<div>
 				{projectsData.map((project) => (
 					<Fragment key={project.title}>
