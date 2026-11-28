@@ -3,13 +3,251 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+	color-scheme: light;
+	--canvas: #f4f1e9;
+	--surface: #fffdf8;
+	--surface-strong: #ffffff;
+	--ink: #191814;
+	--muted: #6d685f;
+	--line: rgb(25 24 20 / 12%);
+	--accent: #c83c17;
+	--accent-strong: #a92f10;
+	--accent-button: #c83c17;
+	--accent-button-hover: #a92f10;
+	--accent-soft: #f8d8ca;
+	--cool-indigo: #4f46e5;
+	--cool-violet: #7c3aed;
+	--cool-cyan: #0e7490;
+	--cool-gradient: linear-gradient(115deg, #c83c17 0%, #be185d 32%, #4f46e5 66%, #0e7490 100%);
+	--success: #2d7a4b;
+}
+
+.dark {
+	color-scheme: dark;
+	--canvas: #11110f;
+	--surface: #1a1916;
+	--surface-strong: #22211d;
+	--ink: #f4f0e7;
+	--muted: #aaa398;
+	--line: rgb(244 240 231 / 13%);
+	--accent: #ff7047;
+	--accent-strong: #ff8b69;
+	--accent-button: #d4431d;
+	--accent-button-hover: #b9380f;
+	--accent-soft: #3c251d;
+	--cool-indigo: #818cf8;
+	--cool-violet: #a78bfa;
+	--cool-cyan: #22d3ee;
+	--cool-gradient: linear-gradient(115deg, #ff7047 0%, #e879f9 32%, #818cf8 66%, #22d3ee 100%);
+	--success: #83d5a0;
+}
+
 @theme inline {
 	--font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 	--font-reading: var(--font-newsreader), Georgia, "Times New Roman", serif;
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-surface-strong: var(--surface-strong);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-line: var(--line);
+	--color-accent: var(--accent);
+	--color-accent-strong: var(--accent-strong);
+	--color-accent-button: var(--accent-button);
+	--color-accent-button-hover: var(--accent-button-hover);
+	--color-accent-soft: var(--accent-soft);
+	--color-cool-indigo: var(--cool-indigo);
+	--color-cool-violet: var(--cool-violet);
+	--color-cool-cyan: var(--cool-cyan);
+	--color-success: var(--success);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	--line-color: var(--line);
+	scroll-behavior: smooth;
+	scroll-padding-top: 7rem;
+}
+
+body {
+	@apply relative min-h-screen overflow-x-clip bg-canvas font-sans text-ink antialiased;
+}
+
+::selection {
+	background: var(--accent);
+	color: white;
+}
+
+:where(a, button):focus-visible {
+	outline: 2px solid var(--cool-indigo);
+	outline-offset: 4px;
+}
+
+.site-grid {
+	position: fixed;
+	z-index: 0;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		radial-gradient(
+			circle at 8% 16%,
+			color-mix(in srgb, var(--cool-cyan) 11%, transparent),
+			transparent 26rem
+		),
+		radial-gradient(
+			circle at 88% 2%,
+			color-mix(in srgb, var(--cool-violet) 13%, transparent),
+			transparent 28rem
+		),
+		radial-gradient(
+			circle at 58% 8%,
+			color-mix(in srgb, var(--accent) 7%, transparent),
+			transparent 22rem
+		),
+		linear-gradient(to right, var(--line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+	background-size:
+		auto,
+		auto,
+		auto,
+		5.5rem 5.5rem,
+		5.5rem 5.5rem;
+	mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / 35%) 42%, transparent 78%);
+	opacity: 0.55;
+}
+
+.page-shell {
+	@apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12;
+}
+
+.section-space {
+	@apply py-20 sm:py-28 lg:py-32;
+}
+
+.display-title {
+	@apply font-reading tracking-[-0.045em] text-balance;
+}
+
+.eyebrow {
+	@apply text-[0.7rem] font-bold tracking-[0.18em] text-accent uppercase;
+}
+
+.gradient-text {
+	background-image: var(--cool-gradient);
+	background-position: center;
+	background-size: 100% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.cool-rule {
+	background-image: linear-gradient(90deg, var(--cool-indigo), var(--cool-cyan));
+}
+
+.cool-dot {
+	background-image: linear-gradient(135deg, var(--cool-indigo), var(--cool-cyan));
+}
+
+.cool-icon {
+	background-image: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--cool-indigo) 16%, var(--surface)),
+		color-mix(in srgb, var(--cool-cyan) 20%, var(--surface))
+	);
+	border: 1px solid color-mix(in srgb, var(--cool-indigo) 16%, transparent);
+	color: var(--cool-indigo);
+}
+
+.cool-card {
+	background-image: linear-gradient(
+		145deg,
+		color-mix(in srgb, var(--cool-indigo) 5%, var(--surface)),
+		var(--surface) 48%,
+		color-mix(in srgb, var(--cool-cyan) 5%, var(--surface))
+	);
+}
+
+.portrait-aura {
+	background-image: conic-gradient(
+		from 140deg,
+		var(--cool-cyan),
+		var(--cool-indigo),
+		var(--cool-violet),
+		var(--accent),
+		var(--cool-cyan)
+	);
+	filter: blur(26px);
+	opacity: 0.3;
+}
+
+.dark .portrait-aura {
+	opacity: 0.42;
+}
+
+.project-sheen {
+	background-image: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--cool-indigo) 18%, transparent),
+		transparent 45%,
+		color-mix(in srgb, var(--cool-cyan) 14%, transparent)
+	);
+	opacity: 0.55;
+	transition: opacity 500ms ease;
+}
+
+.panel-aurora {
+	background-image:
+		radial-gradient(
+			circle at 100% 0%,
+			color-mix(in srgb, var(--cool-violet) 34%, transparent),
+			transparent 48%
+		),
+		radial-gradient(
+			circle at 0% 100%,
+			color-mix(in srgb, var(--cool-cyan) 26%, transparent),
+			transparent 42%
+		);
+	mix-blend-mode: screen;
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+.dark .panel-aurora {
+	mix-blend-mode: multiply;
+	opacity: 0.18;
+}
+
+.contact-aurora {
+	background-image:
+		radial-gradient(circle at 25% 50%, var(--cool-cyan), transparent 55%),
+		radial-gradient(circle at 65% 35%, var(--cool-violet), transparent 55%),
+		radial-gradient(circle at 90% 80%, var(--accent), transparent 50%);
+	filter: blur(48px);
+	mix-blend-mode: screen;
+	opacity: 0.32;
+	pointer-events: none;
+}
+
+.dark .contact-aurora {
+	mix-blend-mode: multiply;
+	opacity: 0.14;
+}
+
+.borderBlack {
+	@apply border border-line;
+}
+
+.glass-container {
+	@apply border border-line bg-surface/80 shadow-xl backdrop-blur-md;
 }
 
 pre.shiki {
-	@apply my-8 overflow-x-auto rounded-2xl border border-black/10 p-5 text-sm leading-relaxed bg-transparent dark:border-white/10;
+	@apply my-8 overflow-x-auto rounded-2xl border border-line bg-surface p-5 text-sm leading-relaxed;
 }
 
 pre.shiki code {
@@ -17,7 +255,7 @@ pre.shiki code {
 }
 
 .blog-content {
-	@apply font-reading text-[1.0625rem] leading-[1.85] text-gray-700 sm:text-[1.125rem] dark:text-gray-300;
+	@apply font-reading text-[1.0625rem] leading-[1.85] text-muted sm:text-[1.125rem];
 }
 
 .blog-content > :first-child {
@@ -29,7 +267,7 @@ pre.shiki code {
 }
 
 .blog-content :is(h2, h3, h4) {
-	@apply font-sans tracking-[-0.025em] text-gray-900 dark:text-white;
+	@apply font-sans tracking-[-0.025em] text-ink;
 	scroll-margin-top: 7rem;
 }
 
@@ -62,23 +300,23 @@ pre.shiki code {
 }
 
 .blog-content li::marker {
-	@apply text-blue-600/70 dark:text-blue-400/70;
+	@apply text-accent/70;
 }
 
 .blog-content a {
-	@apply font-medium text-blue-700 underline decoration-blue-500/40 underline-offset-4 transition-colors hover:text-blue-900 hover:decoration-blue-600 dark:text-blue-300 dark:hover:text-blue-200;
+	@apply font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-accent;
 }
 
 .blog-content strong {
-	@apply font-bold text-gray-950 dark:text-white;
+	@apply font-bold text-ink;
 }
 
 .blog-content :not(pre) > code {
-	@apply rounded-md border border-black/5 bg-black/[0.04] px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-blue-800 before:content-none after:content-none dark:border-white/10 dark:bg-white/[0.06] dark:text-blue-200;
+	@apply rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-accent before:content-none after:content-none;
 }
 
 .blog-content blockquote {
-	@apply my-8 border-l-2 border-blue-500/50 pl-6 text-gray-600 not-italic dark:text-gray-300;
+	@apply my-8 border-l-2 border-accent/50 pl-6 text-muted not-italic;
 }
 
 .blog-content blockquote > :first-child {
@@ -90,28 +328,11 @@ pre.shiki code {
 }
 
 .blog-content hr {
-	@apply my-12 border-black/10 dark:border-white/10;
+	@apply my-12 border-line;
 }
 
 .blog-content table {
 	@apply font-sans text-[0.925rem] leading-relaxed;
-}
-
-html {
-	--line-color: #e5e7eb;
-	scroll-behavior: smooth;
-}
-
-body {
-	@apply bg-gray-50 text-gray-950 relative dark:bg-gray-950 dark:text-gray-50/90;
-}
-
-.borderBlack {
-	@apply border border-black/10;
-}
-
-.glass-container {
-	@apply backdrop-blur-md bg-white/70 border border-white/20 shadow-xl dark:bg-black/40 dark:border-white/10;
 }
 
 ::-webkit-scrollbar {
@@ -123,5 +344,20 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-	@apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors dark:bg-gray-800 dark:hover:bg-gray-700;
+	@apply rounded-full bg-muted/35 transition-colors hover:bg-muted/60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		scroll-behavior: auto;
+		transition-duration: 0.01ms;
+	}
 }

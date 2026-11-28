@@ -1,63 +1,84 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useRef } from "react";
 
 import type { projectsData } from "@/lib/data";
 
-type ProjectProps = (typeof projectsData)[number];
+type ProjectProps = (typeof projectsData)[number] & {
+	index: number;
+};
 
-function Project({ title, tags, imageUrl, link }: ProjectProps) {
+function Project({
+	title,
+	tags,
+	imageUrl,
+	imageClassName,
+	frameClassName,
+	link,
+	linkType,
+	index,
+}: ProjectProps) {
 	const t = useTranslations("Projects");
-	const ref = useRef<HTMLDivElement>(null);
-	const { scrollYProgress } = useScroll({
-		target: ref,
-		offset: ["0 1", "1 1"],
-	});
-
-	const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
-	const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
+	const isWide = index === 0 || index === 3;
+	const linkLabel = t(linkType === "source" ? "sourceCode" : "liveProject");
 
 	return (
-		<motion.div
-			ref={ref}
-			style={{ scale: scaleProgress, opacity: opacityProgress }}
-			className="group relative h-full"
-		>
+		<article className={isWide ? "lg:col-span-7" : "lg:col-span-5"}>
 			<a
 				href={link}
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label={t("openProject", { title })}
-				className="flex h-full flex-col overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+				aria-label={`${t("openProject", { title })} — ${linkLabel}`}
+				className="group border-line bg-surface hover:border-cool-indigo/40 flex h-full flex-col overflow-hidden rounded-[1.75rem] border transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--cool-indigo)_28%,transparent)]"
 			>
-				<Image
-					src={imageUrl}
-					alt={title}
-					quality={75}
-					sizes="(min-width: 640px) 50vw, 100vw"
-					className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-				/>
-				<div className="flex flex-1 flex-col p-4 sm:p-5">
-					<h3 className="text-lg font-semibold sm:text-xl">{title}</h3>
-					<p className="mt-2 text-sm leading-relaxed text-gray-950 dark:text-white/90">
+				<div className="cool-rule h-px w-full opacity-70" aria-hidden="true" />
+				<div className={`relative aspect-[16/10] overflow-hidden ${frameClassName}`}>
+					<Image
+						src={imageUrl}
+						alt={t("projectImageAlt", { title })}
+						quality={75}
+						sizes={isWide ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
+						className={`h-full w-full transition duration-700 ease-out group-hover:scale-[1.035] ${imageClassName}`}
+					/>
+					<div
+						className="project-sheen pointer-events-none absolute inset-0 group-hover:opacity-100"
+						aria-hidden="true"
+					/>
+					<span className="absolute top-4 left-4 rounded-full border border-white/25 bg-black/55 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:top-5 sm:left-5">
+						{t(`${title}.category`)}
+					</span>
+					<span className="bg-canvas text-ink group-hover:bg-accent-button absolute top-4 right-4 grid h-10 w-10 place-items-center rounded-full transition duration-300 group-hover:rotate-6 group-hover:text-white sm:top-5 sm:right-5">
+						<ArrowUpRight size={19} aria-hidden="true" />
+					</span>
+				</div>
+
+				<div className="flex flex-1 flex-col p-6 sm:p-8">
+					<div className="flex items-start justify-between gap-4">
+						<h3 className="display-title text-3xl leading-none sm:text-4xl">{title}</h3>
+						<span className="text-muted pt-1 font-mono text-[0.7rem]" aria-hidden="true">
+							0{index + 1}
+						</span>
+					</div>
+					<p className="text-muted mt-4 text-sm leading-relaxed sm:text-base">
 						{t(`${title}.description`)}
 					</p>
-					<ul className="mt-auto flex flex-wrap gap-2 pt-4">
-						{tags.map((tag) => (
-							<li
-								className="rounded-full bg-black px-3 py-0.5 text-[0.7rem] tracking-wider text-white uppercase dark:text-white"
-								key={tag}
-							>
-								{tag}
-							</li>
-						))}
-					</ul>
+
+					<div className="border-line mt-6 flex flex-wrap items-end justify-between gap-4 border-t pt-5">
+						<ul className="text-muted flex flex-wrap gap-x-3 gap-y-2 text-[0.65rem] font-bold tracking-[0.08em] uppercase">
+							{tags.map((tag) => (
+								<li key={tag}>{tag}</li>
+							))}
+						</ul>
+						<span className="text-ink group-hover:text-cool-indigo inline-flex shrink-0 items-center gap-1.5 text-xs font-bold transition-colors">
+							{linkLabel}
+							<ArrowUpRight size={14} aria-hidden="true" />
+						</span>
+					</div>
 				</div>
 			</a>
-		</motion.div>
+		</article>
 	);
 }
 

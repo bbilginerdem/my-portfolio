@@ -1,27 +1,37 @@
 {
 	"Metadata": {
-		"title": "Behzat Bilgin Erdem | Frontend Developer",
-		"description": "Behzat Bilgin is a frontend developer based in Ankara, Turkey with +5 years of experience."
+		"title": "Behzat Bilgin Erdem — Frontend & Product Developer",
+		"description": "Frontend developer with 5+ years of experience building fast, accessible, and thoughtful web products with React, Next.js, and TypeScript."
 	},
 	"Blog": {
-		"title": "My Blog",
-		"description": "Sharing my thoughts on frontend development, mobile apps, and more.",
+		"title": "Field Notes",
+		"description": "Ideas on frontend engineering, AI tooling, and building better products.",
 		"all": "All",
-		"backToBlogs": "Back to all blogs",
+		"backToBlogs": "Back to all posts",
 		"published": "Published",
-		"readTime": "Read Time",
+		"readTime": "Read time",
 		"minRead": "min read",
-		"latest": "Latest Blogs",
-		"viewAll": "View All Blogs",
+		"eyebrow": "Field notes",
+		"latestTitle": "Thinking out loud.",
+		"latestDescription": "Notes on frontend engineering, AI tooling, and the decisions behind the code.",
+		"latest": "Latest writing",
+		"viewAll": "Read all posts",
+		"expandTags": "Expand tags",
+		"collapseTags": "Collapse tags",
 		"postNotFound": "Post Not Found"
 	},
 	"Navigation": {
 		"Home": "Home",
-		"Projects": "Projects",
-		"Skills": "Skills",
+		"Projects": "Work",
+		"About": "About",
+		"Skills": "Stack",
 		"Contact": "Contact",
-		"Blog": "Blog",
+		"Blog": "Writing",
 		"toggleMenu": "Toggle menu",
+		"mainNavigation": "Main navigation",
+		"hireMe": "Let's talk",
+		"darkTheme": "Switch to dark theme",
+		"lightTheme": "Switch to light theme",
 		"newPosts": "{count, plural, =0 {New content available} one {# new blog post available} other {# new blog posts available}}"
 	},
 	"Share": {
@@ -46,43 +56,114 @@
 		"backHome": "Go back home"
 	},
 	"Intro": {
-		"greeting": "Hello, I'm Bilgin.",
-		"text": "I'm a <b>frontend developer</b> with <b>+5 years</b> of experience. I enjoy building <i>sites & apps</i>. My focus is <u>React</u> (Next.js) and <u>React Native</u> (Expo).",
-		"contactBtn": "Contact me here"
+		"availability": "Available for freelance & full-time",
+		"role": "Frontend & product developer",
+		"location": "Ankara, Turkey · Remote-first",
+		"headlineLead": "I build web products",
+		"headlineAccent": "that feel as good as they work.",
+		"description": "I'm Bilgin, a frontend developer with 5+ years turning complex ideas into clear, responsive interfaces — from AI dashboards to Web3 platforms.",
+		"contactBtn": "Let's work together",
+		"workBtn": "See my work",
+		"experience": "5+ years",
+		"experienceLabel": "building for the web",
+		"portraitAlt": "Behzat Bilgin Erdem",
+		"linkedinLabel": "View my LinkedIn profile",
+		"githubLabel": "View my GitHub profile",
+		"scroll": "Scroll to explore"
 	},
 	"Projects": {
-		"title": "My Projects",
+		"eyebrow": "Selected work",
+		"title": "Built to solve real problems.",
+		"description": "A selection of product interfaces, creative tools, and community experiences — each shaped around the people who use it.",
 		"openProject": "Visit {title}",
+		"projectImageAlt": "Preview of the {title} project",
+		"sourceCode": "View source",
+		"liveProject": "View live project",
 		"NexArb": {
-			"title": "NexArb",
-			"description": "An open-source Solana trading platform where I work on the frontend. I build wallet-connected offer flows and responsive dashboard screens that let users create, accept, reject, and reply to transactions without handling raw blockchain details."
+			"category": "Open-source · Web3",
+			"description": "An open-source Solana trading platform. I build wallet-connected offer flows and responsive dashboards that make complex transactions feel simple."
 		},
 		"ITRANSL8": {
-			"title": "ITRANSL8",
-			"description": "An AI translation and dubbing workspace. I built the landing page, authentication flow, and MVP dashboard with project creation, language selection, video uploads, advanced settings, and generation status handling."
+			"category": "AI · SaaS",
+			"description": "An AI translation and dubbing workspace. I built the landing page, authentication, and a complete MVP dashboard for video projects and generation status."
 		},
 		"Kromaweft": {
-			"title": "Kromaweft",
-			"description": "A browser-based OKLCH colour plate studio for designers. I built interactive 2D and 3D colour controls, draggable symmetry anchors, editable palette roles, live UI previews, local saving, shareable plates, and PNG/SVG export."
+			"category": "Creative tooling",
+			"description": "A browser-based OKLCH colour studio for designers, with interactive colour controls, live UI previews, local saving, shareable plates, and image export."
 		},
 		"Ankara Lindy Hop": {
-			"title": "Ankara Lindy Hop",
-			"description": "The official website for Ankara Lindy Hop, a community sharing swing culture since 2018. I built a responsive Next.js experience with GSAP animations, events, blog articles, community guidelines, contact flows, and SEO support."
+			"category": "Community platform",
+			"description": "The official home of Ankara's swing dance community. I built a responsive Next.js experience with events, articles, community guidelines, and SEO support."
+		}
+	},
+	"About": {
+		"eyebrow": "How I work",
+		"title": "Thoughtful engineering. Clear communication.",
+		"description": "I partner with founders and teams to turn product ideas into reliable, polished experiences. I care about the details users feel — and the code teams can maintain.",
+		"servicesLabel": "Ways I can help",
+		"experienceLabel": "The path so far",
+		"services": {
+			"product": {
+				"title": "Product interfaces",
+				"description": "Turning complex workflows into clear, responsive dashboards and user-friendly product screens."
+			},
+			"websites": {
+				"title": "Marketing websites",
+				"description": "Fast, accessible websites that tell your story clearly and give visitors a reason to act."
+			},
+			"mvp": {
+				"title": "MVPs & integrations",
+				"description": "Taking ideas from prototype to working product, with authentication, APIs, and data flows connected."
+			}
+		},
+		"experiences": {
+			"first": {
+				"date": "2020",
+				"title": "Frontend Developer",
+				"location": "Ankara, TR",
+				"description": "After six months of focused study, I moved straight into my first frontend development role."
+			},
+			"fullstack": {
+				"date": "2021 — 2023",
+				"title": "Frontend Developer",
+				"location": "Ankara & Denver",
+				"description": "I built frontend experiences across several teams and expanded my skills into full-stack development."
+			},
+			"freelance": {
+				"date": "2023 — Present",
+				"title": "Freelance Developer",
+				"location": "Remote",
+				"description": "I now build web and mobile products with React, Next.js, and TypeScript, while staying open to full-time opportunities."
+			}
 		}
 	},
 	"Skills": {
-		"title": "My skills"
+		"eyebrow": "Toolbox",
+		"title": "A practical stack, chosen for the job.",
+		"description": "Technology serves the product, not the other way around. The result is fast software that is easier to maintain and hand over.",
+		"groups": {
+			"frontend": "Frontend",
+			"mobile": "Mobile",
+			"backend": "Backend & data",
+			"workflow": "Workflow"
+		}
 	},
 	"Contact": {
-		"title": "Get in touch",
-		"description": "I am open to exploring new professional opportunities, ranging from innovative projects to collaborative partnerships. Whether you have a specific proposal in mind or simply wish to connect, feel free to reach out. I will make sure to get back to you promptly.",
-		"sendEmail": "Send Email",
-		"copyAddress": "Copy Address",
+		"eyebrow": "Start a conversation",
+		"title": "Let's make something good.",
+		"description": "Have a project, a role, or an idea that's still taking shape? Tell me what you're building and let's find the right way forward.",
+		"opportunities": "Freelance projects · Full-time roles · Collaborations",
+		"emailSubject": "Portfolio inquiry",
+		"emailLabel": "bbilgin.erdem@gmail.com",
+		"sendEmail": "Email me",
+		"copyAddress": "Copy email",
 		"copied": "Email copied to clipboard!",
-		"info": "Based in Ankara, Turkey • Remote-First"
+		"copyError": "Could not copy the email. Please copy it manually.",
+		"info": "Based in Ankara, Turkey · Available remotely"
 	},
 	"Footer": {
 		"rights": "© 2026 Behzat Bilgin Erdem. All rights reserved.",
-		"aboutStr": "<b>About this website:</b> built with React & Next.js (App Router & Server Actions), Typescript, Tailwind CSS, Framer Motion, React Email & Resend, Vercel hosting, MDX, and more."
+		"aboutStr": "Designed & built with <b>Next.js</b>, <b>TypeScript</b>, and <b>Tailwind CSS</b>.",
+		"backToTop": "Back to top"
 	}
 }

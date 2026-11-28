@@ -1,23 +1,24 @@
 "use client";
 
-import { Moon, Sun, SunMoon } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "@/context/ThemeContext";
 import MyButton from "../ui/MyButton";
 
 export default function ThemeSwitch() {
 	const { theme, toggleTheme } = useTheme();
+	const t = useTranslations("Navigation");
+	const label = t(theme === "light" ? "darkTheme" : "lightTheme");
 
 	return (
 		<MyButton
-			className="group border-opacity-20 bg-opacity-80 fixed right-5 bottom-5 flex h-12 w-12 items-center justify-center rounded-full border border-black/40 bg-white shadow-2xl backdrop-blur-[0.4rem] transition-all hover:scale-[1.15] active:scale-105 dark:border-white/40 dark:bg-gray-950"
+			className="border-line bg-surface/90 text-ink hover:border-accent/40 hover:text-accent fixed right-5 bottom-5 z-50 grid h-11 w-11 place-items-center rounded-full border shadow-xl backdrop-blur-md transition-colors"
 			onClick={toggleTheme}
-			type={"button"}
-			aria-label="Toggle theme"
+			type="button"
+			aria-label={label}
+			title={label}
 		>
-			<SunMoon className="absolute group-hover:opacity-0" />
-			<span className="absolute opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-				{theme === "light" ? <Sun /> : <Moon />}
-			</span>
+			{theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
 		</MyButton>
 	);
 }

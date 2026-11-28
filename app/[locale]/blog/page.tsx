@@ -40,11 +40,11 @@ export default async function BlogPage(props: Readonly<Props>) {
 	const allTags = Array.from(new Set(allPosts.flatMap((p) => p.tags)));
 
 	return (
-		<main className="relative flex flex-col items-center px-4 py-20 pb-40">
+		<main className="page-shell section-space relative pb-40">
 			<section className="relative w-full max-w-5xl scroll-mt-28">
 				<div className="text-center">
 					<SectionHeader mb="mb8">{t("title")}</SectionHeader>
-					<p className="mt-4 text-gray-600 dark:text-gray-400">{t("description")}</p>
+					<p className="text-muted mx-auto mt-5 max-w-2xl">{t("description")}</p>
 				</div>
 
 				<BlogTagFilter tags={allTags} selectedTag={tag} allLabel={t("all")} />
@@ -54,10 +54,10 @@ export default async function BlogPage(props: Readonly<Props>) {
 						<Link
 							key={post.slug}
 							href={`/blog/${post.slug}`}
-							className="group flex flex-col overflow-hidden rounded-2xl border border-black/5 bg-gray-50 transition-all hover:-translate-y-1 hover:bg-gray-100 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
+							className="group border-line bg-surface/70 hover:border-accent/35 hover:bg-surface flex flex-col overflow-hidden rounded-[1.5rem] border transition-all hover:-translate-y-1 hover:shadow-md"
 						>
 							<div className="flex flex-1 flex-col p-6 sm:p-8">
-								<div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+								<div className="text-muted flex items-center gap-3 text-xs">
 									<time dateTime={post.publishDate}>
 										{formatPostDate(post.publishDate, locale, {
 											month: "short",
@@ -70,13 +70,13 @@ export default async function BlogPage(props: Readonly<Props>) {
 										{post.readingTime} {t("minRead")}
 									</span>
 								</div>
-								<h3 className="mt-4 text-xl leading-tight font-bold transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
+								<h3 className="display-title group-hover:text-accent mt-4 text-2xl leading-tight transition-colors">
 									{post.title}
 								</h3>
-								<p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+								<p className="text-muted mt-3 line-clamp-3 text-sm leading-relaxed">
 									{post.excerpt}
 								</p>
-								<PostTags tags={post.tags} variant="card" maxVisible={5} />
+								<PostTags tags={post.tags} variant="card" maxVisible={post.tags.length} />
 							</div>
 						</Link>
 					))}

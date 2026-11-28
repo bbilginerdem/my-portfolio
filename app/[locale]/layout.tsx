@@ -17,7 +17,7 @@ import ActiveSectionContextProvider from "@/context/ActiveSectionContextProvider
 import ThemeContextProvider from "@/context/ThemeContext";
 import { routing } from "@/i18n/routing";
 import { getRecentPostsInfo } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_OWNER, SITE_URL } from "@/lib/site";
 
 const dmSans = DM_Sans({
 	subsets: ["latin", "latin-ext"],
@@ -29,16 +29,54 @@ const newsreader = Newsreader({
 	variable: "--font-newsreader",
 });
 
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.classList.toggle("dark",t==="dark")}catch(e){document.documentElement.classList.add("dark")}})()`;
+
 export async function generateMetadata({
 	params,
 }: Readonly<{ params: Promise<{ locale: string }> }>): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "Metadata" });
+	const title = t("title");
+	const description = t("description");
+	const path = `/${locale}`;
 
 	return {
 		metadataBase: new URL(SITE_URL),
-		title: t("title"),
-		description: t("description"),
+		title,
+		description,
+		applicationName: SITE_OWNER,
+		authors: [{ name: SITE_OWNER, url: SITE_URL }],
+		creator: SITE_OWNER,
+		alternates: {
+			canonical: path,
+			languages: {
+				en: "/en",
+				tr: "/tr",
+				"x-default": "/en",
+			},
+		},
+		openGraph: {
+			type: "website",
+			locale: locale === "tr" ? "tr_TR" : "en_US",
+			url: path,
+			siteName: SITE_OWNER,
+			title,
+			description,
+			images: [
+				{
+					url: "/images/pp.jpg",
+					width: 640,
+					height: 640,
+					alt: SITE_OWNER,
+				},
+			],
+		},
+		twitter: {
+			card: "summary_large_image",
+			title,
+			description,
+			images: ["/images/pp.jpg"],
+		},
 	};
 }
 
@@ -67,10 +105,13 @@ export default async function RootLayout({
 			lang={locale}
 			className={`${dmSans.variable} ${newsreader.variable} scroll-smooth!`}
 			data-scroll-behavior="smooth"
+			suppressHydrationWarning
 		>
-			<body className="relative bg-gray-50 pt-28 font-sans text-gray-950 sm:pt-36 dark:bg-gray-900 dark:text-gray-50/90">
-				<div className="absolute -top-24 right-44 -z-10 h-125 w-125 rounded-full bg-[#fbe2e3] blur-[10rem] sm:w-275 dark:bg-[#946263]" />
-				<div className="absolute -top-4 -left-140 -z-10 h-200 w-125 rounded-full bg-[#dbd7fb] blur-[10rem] sm:w-275 md:-left-132 lg:-left-112 xl:-left-60 2xl:-left-20 dark:bg-[#676394]" />
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
+			<body className="relative pt-24 sm:pt-28">
+				<div className="site-grid" aria-hidden="true" />
 				<NextIntlClientProvider messages={messages}>
 					<ThemeContextProvider>
 						<ActiveSectionContextProvider>

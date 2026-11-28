@@ -8,20 +8,20 @@ export default function NotFound() {
 	const t = useTranslations("NotFound");
 
 	return (
-		<main className="flex h-[60vh] flex-col items-center justify-center px-4">
+		<main className="page-shell flex min-h-[60vh] flex-col items-center justify-center py-20">
 			<motion.div
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: 1, y: 0 }}
 				transition={{ duration: 0.5 }}
 				className="text-center"
 			>
-				<h1 className="text-9xl font-bold text-gray-200 dark:text-gray-800">404</h1>
+				<h1 className="display-title text-ink/10 text-9xl font-bold">404</h1>
 				<div className="-mt-8">
-					<h2 className="text-3xl font-bold">{t("title")}</h2>
-					<p className="mt-4 text-gray-600 dark:text-gray-400">{t("description")}</p>
+					<h2 className="display-title text-4xl sm:text-5xl">{t("title")}</h2>
+					<p className="text-muted mt-4">{t("description")}</p>
 					<Link
 						href="/"
-						className="group mt-10 inline-flex items-center gap-2 rounded-full bg-gray-900 px-7 py-3 text-white transition outline-none hover:scale-110 hover:bg-gray-950 active:scale-105 dark:bg-white/10"
+						className="group bg-accent-button hover:bg-accent-button-hover mt-10 inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
 					>
 						{t("backHome")}
 					</Link>

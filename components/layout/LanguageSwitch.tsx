@@ -17,13 +17,14 @@ export default function LanguageSwitch() {
 
 	return (
 		<MyButton
-			className="group border-opacity-20 bg-opacity-80 fixed right-5 bottom-20 flex h-12 w-12 items-center justify-center rounded-full border border-black/40 bg-white text-sm font-bold tracking-wider uppercase shadow-2xl backdrop-blur-[0.4rem] transition-all duration-300 hover:scale-[1.15] active:scale-105 dark:border-white/40 dark:bg-gray-950"
+			className="group border-line bg-surface/90 text-ink hover:border-accent/40 hover:text-accent fixed right-5 bottom-20 z-50 grid h-11 w-11 place-items-center rounded-full border shadow-xl backdrop-blur-md transition-colors"
 			onClick={switchLocale}
-			type={"button"}
+			type="button"
 			aria-label={locale === "en" ? "Translate to Turkish" : "İngilizceye çevir"}
+			title={locale === "en" ? "Translate to Turkish" : "İngilizceye çevir"}
 		>
-			<Languages className="absolute group-hover:opacity-0" />
-			<span className="absolute opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+			<Languages size={17} className="absolute transition-opacity group-hover:opacity-0" />
+			<span className="absolute text-[0.65rem] font-bold tracking-wider uppercase opacity-0 transition-opacity group-hover:opacity-100">
 				{locale}
 			</span>
 		</MyButton>

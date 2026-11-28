@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import PostTags from "@/components/blog/PostTags";
 import { Link } from "@/i18n/navigation";
@@ -14,65 +14,72 @@ interface BlogsProps {
 }
 
 export default function Blogs({ posts }: Readonly<BlogsProps>) {
-	const { ref } = useSectionInView("Blog", 0.5);
+	const { ref } = useSectionInView("Blog", 0.2);
 	const t = useTranslations("Blog");
 	const locale = useLocale();
 
 	return (
-		<section ref={ref} id="blog" className="mb-28 max-w-5xl scroll-mt-28 text-center sm:mb-40">
-			<SectionHeader mb="mb8">{t("latest")}</SectionHeader>
-			<div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-				{posts.map((post, index) => (
-					<motion.div
+		<section ref={ref} id="blog" className="page-shell section-space scroll-mt-24">
+			<SectionHeader
+				mb="mb12"
+				layout="split"
+				index="04"
+				eyebrow={t("eyebrow")}
+				description={t("latestDescription")}
+			>
+				{t("latestTitle")}
+			</SectionHeader>
+
+			<div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+				{posts.map((post) => (
+					<Link
 						key={post.slug}
-						initial={{ opacity: 0, y: 50 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true }}
-						transition={{ delay: index * 0.1, duration: 0.5 }}
+						href={`/blog/${post.slug}`}
+						className="cool-card group border-line hover:border-cool-indigo/40 flex h-full flex-col rounded-[1.5rem] border p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-32px_rgb(0_0_0_/_40%)] sm:p-7"
 					>
-						<Link
-							href={`/blog/${post.slug}`}
-							className="group block h-full overflow-hidden rounded-2xl border border-black/5 bg-gray-50 text-left transition-all hover:-translate-y-1 hover:bg-gray-100 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-						>
-							<div className="flex flex-1 flex-col p-6 sm:p-8">
-								<div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-									<time dateTime={post.publishDate}>
-										{formatPostDate(post.publishDate, locale, {
-											month: "short",
-											day: "numeric",
-											year: "numeric",
-										})}
-									</time>
-									<span>&bull;</span>
-									<span>
-										{post.readingTime} {t("minRead")}
-									</span>
-								</div>
-								<h3 className="mt-4 text-xl leading-tight font-bold transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
-									{post.title}
-								</h3>
-								<p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-									{post.excerpt}
-								</p>
-								<PostTags tags={post.tags} variant="card" maxVisible={5} />
-							</div>
-						</Link>
-					</motion.div>
+						<div className="text-muted flex items-center justify-between gap-3 text-[0.7rem] font-medium">
+							<time dateTime={post.publishDate}>
+								{formatPostDate(post.publishDate, locale, {
+									month: "short",
+									day: "numeric",
+									year: "numeric",
+								})}
+							</time>
+							<span className="cool-dot h-1 w-1 rounded-full" aria-hidden="true" />
+							<span>
+								{post.readingTime} {t("minRead")}
+							</span>
+						</div>
+						<h3 className="display-title group-hover:text-cool-indigo mt-7 text-[1.8rem] leading-[1.08] transition-colors">
+							{post.title}
+						</h3>
+						<p className="text-muted mt-4 line-clamp-3 text-sm leading-relaxed">{post.excerpt}</p>
+						<PostTags tags={post.tags} variant="card" maxVisible={post.tags.length} />
+						<span className="text-ink group-hover:text-cool-indigo mt-6 inline-flex items-center gap-2 text-xs font-bold transition-colors">
+							{t("latest")}
+							<ArrowUpRight
+								size={15}
+								aria-hidden="true"
+								className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+							/>
+						</span>
+					</Link>
 				))}
 			</div>
-			<motion.div
-				initial={{ opacity: 0 }}
-				whileInView={{ opacity: 1 }}
-				transition={{ delay: 0.3 }}
-				className="mt-12"
-			>
+
+			<div className="mt-10 flex justify-center">
 				<Link
 					href="/blog"
-					className="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-8 py-3.5 font-medium text-white transition-all hover:scale-105 hover:bg-gray-950 active:scale-95 dark:bg-white/10 dark:hover:bg-white/20"
+					className="group border-line bg-surface/60 text-ink hover:border-cool-indigo/40 hover:bg-surface hover:text-cool-indigo inline-flex items-center gap-3 rounded-full border px-6 py-3 text-sm font-bold backdrop-blur-sm transition duration-300 hover:-translate-y-0.5"
 				>
 					{t("viewAll")}
+					<ArrowRight
+						size={17}
+						aria-hidden="true"
+						className="transition-transform group-hover:translate-x-1"
+					/>
 				</Link>
-			</motion.div>
+			</div>
 		</section>
 	);
 }

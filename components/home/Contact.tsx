@@ -1,76 +1,96 @@
 "use client";
 
-import { Check, Copy, Mail } from "lucide-react";
-import { motion } from "motion/react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useSectionInView } from "@/lib/hooks";
-import SectionHeading from "../ui/SectionHeader";
 
 export default function Contact() {
-	const { ref } = useSectionInView("Contact");
+	const { ref } = useSectionInView("Contact", 0.2);
 	const [copied, setCopied] = useState(false);
 	const t = useTranslations("Contact");
 	const email = "bbilgin.erdem@gmail.com";
 
-	const copyToClipboard = () => {
-		void globalThis.navigator.clipboard.writeText(email);
-		setCopied(true);
-		toast.success(t("copied"));
-		setTimeout(() => setCopied(false), 2000);
+	const copyToClipboard = async () => {
+		try {
+			await globalThis.navigator.clipboard.writeText(email);
+			setCopied(true);
+			toast.success(t("copied"));
+			setTimeout(() => setCopied(false), 2000);
+		} catch {
+			toast.error(t("copyError"));
+		}
 	};
 
 	return (
-		<section id="contact" ref={ref} className="mb-20 w-full max-w-152 text-center sm:mb-28">
-			<SectionHeading mb="mb8">{t("title")}</SectionHeading>
+		<section ref={ref} id="contact" className="page-shell section-space scroll-mt-24">
+			<div className="bg-ink text-canvas relative overflow-hidden rounded-[2rem] px-6 py-10 shadow-[0_30px_90px_-45px_rgb(0_0_0_/_60%)] sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+				<div className="cool-rule absolute inset-x-0 top-0 h-px opacity-80" aria-hidden="true" />
+				<div
+					className="contact-aurora absolute -top-32 -right-32 h-[32rem] w-[32rem]"
+					aria-hidden="true"
+				/>
+				<ArrowUpRight
+					className="text-canvas/[0.045] absolute -right-8 -bottom-16 h-64 w-64 sm:h-80 sm:w-80"
+					strokeWidth={1}
+					aria-hidden="true"
+				/>
 
-			<motion.div
-				className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-white/5"
-				initial={{ opacity: 0, y: 100 }}
-				whileInView={{ opacity: 1, y: 0 }}
-				viewport={{ once: true }}
-				transition={{ duration: 0.6 }}
-			>
-				<div className="p-8 sm:p-12">
-					<p className="mb-10 text-sm leading-relaxed text-gray-700 sm:text-base dark:text-white/70">
+				<div className="relative max-w-4xl">
+					<p className="eyebrow">{t("eyebrow")}</p>
+					<h2 className="display-title mt-6 text-[clamp(3rem,7vw,6.5rem)] leading-[0.92]">
+						{t("title")}
+					</h2>
+					<p className="text-canvas/70 mt-7 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">
 						{t("description")}
 					</p>
+					<p className="text-canvas/45 mt-6 text-[0.7rem] font-bold tracking-[0.14em] uppercase">
+						{t("opportunities")}
+					</p>
 
-					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<a
+						href={`mailto:${email}?subject=${encodeURIComponent(t("emailSubject"))}`}
+						className="group border-canvas/25 font-reading hover:border-accent hover:text-accent mt-10 inline-flex max-w-full items-center gap-3 border-b pb-2 text-2xl tracking-tight transition-colors sm:text-3xl"
+					>
+						<span className="break-all">{t("emailLabel")}</span>
+						<ArrowUpRight
+							size={22}
+							aria-hidden="true"
+							className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+						/>
+					</a>
+
+					<div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
 						<a
-							href={`mailto:${email}`}
-							className="group flex items-center justify-center gap-2 rounded-2xl bg-gray-900 px-7 py-4 text-white transition hover:bg-gray-800 active:scale-95 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+							href={`mailto:${email}?subject=${encodeURIComponent(t("emailSubject"))}`}
+							className="group bg-accent-button hover:bg-accent-button-hover inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
 						>
-							<span className="text-sm font-semibold tracking-wide uppercase">
-								{t("sendEmail")}
-							</span>
-							<Mail size={18} className="opacity-70 transition group-hover:translate-x-1" />
+							<Mail size={17} aria-hidden="true" />
+							{t("sendEmail")}
 						</a>
-
 						<button
-							onClick={copyToClipboard}
 							type="button"
-							className="group flex items-center justify-center gap-2 rounded-2xl border border-black/10 px-7 py-4 transition hover:bg-gray-50 active:scale-95 dark:border-white/10 dark:hover:bg-white/5"
+							onClick={copyToClipboard}
+							className="border-canvas/20 text-canvas hover:border-cool-indigo/50 hover:bg-canvas/5 inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full border px-7 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
 						>
 							{copied ? (
-								<Check size={18} className="text-green-500" />
+								<Check size={17} aria-hidden="true" />
 							) : (
-								<Copy size={18} className="text-gray-500" />
+								<Copy size={17} aria-hidden="true" />
 							)}
-							<span className="text-sm font-semibold tracking-wide text-gray-700 uppercase dark:text-white">
-								{t("copyAddress")}
-							</span>
+							{t("copyAddress")}
 						</button>
 					</div>
 				</div>
 
-				<div className="bg-gray-50/50 px-8 py-4 dark:bg-white/5">
-					<p className="text-[10px] tracking-widest text-gray-500 uppercase dark:text-white/30">
-						{t("info")}
-					</p>
+				<div className="border-canvas/15 text-canvas/50 relative mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs">
+					<p>{t("info")}</p>
+					<span className="font-mono text-[0.65rem] tracking-wider uppercase">
+						Ankara / 39.93° N
+					</span>
 				</div>
-			</motion.div>
+			</div>
 		</section>
 	);
 }

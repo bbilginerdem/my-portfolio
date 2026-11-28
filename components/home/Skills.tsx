@@ -1,48 +1,67 @@
 "use client";
 
-import { motion } from "motion/react";
+import { Code2, Database, Smartphone, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { skillsData } from "@/lib/data";
+import { skillGroups } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-
 import SectionHeading from "../ui/SectionHeader";
 
-const fadeInAnimationVariants = {
-	initial: {
-		opacity: 0,
-		y: 100,
-	},
-	animate: (index: number) => ({
-		opacity: 1,
-		y: 0,
-		transition: {
-			delay: 0.05 * index,
-		},
-	}),
+const groupIcons = {
+	frontend: Code2,
+	mobile: Smartphone,
+	backend: Database,
+	workflow: Wrench,
 };
 
-export default function Skills() {
-	const { ref } = useSectionInView("Skills");
+function Skills() {
+	const { ref } = useSectionInView("Skills", 0.2);
 	const t = useTranslations("Skills");
 
 	return (
-		<section id="skills" ref={ref} className="mb-28 max-w-212 scroll-mt-28 text-center sm:mb-40">
-			<SectionHeading mb="mb8">{t("title")}</SectionHeading>
-			<ul className="flex flex-wrap justify-center gap-2 text-sm text-gray-800 sm:text-base">
-				{skillsData.map((skill, index) => (
-					<motion.li
-						variants={fadeInAnimationVariants}
-						initial="initial"
-						whileInView="animate"
-						viewport={{ once: true }}
-						custom={index}
-						key={skill}
-						className="borderBlack rounded-xl bg-white px-5 py-3 dark:bg-white/10 dark:text-white/80"
-					>
-						{skill}
-					</motion.li>
-				))}
-			</ul>
+		<section ref={ref} id="skills" className="page-shell section-space scroll-mt-24">
+			<SectionHeading
+				mb="mb12"
+				layout="split"
+				index="03"
+				eyebrow={t("eyebrow")}
+				description={t("description")}
+			>
+				{t("title")}
+			</SectionHeading>
+
+			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+				{skillGroups.map((group, index) => {
+					const Icon = groupIcons[group.key];
+					return (
+						<article
+							key={group.key}
+							className="cool-card group border-line hover:border-cool-indigo/40 rounded-[1.5rem] border p-6 backdrop-blur-sm transition duration-300 hover:-translate-y-1 sm:p-7"
+						>
+							<div className="flex items-center justify-between">
+								<span className="cool-icon grid h-11 w-11 place-items-center rounded-xl">
+									<Icon size={21} strokeWidth={1.8} aria-hidden="true" />
+								</span>
+								<span className="text-muted font-mono text-[0.7rem]" aria-hidden="true">
+									0{index + 1}
+								</span>
+							</div>
+							<h3 className="group-hover:text-cool-indigo mt-6 text-lg font-bold tracking-tight transition-colors">
+								{t(`groups.${group.key}`)}
+							</h3>
+							<ul className="border-line mt-5 space-y-3 border-t pt-5">
+								{group.skills.map((skill) => (
+									<li key={skill} className="text-muted flex items-center gap-2.5 text-sm">
+										<span className="cool-dot h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+										{skill}
+									</li>
+								))}
+							</ul>
+						</article>
+					);
+				})}
+			</div>
 		</section>
 	);
 }
+
+export default Skills;

@@ -1,28 +1,38 @@
 {
 	"Metadata": {
-		"title": "Behzat Bilgin Erdem | Frontend Geliştirici",
-		"description": "Behzat Bilgin, Ankara'da yaşayan, +5 yıllık deneyime sahip bir frontend geliştiricisidir."
+		"title": "Behzat Bilgin Erdem — Frontend & Ürün Geliştiricisi",
+		"description": "React, Next.js ve TypeScript ile hızlı, erişilebilir ve özenli web ürünleri geliştiren, 5+ yıllık deneyime sahip frontend geliştirici."
 	},
 	"Blog": {
-		"title": "Blog",
-		"description": "Frontend geliştirme, mobil uygulamalar ve daha fazlası hakkında yazılarım.",
+		"title": "Saha Notları",
+		"description": "Frontend mühendisliği, yapay zeka araçları ve daha iyi ürünler hakkında fikirler.",
 		"all": "Tümü",
 		"backToBlogs": "Tüm yazılara dön",
 		"published": "Yayınlanma",
-		"readTime": "Okuma Süresi",
+		"readTime": "Okuma süresi",
 		"minRead": "dk okuma",
-		"latest": "Son Yazılar",
-		"viewAll": "Tüm Yazıları Gör",
+		"eyebrow": "Saha notları",
+		"latestTitle": "Düşüncelerimi paylaşıyorum.",
+		"latestDescription": "Frontend mühendisliği, yapay zeka araçları ve kodun arkasındaki kararlar hakkında notlar.",
+		"latest": "Son yazılar",
+		"viewAll": "Tüm yazıları oku",
+		"expandTags": "Etiketleri genişlet",
+		"collapseTags": "Etiketleri daralt",
 		"postNotFound": "Yazı Bulunamadı"
 	},
 	"Navigation": {
 		"Home": "Ana Sayfa",
 		"Projects": "Projeler",
-		"Skills": "Yetenekler",
+		"About": "Hakkımda",
+		"Skills": "Teknolojiler",
 		"Contact": "İletişim",
-		"Blog": "Blog",
+		"Blog": "Yazılar",
 		"toggleMenu": "Menüyü aç veya kapat",
-		"newPosts": "{count, plural, =0 {Yeni içerik var} other {# yeni blog yazısı yayınlandı}}"
+		"mainNavigation": "Ana menü",
+		"hireMe": "İletişime geç",
+		"darkTheme": "Koyu temaya geç",
+		"lightTheme": "Açık temaya geç",
+		"newPosts": "{count, plural, =0 {Yeni içerik var} one {# yeni blog yazısı yayınlandı} other {# yeni blog yazısı yayınlandı}}"
 	},
 	"Share": {
 		"button": "Yazıyı Paylaş",
@@ -46,43 +56,114 @@
 		"backHome": "Ana sayfaya dön"
 	},
 	"Intro": {
-		"greeting": "Merhaba, ben Bilgin.",
-		"text": "<b>+5 yıllık</b> deneyime sahip bir <b>frontend geliştiricisiyim</b>. <i>Web siteleri ve uygulamalar</i> geliştirmekten keyif alıyorum. Odak noktam <u>React</u> (Next.js) ve <u>React Native</u> (Expo).",
-		"contactBtn": "Benimle iletişime geçin"
+		"availability": "Freelance ve tam zamanlı işlere açığım",
+		"role": "Frontend & ürün geliştirici",
+		"location": "Ankara, Türkiye · Uzaktan çalışmaya uygun",
+		"headlineLead": "İyi çalışan, iyi hissettiren",
+		"headlineAccent": "web ürünleri geliştiriyorum.",
+		"description": "Ben Bilgin. 5+ yıllık deneyimimle yapay zeka panellerinden Web3 platformlarına kadar karmaşık fikirleri sade, responsive ve bakımı kolay arayüzlere dönüştürüyorum.",
+		"contactBtn": "Birlikte çalışalım",
+		"workBtn": "Projelerimi keşfet",
+		"experience": "5+ yıl",
+		"experienceLabel": "web deneyimi",
+		"portraitAlt": "Behzat Bilgin Erdem",
+		"linkedinLabel": "LinkedIn profilimi görüntüle",
+		"githubLabel": "GitHub profilimi görüntüle",
+		"scroll": "Keşfetmek için kaydır"
 	},
 	"Projects": {
-		"title": "Projelerim",
+		"eyebrow": "Seçili projeler",
+		"title": "Gerçek problemler için üretilen deneyimler.",
+		"description": "Ürün arayüzleri, yaratıcı araçlar ve topluluk projelerinden bir seçki. Her birini kullanıcılarını merkeze alarak şekillendirdim.",
 		"openProject": "{title} projesini ziyaret et",
+		"projectImageAlt": "{title} projesinden bir önizleme",
+		"sourceCode": "Kaynak kodu görüntüle",
+		"liveProject": "Canlı projeyi görüntüle",
 		"NexArb": {
-			"title": "NexArb",
-			"description": "Solana tabanlı açık kaynaklı bir işlem platformunda frontend geliştiricisi olarak çalışıyorum. Kullanıcıların cüzdanlarıyla teklif oluşturmasını, teklifleri kabul etmesini, reddetmesini ve yanıtlamasını sağlayan; karmaşık blockchain detaylarını gizleyen responsive ekranlar geliştiriyorum."
+			"category": "Açık kaynak · Web3",
+			"description": "Açık kaynaklı bir Solana işlem platformu. Karmaşık işlemleri sade hale getiren cüzdan bağlantılı teklif akışları ve responsive paneller geliştiriyorum."
 		},
 		"ITRANSL8": {
-			"title": "ITRANSL8",
-			"description": "Yapay zeka destekli çeviri ve dublaj çalışma alanı. Açılış sayfası, kimlik doğrulama akışı ve proje oluşturma, dil seçimi, video yükleme, gelişmiş ayarlar ve üretim durumunu yöneten MVP kontrol panelini geliştirdim."
+			"category": "Yapay zeka · SaaS",
+			"description": "Yapay zeka destekli çeviri ve dublaj çalışma alanı. Açılış sayfası, kimlik doğrulama ve video projeleri ile üretim durumunu yöneten eksiksiz bir MVP paneli geliştirdim."
 		},
 		"Kromaweft": {
-			"title": "Kromaweft",
-			"description": "Tasarımcılar için tarayıcı tabanlı OKLCH renk plakası stüdyosu. Etkileşimli 2D/3D renk kontrolleri, sürüklenebilir simetri noktaları, düzenlenebilir palet rolleri, canlı arayüz önizlemeleri, yerel kayıt, paylaşılabilir plakalar ve PNG/SVG dışa aktarımını geliştirdim."
+			"category": "Yaratıcı araçlar",
+			"description": "Tasarımcılar için etkileşimli renk kontrolleri, canlı arayüz önizlemeleri, yerel kayıt, paylaşılabilir plakalar ve görsel dışa aktarımı sunan tarayıcı tabanlı OKLCH renk stüdyosu."
 		},
 		"Ankara Lindy Hop": {
-			"title": "Ankara Lindy Hop",
-			"description": "2018'den beri swing kültürünü paylaşan Ankara Lindy Hop topluluğunun resmi web sitesi. GSAP animasyonları, etkinlikler, blog yazıları, topluluk ilkeleri, iletişim akışları ve SEO desteği içeren responsive Next.js deneyimini geliştirdim."
+			"category": "Topluluk platformu",
+			"description": "Ankara swing dans topluluğunun resmi web sitesi. Etkinlikler, yazılar, topluluk ilkeleri ve SEO desteği içeren responsive bir Next.js deneyimi geliştirdim."
+		}
+	},
+	"About": {
+		"eyebrow": "Nasıl çalışıyorum",
+		"title": "Özenli mühendislik. Net iletişim.",
+		"description": "Kurucu ve ekiplerle birlikte ürün fikirlerini güvenilir, özenle tasarlanmış deneyimlere dönüştürüyorum. Kullanıcıların hissettiği detaylarla, ekiplerin bakımını yapabildiği kod arasında denge kuruyorum.",
+		"servicesLabel": "Size nasıl yardımcı olabilirim",
+		"experienceLabel": "Deneyim yolculuğum",
+		"services": {
+			"product": {
+				"title": "Ürün arayüzleri",
+				"description": "Karmaşık iş akışlarını anlaşılır, responsive panellere ve kullanıcı dostu ürün ekranlarına dönüştürüyorum."
+			},
+			"websites": {
+				"title": "Pazarlama siteleri",
+				"description": "Hikâyenizi net anlatan, ziyaretçilere harekete geçme nedeni veren hızlı ve erişilebilir web siteleri."
+			},
+			"mvp": {
+				"title": "MVP ve entegrasyonlar",
+				"description": "Fikirleri çalışan ürünlere dönüştürüyor; kimlik doğrulama, API ve veri akışlarını sorunsuz birleştiriyorum."
+			}
+		},
+		"experiences": {
+			"first": {
+				"date": "2020",
+				"title": "Frontend Geliştirici",
+				"location": "Ankara, TR",
+				"description": "Altı aylık odaklı çalışmanın ardından doğrudan ilk frontend geliştirici işime başladım."
+			},
+			"fullstack": {
+				"date": "2021 — 2023",
+				"title": "Frontend Geliştirici",
+				"location": "Ankara & Denver",
+				"description": "Birkaç farklı ekibin frontend projelerini geliştirdim ve yetkinliğimi full-stack dünyasına genişlettim."
+			},
+			"freelance": {
+				"date": "2023 — Bugün",
+				"title": "Freelance Geliştirici",
+				"location": "Uzaktan",
+				"description": "React, Next.js ve TypeScript ile web ve mobil ürünler geliştiriyor; tam zamanlı fırsatlara açığım."
+			}
 		}
 	},
 	"Skills": {
-		"title": "Yeteneklerim"
+		"eyebrow": "Araç kutusu",
+		"title": "İşe göre seçilen, pratik bir teknoloji yığını.",
+		"description": "Teknoloji ürünün hizmetindedir. Sonuç: hızlı, bakımı kolay ve ekibinize kolayca devredilebilen yazılımlar.",
+		"groups": {
+			"frontend": "Frontend",
+			"mobile": "Mobil",
+			"backend": "Backend & veri",
+			"workflow": "İş akışı"
+		}
 	},
 	"Contact": {
-		"title": "İletişime Geçin",
-		"description": "Yeni profesyonel fırsatları değerlendirmeye her zaman açığım. Aklınızda belirli bir teklif varsa veya yalnızca iletişim kurmak isterseniz bana ulaşmaktan çekinmeyin; en kısa sürede size dönüş yapacağım.",
-		"sendEmail": "E-posta Gönder",
-		"copyAddress": "Adresi Kopyala",
+		"eyebrow": "Bir fikriniz mi var?",
+		"title": "Birlikte iyi bir şeyler inşa edelim.",
+		"description": "Bir proje, bir pozisyon veya henüz şekillenmekte olan bir fikriniz mi var? Ne inşa ettiğinizi anlatın, en uygun yolu birlikte bulalım.",
+		"opportunities": "Freelance projeler · Tam zamanlı roller · İş birlikleri",
+		"emailSubject": "Portföy üzerinden iletişim",
+		"emailLabel": "bbilgin.erdem@gmail.com",
+		"sendEmail": "E-posta gönder",
+		"copyAddress": "E-postayı kopyala",
 		"copied": "E-posta panoya kopyalandı!",
-		"info": "Ankara, Türkiye Merkezli • Uzaktan Çalışmaya Açık"
+		"copyError": "E-posta kopyalanamadı. Lütfen adresi manuel olarak kopyalayın.",
+		"info": "Ankara, Türkiye merkezli · Uzaktan çalışmaya açık"
 	},
 	"Footer": {
 		"rights": "© 2026 Behzat Bilgin Erdem. Tüm hakları saklıdır.",
-		"aboutStr": "<b>Bu web sitesi hakkında:</b> React & Next.js (App Router & Server Actions), Typescript, Tailwind CSS, Framer Motion, React Email & Resend, Vercel hosting, MDX ve daha fazlasıyla oluşturuldu."
+		"aboutStr": "<b>Next.js</b>, <b>TypeScript</b> ve <b>Tailwind CSS</b> ile tasarlandı ve geliştirildi.",
+		"backToTop": "Başa dön"
 	}
 }
