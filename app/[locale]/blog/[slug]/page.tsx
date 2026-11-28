@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: Props) {
 						<div className="flex items-center gap-3 sm:ml-auto">
 							<div
 								aria-hidden="true"
-								className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-tr from-blue-500 to-purple-500 text-xs font-bold text-white"
+								className="bg-accent-soft text-accent flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold"
 							>
 								BE
 							</div>

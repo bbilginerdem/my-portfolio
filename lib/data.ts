@@ -1,7 +1,7 @@
-import alhImg from "@/public/images/alh.webp";
-import itransl8Img from "@/public/images/itransl8.png";
-import kromaweftImg from "@/public/images/kromaweft.webp";
-import nextArbImg from "@/public/images/nexarb.png";
+import alhCover from "@/public/images/alh-cover.webp";
+import itransl8Cover from "@/public/images/itransl8-cover.webp";
+import kromaweftCover from "@/public/images/kromaweft-cover.webp";
+import nexarbCover from "@/public/images/nexarb-cover.webp";
 
 export const links = [
 	{
@@ -34,36 +34,28 @@ export const projectsData = [
 	{
 		title: "NexArb",
 		tags: ["Next.js", "TypeScript", "Web3", "Zustand"],
-		imageUrl: nextArbImg,
-		imageClassName: "object-top",
-		frameClassName: "bg-[#241442]",
+		imageUrl: nexarbCover,
 		link: "https://github.com/NexArb/WebApp",
 		linkType: "source",
 	},
 	{
 		title: "ITRANSL8",
 		tags: ["Next.js", "Prisma", "TypeScript"],
-		imageUrl: itransl8Img,
-		imageClassName: "object-left-top",
-		frameClassName: "bg-[#e8edf7]",
+		imageUrl: itransl8Cover,
 		link: "https://itransl8.com",
 		linkType: "live",
 	},
 	{
 		title: "Kromaweft",
 		tags: ["React", "TypeScript", "OKLCH", "PWA"],
-		imageUrl: kromaweftImg,
-		imageClassName: "object-top",
-		frameClassName: "bg-[#111114]",
+		imageUrl: kromaweftCover,
 		link: "https://3d-colour-plate.vercel.app/",
 		linkType: "live",
 	},
 	{
 		title: "Ankara Lindy Hop",
 		tags: ["Next.js", "GSAP", "Tailwind"],
-		imageUrl: alhImg,
-		imageClassName: "object-contain p-10 sm:p-14",
-		frameClassName: "bg-[#1b1710]",
+		imageUrl: alhCover,
 		link: "https://github.com/bbilginerdem/alh",
 		linkType: "source",
 	},

@@ -1,20 +1,18 @@
 "use client";
 
 import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, MapPin } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useActiveSectionContext } from "@/context/ActiveSectionContextProvider";
 import { Link } from "@/i18n/navigation";
 import { useSectionInView } from "@/lib/hooks";
-import profilePic from "@/public/images/pp.jpg";
+import profilePic from "@/public/images/pp.webp";
 import { GitHubIcon, LinkedInIcon } from "../ui/Icons";
 
 function Intro() {
 	const { ref } = useSectionInView("Home", 0.3);
 	const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
 	const t = useTranslations("Intro");
-	const reduceMotion = useReducedMotion();
 
 	const handleContactClick = () => {
 		setActiveSection("Contact");
@@ -42,15 +40,11 @@ function Intro() {
 			</div>
 
 			<div className="mt-12 grid items-center gap-14 lg:mt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.65fr)] lg:gap-16">
-				<motion.div
-					initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-				>
+				<div className="hero-enter">
 					<p className="eyebrow">{t("role")}</p>
 					<h1 className="display-title mt-6 max-w-4xl text-[clamp(3.25rem,6.2vw,5.8rem)] leading-[0.92]">
 						<span className="block">{t("headlineLead")}</span>
-						<span className="gradient-text mt-2 block italic">{t("headlineAccent")}</span>
+						<span className="text-accent mt-2 block italic">{t("headlineAccent")}</span>
 					</h1>
 					<p className="text-muted mt-7 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">
 						{t("description")}
@@ -105,15 +99,9 @@ function Intro() {
 							<GitHubIcon size={20} />
 						</a>
 					</div>
-				</motion.div>
+				</div>
 
-				<motion.div
-					initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 24 }}
-					animate={{ opacity: 1, scale: 1, y: 0 }}
-					transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-					className="relative mx-auto w-full max-w-[25rem] lg:mx-0 lg:ml-auto"
-				>
-					<div className="portrait-aura absolute -inset-6 rounded-[2.75rem]" aria-hidden="true" />
+				<div className="hero-enter hero-enter-delay relative mx-auto w-full max-w-[25rem] lg:mx-0 lg:ml-auto">
 					<div
 						className="border-accent/35 absolute -inset-3 rotate-2 rounded-[2.25rem] border"
 						aria-hidden="true"
@@ -122,14 +110,13 @@ function Intro() {
 						<Image
 							src={profilePic}
 							alt={t("portraitAlt")}
-							quality={95}
+							quality={75}
 							priority
 							width={640}
 							height={800}
 							sizes="(min-width: 1024px) 25rem, (min-width: 640px) 22rem, calc(100vw - 4rem)"
 							className="aspect-[4/5] w-full object-cover object-center"
 						/>
-						<div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black/35 to-transparent" />
 					</div>
 
 					<div className="border-line bg-surface/95 absolute -bottom-6 -left-3 flex items-center gap-3 rounded-2xl border p-4 shadow-xl backdrop-blur-md sm:-left-6 sm:p-5">
@@ -145,7 +132,7 @@ function Intro() {
 							</span>
 						</span>
 					</div>
-				</motion.div>
+				</div>
 			</div>
 
 			<div className="border-line mt-16 flex flex-wrap items-center justify-between gap-5 border-t pt-6 sm:mt-20">

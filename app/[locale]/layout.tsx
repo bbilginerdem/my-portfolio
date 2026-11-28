@@ -12,6 +12,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { Toaster } from "sonner";
 import Footer from "@/components/layout/Footer";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
+import PageBackdrop from "@/components/layout/PageBackdrop";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import ActiveSectionContextProvider from "@/context/ActiveSectionContextProvider";
 import ThemeContextProvider from "@/context/ThemeContext";
@@ -111,7 +112,7 @@ export default async function RootLayout({
 				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
 			</head>
 			<body className="relative pt-24 sm:pt-28">
-				<div className="site-grid" aria-hidden="true" />
+				<PageBackdrop />
 				<NextIntlClientProvider messages={messages}>
 					<ThemeContextProvider>
 						<ActiveSectionContextProvider>
@@ -120,7 +121,7 @@ export default async function RootLayout({
 							{children}
 							<Footer />
 							<Toaster position="top-right" richColors closeButton />
-							<Analytics />
+							{process.env.VERCEL === "1" && <Analytics />}
 						</ActiveSectionContextProvider>
 						<ThemeSwitch />
 						<LanguageSwitch />

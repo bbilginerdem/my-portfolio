@@ -28,7 +28,7 @@ export default function Contact() {
 			<div className="bg-ink text-canvas relative overflow-hidden rounded-[2rem] px-6 py-10 shadow-[0_30px_90px_-45px_rgb(0_0_0_/_60%)] sm:px-10 sm:py-14 lg:px-14 lg:py-16">
 				<div className="cool-rule absolute inset-x-0 top-0 h-px opacity-80" aria-hidden="true" />
 				<div
-					className="contact-aurora absolute -top-32 -right-32 h-[32rem] w-[32rem]"
+					className="bg-cool-violet/15 absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl"
 					aria-hidden="true"
 				/>
 				<ArrowUpRight
@@ -38,20 +38,20 @@ export default function Contact() {
 				/>
 
 				<div className="relative max-w-4xl">
-					<p className="eyebrow">{t("eyebrow")}</p>
+					<p className="panel-eyebrow">{t("eyebrow")}</p>
 					<h2 className="display-title mt-6 text-[clamp(3rem,7vw,6.5rem)] leading-[0.92]">
 						{t("title")}
 					</h2>
-					<p className="text-canvas/70 mt-7 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">
+					<p className="text-panel-muted mt-7 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">
 						{t("description")}
 					</p>
-					<p className="text-canvas/45 mt-6 text-[0.7rem] font-bold tracking-[0.14em] uppercase">
+					<p className="text-panel-subtle mt-6 text-[0.7rem] font-bold tracking-[0.14em] uppercase">
 						{t("opportunities")}
 					</p>
 
 					<a
 						href={`mailto:${email}?subject=${encodeURIComponent(t("emailSubject"))}`}
-						className="group border-canvas/25 font-reading hover:border-accent hover:text-accent mt-10 inline-flex max-w-full items-center gap-3 border-b pb-2 text-2xl tracking-tight transition-colors sm:text-3xl"
+						className="group border-canvas/25 font-reading hover:border-panel-accent hover:text-panel-accent mt-10 inline-flex max-w-full items-center gap-3 border-b pb-2 text-2xl tracking-tight transition-colors sm:text-3xl"
 					>
 						<span className="break-all">{t("emailLabel")}</span>
 						<ArrowUpRight
@@ -84,7 +84,7 @@ export default function Contact() {
 					</div>
 				</div>
 
-				<div className="border-canvas/15 text-canvas/50 relative mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs">
+				<div className="border-canvas/15 text-panel-muted relative mt-12 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs">
 					<p>{t("info")}</p>
 					<span className="font-mono text-[0.65rem] tracking-wider uppercase">
 						Ankara / 39.93° N

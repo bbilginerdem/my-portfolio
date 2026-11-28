@@ -55,20 +55,9 @@ function ProgressBarInner() {
 			}}
 		>
 			<div
-				className={
-					"h-full bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 shadow-[0_0_10px_rgba(99,102,241,0.5)] transition-all duration-500 ease-out dark:from-indigo-400 dark:via-fuchsia-400 dark:to-rose-400"
-				}
+				className="bg-accent h-full transition-all duration-500 ease-out"
 				style={{
 					width: `${progress}%`,
-				}}
-			/>
-
-			<div
-				className="absolute top-0 h-full w-37.5 opacity-100"
-				style={{
-					left: `${progress}%`,
-					transform: "translateX(-100%)",
-					background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent)",
 				}}
 			/>
 		</progress>

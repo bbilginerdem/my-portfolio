@@ -19,7 +19,9 @@
 	--cool-indigo: #4f46e5;
 	--cool-violet: #7c3aed;
 	--cool-cyan: #0e7490;
-	--cool-gradient: linear-gradient(115deg, #c83c17 0%, #be185d 32%, #4f46e5 66%, #0e7490 100%);
+	--panel-accent: #ff8b69;
+	--panel-muted: rgb(244 240 231 / 74%);
+	--panel-subtle: rgb(244 240 231 / 64%);
 	--success: #2d7a4b;
 }
 
@@ -39,7 +41,9 @@
 	--cool-indigo: #818cf8;
 	--cool-violet: #a78bfa;
 	--cool-cyan: #22d3ee;
-	--cool-gradient: linear-gradient(115deg, #ff7047 0%, #e879f9 32%, #818cf8 66%, #22d3ee 100%);
+	--panel-accent: #a92f10;
+	--panel-muted: rgb(25 24 20 / 74%);
+	--panel-subtle: rgb(25 24 20 / 64%);
 	--success: #83d5a0;
 }
 
@@ -60,6 +64,9 @@
 	--color-cool-indigo: var(--cool-indigo);
 	--color-cool-violet: var(--cool-violet);
 	--color-cool-cyan: var(--cool-cyan);
+	--color-panel-accent: var(--panel-accent);
+	--color-panel-muted: var(--panel-muted);
+	--color-panel-subtle: var(--panel-subtle);
 	--color-success: var(--success);
 }
 
@@ -87,37 +94,25 @@ body {
 	outline-offset: 4px;
 }
 
-.site-grid {
-	position: fixed;
-	z-index: 0;
-	inset: 0;
-	pointer-events: none;
-	background-image:
-		radial-gradient(
-			circle at 8% 16%,
-			color-mix(in srgb, var(--cool-cyan) 11%, transparent),
-			transparent 26rem
-		),
-		radial-gradient(
-			circle at 88% 2%,
-			color-mix(in srgb, var(--cool-violet) 13%, transparent),
-			transparent 28rem
-		),
-		radial-gradient(
-			circle at 58% 8%,
-			color-mix(in srgb, var(--accent) 7%, transparent),
-			transparent 22rem
-		),
-		linear-gradient(to right, var(--line) 1px, transparent 1px),
-		linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-	background-size:
-		auto,
-		auto,
-		auto,
-		5.5rem 5.5rem,
-		5.5rem 5.5rem;
-	mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / 35%) 42%, transparent 78%);
-	opacity: 0.55;
+.site-backdrop {
+	background-image: linear-gradient(
+		115deg,
+		color-mix(in srgb, var(--cool-cyan) 20%, transparent) 0%,
+		color-mix(in srgb, var(--cool-violet) 16%, transparent) 30%,
+		transparent 58%,
+		color-mix(in srgb, var(--accent) 18%, transparent) 100%
+	);
+	filter: blur(36px);
+	transform: scale(1.08);
+}
+
+.tile-grid {
+	opacity: 0.5;
+}
+
+.backdrop-fade {
+	-webkit-mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 100%);
+	mask-image: linear-gradient(to bottom, black 0%, black 52%, transparent 100%);
 }
 
 .page-shell {
@@ -132,110 +127,79 @@ body {
 	@apply font-reading tracking-[-0.045em] text-balance;
 }
 
+@keyframes hero-enter {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.hero-enter {
+	animation: hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+	animation-delay: 120ms;
+}
+
+@keyframes mobile-menu-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.mobile-menu-enter {
+	animation: mobile-menu-enter 200ms ease-out both;
+}
+
+@keyframes not-found-enter {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.not-found-enter {
+	animation: not-found-enter 500ms ease-out both;
+}
+
 .eyebrow {
 	@apply text-[0.7rem] font-bold tracking-[0.18em] text-accent uppercase;
 }
 
-.gradient-text {
-	background-image: var(--cool-gradient);
-	background-position: center;
-	background-size: 100% 100%;
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+.panel-eyebrow {
+	@apply text-[0.7rem] font-bold tracking-[0.18em] text-panel-accent uppercase;
 }
 
 .cool-rule {
-	background-image: linear-gradient(90deg, var(--cool-indigo), var(--cool-cyan));
+	background-color: var(--cool-indigo);
 }
 
 .cool-dot {
-	background-image: linear-gradient(135deg, var(--cool-indigo), var(--cool-cyan));
+	background-color: var(--cool-indigo);
 }
 
 .cool-icon {
-	background-image: linear-gradient(
-		135deg,
-		color-mix(in srgb, var(--cool-indigo) 16%, var(--surface)),
-		color-mix(in srgb, var(--cool-cyan) 20%, var(--surface))
-	);
+	background-color: color-mix(in srgb, var(--cool-indigo) 12%, var(--surface));
 	border: 1px solid color-mix(in srgb, var(--cool-indigo) 16%, transparent);
 	color: var(--cool-indigo);
 }
 
 .cool-card {
-	background-image: linear-gradient(
-		145deg,
-		color-mix(in srgb, var(--cool-indigo) 5%, var(--surface)),
-		var(--surface) 48%,
-		color-mix(in srgb, var(--cool-cyan) 5%, var(--surface))
-	);
-}
-
-.portrait-aura {
-	background-image: conic-gradient(
-		from 140deg,
-		var(--cool-cyan),
-		var(--cool-indigo),
-		var(--cool-violet),
-		var(--accent),
-		var(--cool-cyan)
-	);
-	filter: blur(26px);
-	opacity: 0.3;
-}
-
-.dark .portrait-aura {
-	opacity: 0.42;
-}
-
-.project-sheen {
-	background-image: linear-gradient(
-		135deg,
-		color-mix(in srgb, var(--cool-indigo) 18%, transparent),
-		transparent 45%,
-		color-mix(in srgb, var(--cool-cyan) 14%, transparent)
-	);
-	opacity: 0.55;
-	transition: opacity 500ms ease;
-}
-
-.panel-aurora {
-	background-image:
-		radial-gradient(
-			circle at 100% 0%,
-			color-mix(in srgb, var(--cool-violet) 34%, transparent),
-			transparent 48%
-		),
-		radial-gradient(
-			circle at 0% 100%,
-			color-mix(in srgb, var(--cool-cyan) 26%, transparent),
-			transparent 42%
-		);
-	mix-blend-mode: screen;
-	opacity: 0.65;
-	pointer-events: none;
-}
-
-.dark .panel-aurora {
-	mix-blend-mode: multiply;
-	opacity: 0.18;
-}
-
-.contact-aurora {
-	background-image:
-		radial-gradient(circle at 25% 50%, var(--cool-cyan), transparent 55%),
-		radial-gradient(circle at 65% 35%, var(--cool-violet), transparent 55%),
-		radial-gradient(circle at 90% 80%, var(--accent), transparent 50%);
-	filter: blur(48px);
-	mix-blend-mode: screen;
-	opacity: 0.32;
-	pointer-events: none;
-}
-
-.dark .contact-aurora {
-	mix-blend-mode: multiply;
-	opacity: 0.14;
+	background-color: var(--surface);
 }
 
 .borderBlack {

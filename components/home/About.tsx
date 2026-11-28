@@ -57,13 +57,12 @@ function About() {
 				</div>
 
 				<aside className="bg-ink text-canvas relative overflow-hidden rounded-[2rem] p-6 shadow-[0_24px_70px_-40px_rgb(0_0_0_/_55%)] sm:p-8 lg:p-10">
-					<div className="panel-aurora absolute inset-0" aria-hidden="true" />
 					<div className="relative">
 						<div className="flex items-center justify-between gap-4">
-							<p className="text-canvas/60 text-xs font-bold tracking-[0.16em] uppercase">
+							<p className="text-panel-subtle text-xs font-bold tracking-[0.16em] uppercase">
 								{t("experienceLabel")}
 							</p>
-							<span className="text-canvas/40 font-mono text-[0.7rem]">2020 — NOW</span>
+							<span className="text-panel-subtle font-mono text-[0.7rem]">2020 — NOW</span>
 						</div>
 
 						<ol className="mt-7">
@@ -72,18 +71,18 @@ function About() {
 									key={key}
 									className="border-canvas/15 grid gap-3 border-t py-6 sm:grid-cols-[7.5rem_1fr] sm:gap-5"
 								>
-									<time className="text-accent text-xs font-bold tracking-wide">
+									<time className="text-panel-accent text-xs font-bold tracking-wide">
 										{t(`experiences.${key}.date`)}
 									</time>
 									<div>
 										<h3 className="text-lg font-bold tracking-tight">
 											{t(`experiences.${key}.title`)}
 										</h3>
-										<p className="text-canvas/55 mt-1 flex items-center gap-1.5 text-xs">
+										<p className="text-panel-muted mt-1 flex items-center gap-1.5 text-xs">
 											<MapPin size={12} aria-hidden="true" />
 											{t(`experiences.${key}.location`)}
 										</p>
-										<p className="text-canvas/70 mt-3 text-sm leading-relaxed">
+										<p className="text-panel-muted mt-3 text-sm leading-relaxed">
 											{t(`experiences.${key}.description`)}
 										</p>
 									</div>

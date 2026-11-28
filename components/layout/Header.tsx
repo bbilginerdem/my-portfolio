@@ -2,13 +2,11 @@
 
 import { clsx } from "clsx";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useActiveSectionContext } from "@/context/ActiveSectionContextProvider";
 import { Link } from "@/i18n/navigation";
 import { links } from "@/lib/data";
-import { SITE_OWNER } from "@/lib/site";
 
 type HeaderProps = {
 	hasNewBlogContent?: boolean;
@@ -25,7 +23,6 @@ export default function Header({
 	const t = useTranslations("Navigation");
 	const intro = useTranslations("Intro");
 	const [isOpen, setIsOpen] = useState(false);
-	const reduceMotion = useReducedMotion();
 	const newContentLabel = t("newPosts", { count: recentPostCount });
 
 	useEffect(() => {
@@ -63,11 +60,11 @@ export default function Header({
 					href="/#home"
 					onClick={() => handleNavigation("Home")}
 					className="group flex items-center gap-3"
-					aria-label={SITE_OWNER}
 				>
 					<span className="bg-ink font-reading text-canvas grid h-10 w-10 place-items-center rounded-xl text-lg font-bold transition-transform duration-300 group-hover:-rotate-3">
 						BE
 					</span>
+					<span className="sr-only sm:hidden">Bilgin Erdem</span>
 					<span className="hidden leading-tight sm:block">
 						<span className="block text-sm font-bold tracking-tight">Bilgin Erdem</span>
 						<span className="text-muted mt-0.5 block text-[0.65rem] font-medium">
@@ -125,52 +122,46 @@ export default function Header({
 				</button>
 			</div>
 
-			<AnimatePresence>
-				{isOpen && (
-					<motion.nav
-						id="mobile-navigation"
-						aria-label={t("mainNavigation")}
-						initial={reduceMotion ? false : { opacity: 0, y: -12 }}
-						animate={{ opacity: 1, y: 0 }}
-						exit={{ opacity: 0, y: -8 }}
-						transition={{ duration: 0.2 }}
-						className="page-shell border-line bg-surface/95 absolute top-[4.75rem] rounded-2xl border p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+			{isOpen && (
+				<nav
+					id="mobile-navigation"
+					aria-label={t("mainNavigation")}
+					className="page-shell mobile-menu-enter border-line bg-surface/95 absolute top-[4.75rem] rounded-2xl border p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+				>
+					<ul className="flex flex-col">
+						{navLinks.map((link, index) => (
+							<li key={link.name}>
+								<Link
+									href={link.hash}
+									onClick={() => handleNavigation(link.name)}
+									aria-current={activeSection === link.name ? "location" : undefined}
+									className={clsx(
+										"flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition-colors",
+										activeSection === link.name
+											? "bg-ink text-canvas"
+											: "text-muted hover:bg-canvas hover:text-ink",
+									)}
+								>
+									<span className="flex items-center">
+										<span className="mr-3 font-mono text-[0.65rem] opacity-45">0{index + 1}</span>
+										{t(link.name as "Projects" | "About" | "Skills" | "Blog")}
+										{link.name === "Blog" && renderNewPostBadge()}
+									</span>
+									<ArrowUpRight size={16} aria-hidden="true" />
+								</Link>
+							</li>
+						))}
+					</ul>
+					<Link
+						href="/#contact"
+						onClick={() => handleNavigation("Contact")}
+						className="bg-accent-button mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-white"
 					>
-						<ul className="flex flex-col">
-							{navLinks.map((link, index) => (
-								<li key={link.name}>
-									<Link
-										href={link.hash}
-										onClick={() => handleNavigation(link.name)}
-										aria-current={activeSection === link.name ? "location" : undefined}
-										className={clsx(
-											"flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition-colors",
-											activeSection === link.name
-												? "bg-ink text-canvas"
-												: "text-muted hover:bg-canvas hover:text-ink",
-										)}
-									>
-										<span className="flex items-center">
-											<span className="mr-3 font-mono text-[0.65rem] opacity-45">0{index + 1}</span>
-											{t(link.name as "Projects" | "About" | "Skills" | "Blog")}
-											{link.name === "Blog" && renderNewPostBadge()}
-										</span>
-										<ArrowUpRight size={16} aria-hidden="true" />
-									</Link>
-								</li>
-							))}
-						</ul>
-						<Link
-							href="/#contact"
-							onClick={() => handleNavigation("Contact")}
-							className="bg-accent-button mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-white"
-						>
-							{t("hireMe")}
-							<ArrowUpRight size={16} aria-hidden="true" />
-						</Link>
-					</motion.nav>
-				)}
-			</AnimatePresence>
+						{t("hireMe")}
+						<ArrowUpRight size={16} aria-hidden="true" />
+					</Link>
+				</nav>
+			)}
 		</header>
 	);
 }

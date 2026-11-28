@@ -10,16 +10,7 @@ type ProjectProps = (typeof projectsData)[number] & {
 	index: number;
 };
 
-function Project({
-	title,
-	tags,
-	imageUrl,
-	imageClassName,
-	frameClassName,
-	link,
-	linkType,
-	index,
-}: ProjectProps) {
+function Project({ title, tags, imageUrl, link, linkType, index }: ProjectProps) {
 	const t = useTranslations("Projects");
 	const isWide = index === 0 || index === 3;
 	const linkLabel = t(linkType === "source" ? "sourceCode" : "liveProject");
@@ -30,21 +21,20 @@ function Project({
 				href={link}
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label={`${t("openProject", { title })} — ${linkLabel}`}
 				className="group border-line bg-surface hover:border-cool-indigo/40 flex h-full flex-col overflow-hidden rounded-[1.75rem] border transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_color-mix(in_srgb,var(--cool-indigo)_28%,transparent)]"
 			>
 				<div className="cool-rule h-px w-full opacity-70" aria-hidden="true" />
-				<div className={`relative aspect-[16/10] overflow-hidden ${frameClassName}`}>
+				<div className="bg-surface relative aspect-[16/10] overflow-hidden">
 					<Image
 						src={imageUrl}
 						alt={t("projectImageAlt", { title })}
 						quality={75}
-						sizes={isWide ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
-						className={`h-full w-full transition duration-700 ease-out group-hover:scale-[1.035] ${imageClassName}`}
-					/>
-					<div
-						className="project-sheen pointer-events-none absolute inset-0 group-hover:opacity-100"
-						aria-hidden="true"
+						sizes={
+							isWide
+								? "(min-width: 1024px) 58vw, (min-width: 640px) 90vw, calc(100vw - 2.5rem)"
+								: "(min-width: 1024px) 42vw, (min-width: 640px) 90vw, calc(100vw - 2.5rem)"
+						}
+						className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035]"
 					/>
 					<span className="absolute top-4 left-4 rounded-full border border-white/25 bg-black/55 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:top-5 sm:left-5">
 						{t(`${title}.category`)}
