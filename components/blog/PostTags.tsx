@@ -47,7 +47,7 @@ function ExpandButton({ isExpanded, onToggle, variant, label }: Readonly<ExpandB
 		<button
 			type="button"
 			onClick={handleClick}
-			className={`inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center rounded-full transition-colors ${containerClasses}`}
+			className={`inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center rounded-full transition-colors ${containerClasses}`}
 			aria-label={label}
 			title={label}
 		>

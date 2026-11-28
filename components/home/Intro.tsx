@@ -42,7 +42,7 @@ function Intro() {
 			<div className="mt-12 grid items-center gap-14 lg:mt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.65fr)] lg:gap-16">
 				<div className="hero-enter">
 					<p className="eyebrow">{t("role")}</p>
-					<h1 className="display-title mt-6 max-w-4xl text-[clamp(3.25rem,6.2vw,5.8rem)] leading-[0.92]">
+					<h1 className="display-title mt-6 max-w-4xl text-[clamp(2.75rem,6.2vw,5.8rem)] leading-[0.92]">
 						<span className="block">{t("headlineLead")}</span>
 						<span className="text-accent mt-2 block italic">{t("headlineAccent")}</span>
 					</h1>
@@ -50,11 +50,11 @@ function Intro() {
 						{t("description")}
 					</p>
 
-					<div className="mt-9 flex flex-col gap-3 min-[420px]:flex-row sm:mt-10">
+					<div className="mt-9 flex w-full flex-col gap-3 min-[420px]:w-auto min-[420px]:flex-row sm:mt-10">
 						<Link
 							href="/#contact"
 							onClick={handleContactClick}
-							className="group bg-accent-button hover:bg-accent-button-hover inline-flex min-h-13 items-center justify-center gap-3 rounded-full px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_var(--accent)] active:translate-y-0"
+							className="group bg-accent-button hover:bg-accent-button-hover inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-12px_var(--accent)] active:translate-y-0 min-[420px]:w-auto"
 						>
 							{t("contactBtn")}
 							<ArrowUpRight
@@ -65,7 +65,7 @@ function Intro() {
 						</Link>
 						<a
 							href="#projects"
-							className="group border-line bg-surface/60 text-ink hover:border-cool-indigo/40 hover:bg-surface hover:text-cool-indigo inline-flex min-h-13 items-center justify-center gap-3 rounded-full border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
+							className="group border-line bg-surface/60 text-ink hover:border-cool-indigo/40 hover:bg-surface hover:text-cool-indigo inline-flex min-h-13 w-full items-center justify-center gap-3 rounded-full border px-7 py-3.5 text-sm font-bold backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 active:translate-y-0 min-[420px]:w-auto"
 						>
 							{t("workBtn")}
 							<ArrowDown
@@ -84,7 +84,7 @@ function Intro() {
 							rel="noreferrer"
 							aria-label={t("linkedinLabel")}
 							title={t("linkedinLabel")}
-							className="text-muted hover:text-accent transition-colors"
+							className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors"
 						>
 							<LinkedInIcon size={20} />
 						</a>
@@ -94,7 +94,7 @@ function Intro() {
 							rel="noreferrer"
 							aria-label={t("githubLabel")}
 							title={t("githubLabel")}
-							className="text-muted hover:text-accent transition-colors"
+							className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors"
 						>
 							<GitHubIcon size={20} />
 						</a>

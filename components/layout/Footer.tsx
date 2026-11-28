@@ -34,7 +34,7 @@ function Footer() {
 						rel="noreferrer"
 						aria-label={intro("githubLabel")}
 						title={intro("githubLabel")}
-						className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-10 w-10 place-items-center rounded-full border transition-colors"
+						className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors"
 					>
 						<GitHubIcon size={17} />
 					</a>
@@ -44,7 +44,7 @@ function Footer() {
 						rel="noreferrer"
 						aria-label={intro("linkedinLabel")}
 						title={intro("linkedinLabel")}
-						className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-10 w-10 place-items-center rounded-full border transition-colors"
+						className="border-line text-muted hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors"
 					>
 						<LinkedInIcon size={17} />
 					</a>

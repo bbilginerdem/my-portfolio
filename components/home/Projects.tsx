@@ -22,7 +22,7 @@ function Projects() {
 				{t("title")}
 			</SectionHeading>
 
-			<div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+			<div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
 				{projectsData.map((project, index) => (
 					<Project key={project.title} index={index} {...project} />
 				))}

@@ -3,7 +3,7 @@
 import { clsx } from "clsx";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useActiveSectionContext } from "@/context/ActiveSectionContextProvider";
 import { Link } from "@/i18n/navigation";
 import { links } from "@/lib/data";
@@ -23,6 +23,7 @@ export default function Header({
 	const t = useTranslations("Navigation");
 	const intro = useTranslations("Intro");
 	const [isOpen, setIsOpen] = useState(false);
+	const headerRef = useRef<HTMLElement>(null);
 	const newContentLabel = t("newPosts", { count: recentPostCount });
 
 	useEffect(() => {
@@ -35,6 +36,27 @@ export default function Header({
 		globalThis.addEventListener("keydown", handleKeyDown);
 		return () => globalThis.removeEventListener("keydown", handleKeyDown);
 	}, []);
+
+	useEffect(() => {
+		if (!isOpen) return;
+
+		const handlePointerDown = (event: PointerEvent) => {
+			if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+				setIsOpen(false);
+			}
+		};
+		const desktopQuery = globalThis.matchMedia("(min-width: 1024px)");
+		const handleDesktopChange = () => {
+			if (desktopQuery.matches) setIsOpen(false);
+		};
+
+		document.addEventListener("pointerdown", handlePointerDown);
+		desktopQuery.addEventListener("change", handleDesktopChange);
+		return () => {
+			document.removeEventListener("pointerdown", handlePointerDown);
+			desktopQuery.removeEventListener("change", handleDesktopChange);
+		};
+	}, [isOpen]);
 
 	const handleNavigation = (name: (typeof links)[number]["name"]) => {
 		setActiveSection(name);
@@ -54,7 +76,7 @@ export default function Header({
 		) : null;
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
+		<header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-5">
 			<div className="page-shell border-line bg-canvas/85 relative flex h-16 items-center justify-between rounded-2xl border px-4 shadow-[0_10px_40px_-24px_rgb(0_0_0_/_35%)] backdrop-blur-xl sm:h-[4.5rem] sm:rounded-full sm:px-5">
 				<Link
 					href="/#home"
@@ -112,7 +134,7 @@ export default function Header({
 
 				<button
 					type="button"
-					className="border-line bg-surface text-ink hover:border-accent/40 hover:text-accent grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden"
+					className="border-line bg-surface text-ink hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors lg:hidden"
 					onClick={() => setIsOpen((open) => !open)}
 					aria-label={t("toggleMenu")}
 					aria-expanded={isOpen}
@@ -126,7 +148,7 @@ export default function Header({
 				<nav
 					id="mobile-navigation"
 					aria-label={t("mainNavigation")}
-					className="page-shell mobile-menu-enter border-line bg-surface/95 absolute top-[4.75rem] rounded-2xl border p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+					className="mobile-menu-enter border-line bg-surface/95 absolute top-[5.25rem] right-3 flex max-h-[calc(100svh-7rem)] w-[calc(100vw-1.5rem)] max-w-[18rem] flex-col overflow-y-auto overscroll-contain rounded-2xl border p-2.5 shadow-2xl backdrop-blur-xl sm:top-[6.25rem] sm:right-6 sm:max-w-[20rem] sm:p-3 lg:hidden"
 				>
 					<ul className="flex flex-col">
 						{navLinks.map((link, index) => (
@@ -136,7 +158,7 @@ export default function Header({
 									onClick={() => handleNavigation(link.name)}
 									aria-current={activeSection === link.name ? "location" : undefined}
 									className={clsx(
-										"flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition-colors",
+										"flex min-h-11 items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors",
 										activeSection === link.name
 											? "bg-ink text-canvas"
 											: "text-muted hover:bg-canvas hover:text-ink",
@@ -155,7 +177,7 @@ export default function Header({
 					<Link
 						href="/#contact"
 						onClick={() => handleNavigation("Contact")}
-						className="bg-accent-button mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-sm font-bold text-white"
+						className="bg-accent-button mt-2 flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white"
 					>
 						{t("hireMe")}
 						<ArrowUpRight size={16} aria-hidden="true" />

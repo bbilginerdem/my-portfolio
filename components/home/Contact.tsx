@@ -61,10 +61,10 @@ export default function Contact() {
 						/>
 					</a>
 
-					<div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
+					<div className="mt-8 flex w-full flex-col gap-3 min-[420px]:w-auto min-[420px]:flex-row">
 						<a
 							href={`mailto:${email}?subject=${encodeURIComponent(t("emailSubject"))}`}
-							className="group bg-accent-button hover:bg-accent-button-hover inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
+							className="group bg-accent-button hover:bg-accent-button-hover inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 active:translate-y-0 min-[420px]:w-auto"
 						>
 							<Mail size={17} aria-hidden="true" />
 							{t("sendEmail")}
@@ -72,7 +72,7 @@ export default function Contact() {
 						<button
 							type="button"
 							onClick={copyToClipboard}
-							className="border-canvas/20 text-canvas hover:border-cool-indigo/50 hover:bg-canvas/5 inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full border px-7 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5 active:translate-y-0"
+							className="border-canvas/20 text-canvas hover:border-cool-indigo/50 hover:bg-canvas/5 inline-flex min-h-13 w-full items-center justify-center gap-2.5 rounded-full border px-7 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5 active:translate-y-0 min-[420px]:w-auto"
 						>
 							{copied ? (
 								<Check size={17} aria-hidden="true" />
