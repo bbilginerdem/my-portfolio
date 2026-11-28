@@ -1,6 +1,6 @@
 import { Briefcase, Code, GraduationCap } from "lucide-react";
 import React from "react";
-import finalImg from "@/public/images/final.webp";
+import alhImg from "@/public/images/alh.webp";
 import itransl8Img from "@/public/images/itransl8.png";
 import kromaweftImg from "@/public/images/kromaweft.webp";
 import nextArbImg from "@/public/images/nexarb.png";
@@ -59,7 +59,7 @@ export const projectsData = [
 	{
 		title: "NexArb",
 		description:
-			"I am working as a frontend developer on this open source project for about 6 months and ongoing. Objective of the project is for users to be able to do transactions on solana using their wallet with ease.",
+			"An open-source Solana trading platform where I work on the frontend. I build wallet-connected offer flows and responsive dashboard screens that let users create, accept, reject, and reply to transactions without handling raw blockchain details.",
 		tags: ["React", "Next.js", "MongoDB", "Tailwind", "Web 3", "Zustand"],
 		imageUrl: nextArbImg,
 		link: "https://github.com/NexArb/WebApp",
@@ -67,26 +67,26 @@ export const projectsData = [
 	{
 		title: "ITRANSL8",
 		description:
-			"AI translation and dubbing tool. I have been working on frontend development for about a two months now. Finish MVP of dashboard and landing page with authentication using authjs.",
+			"An AI translation and dubbing workspace. I built the landing page, authentication flow, and MVP dashboard with project creation, language selection, video uploads, advanced settings, and generation status handling.",
 		tags: ["Prisma", "TypeScript", "Next.js", "Tailwind", "Shadcn"],
 		imageUrl: itransl8Img,
 		link: "https://itransl8.com",
 	},
 	{
-		title: "Final App",
-		description:
-			"A cross platform mobile application for high school students to just video, from variety of topics.",
-		tags: ["React Native", "Expo", "Context API", "Styled Components"],
-		imageUrl: finalImg,
-		link: "https://play.google.com/store/apps/details?id=com.finalokullari.finalvideo&pli=1",
-	},
-	{
 		title: "Kromaweft",
 		description:
-			"A browser-based studio for creating, previewing, and exporting geometry-driven OKLCH colour palettes.",
-		tags: ["React", "Vite", "OKLCH", "PWA"],
+			"A browser-based OKLCH colour plate studio for designers. I built interactive 2D and 3D colour controls, draggable symmetry anchors, editable palette roles, live UI previews, local saving, shareable plates, and PNG/SVG export.",
+		tags: ["React", "Vite", "TypeScript", "OKLCH", "PWA"],
 		imageUrl: kromaweftImg,
 		link: "https://3d-colour-plate.vercel.app/",
+	},
+	{
+		title: "Ankara Lindy Hop",
+		description:
+			"The official website for Ankara Lindy Hop, a community sharing swing culture since 2018. I built a responsive Next.js experience with GSAP animations, events, blog articles, community guidelines, contact flows, and SEO support.",
+		tags: ["Next.js", "React", "TypeScript", "Tailwind", "GSAP"],
+		imageUrl: alhImg,
+		link: "https://github.com/bbilginerdem/alh",
 	},
 ] as const;
 

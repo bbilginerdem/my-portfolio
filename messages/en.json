@@ -55,19 +55,19 @@
 		"openProject": "Visit {title}",
 		"NexArb": {
 			"title": "NexArb",
-			"description": "I am working as a frontend developer on this open source project for about 6 months and ongoing. Objective of the project is for users to be able to do transactions on solana using their wallet with ease."
+			"description": "An open-source Solana trading platform where I work on the frontend. I build wallet-connected offer flows and responsive dashboard screens that let users create, accept, reject, and reply to transactions without handling raw blockchain details."
 		},
 		"ITRANSL8": {
 			"title": "ITRANSL8",
-			"description": "AI translation and dubbing tool. I have been working on frontend development for about a two months now. Finish MVP of dashboard and landing page with authentication using authjs."
-		},
-		"Final App": {
-			"title": "Final App",
-			"description": "A cross platform mobile application for high school students to just video, from variety of topics."
+			"description": "An AI translation and dubbing workspace. I built the landing page, authentication flow, and MVP dashboard with project creation, language selection, video uploads, advanced settings, and generation status handling."
 		},
 		"Kromaweft": {
 			"title": "Kromaweft",
-			"description": "A browser-based studio for creating, previewing, and exporting geometry-driven OKLCH colour palettes."
+			"description": "A browser-based OKLCH colour plate studio for designers. I built interactive 2D and 3D colour controls, draggable symmetry anchors, editable palette roles, live UI previews, local saving, shareable plates, and PNG/SVG export."
+		},
+		"Ankara Lindy Hop": {
+			"title": "Ankara Lindy Hop",
+			"description": "The official website for Ankara Lindy Hop, a community sharing swing culture since 2018. I built a responsive Next.js experience with GSAP animations, events, blog articles, community guidelines, contact flows, and SEO support."
 		}
 	},
 	"Skills": {

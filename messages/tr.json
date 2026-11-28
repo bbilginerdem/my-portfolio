@@ -55,19 +55,19 @@
 		"openProject": "{title} projesini ziyaret et",
 		"NexArb": {
 			"title": "NexArb",
-			"description": "Yaklaşık 6 aydır bu açık kaynaklı projede frontend geliştirici olarak çalışıyorum ve devam ediyorum. Projenin amacı, kullanıcıların cüzdanlarını kullanarak solana üzerinde kolaylıkla işlem yapabilmelerini sağlamaktır."
+			"description": "Solana tabanlı açık kaynaklı bir işlem platformunda frontend geliştiricisi olarak çalışıyorum. Kullanıcıların cüzdanlarıyla teklif oluşturmasını, teklifleri kabul etmesini, reddetmesini ve yanıtlamasını sağlayan; karmaşık blockchain detaylarını gizleyen responsive ekranlar geliştiriyorum."
 		},
 		"ITRANSL8": {
 			"title": "ITRANSL8",
-			"description": "Yapay zeka çeviri ve dublaj aracı. Yaklaşık iki aydır frontend geliştirme üzerine çalışıyorum. Authjs kullanarak kimlik doğrulama ile kontrol paneli ve açılış sayfasının MVP'sini tamamladım."
-		},
-		"Final App": {
-			"title": "Final App",
-			"description": "Lise öğrencileri için çeşitli konulardaki eğitim videolarını izleyebilecekleri çapraz platform mobil uygulama."
+			"description": "Yapay zeka destekli çeviri ve dublaj çalışma alanı. Açılış sayfası, kimlik doğrulama akışı ve proje oluşturma, dil seçimi, video yükleme, gelişmiş ayarlar ve üretim durumunu yöneten MVP kontrol panelini geliştirdim."
 		},
 		"Kromaweft": {
 			"title": "Kromaweft",
-			"description": "Geometriye dayalı OKLCH renk paletlerini oluşturmak, önizlemek ve dışa aktarmak için tarayıcı tabanlı bir stüdyo."
+			"description": "Tasarımcılar için tarayıcı tabanlı OKLCH renk plakası stüdyosu. Etkileşimli 2D/3D renk kontrolleri, sürüklenebilir simetri noktaları, düzenlenebilir palet rolleri, canlı arayüz önizlemeleri, yerel kayıt, paylaşılabilir plakalar ve PNG/SVG dışa aktarımını geliştirdim."
+		},
+		"Ankara Lindy Hop": {
+			"title": "Ankara Lindy Hop",
+			"description": "2018'den beri swing kültürünü paylaşan Ankara Lindy Hop topluluğunun resmi web sitesi. GSAP animasyonları, etkinlikler, blog yazıları, topluluk ilkeleri, iletişim akışları ve SEO desteği içeren responsive Next.js deneyimini geliştirdim."
 		}
 	},
 	"Skills": {

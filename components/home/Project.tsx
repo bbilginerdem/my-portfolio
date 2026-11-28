@@ -24,20 +24,28 @@ function Project({ title, tags, imageUrl, link }: ProjectProps) {
 		<motion.div
 			ref={ref}
 			style={{ scale: scaleProgress, opacity: opacityProgress }}
-			className="group relative mb-2 last:mb-0 sm:mb-4"
+			className="group relative h-full"
 		>
 			<a
 				href={link}
 				target="_blank"
 				rel="noopener noreferrer"
-				className="relative block max-w-2xl overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition hover:bg-gray-200 sm:h-72 sm:pr-8 sm:group-even:pl-8 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+				aria-label={t("openProject", { title })}
+				className="flex h-full flex-col overflow-hidden rounded-lg border border-black/5 bg-gray-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
 			>
-				<div className="flex h-full flex-col px-4 py-3 pb-5 sm:max-w-[50%] sm:pt-6 sm:pr-2 sm:pl-6 sm:group-even:ml-72">
+				<Image
+					src={imageUrl}
+					alt={title}
+					quality={75}
+					sizes="(min-width: 640px) 50vw, 100vw"
+					className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+				/>
+				<div className="flex flex-1 flex-col p-4 sm:p-5">
 					<h3 className="text-lg font-semibold sm:text-xl">{title}</h3>
-					<p className="mt-1.5 leading-normal text-gray-950 dark:text-white/90">
+					<p className="mt-2 text-sm leading-relaxed text-gray-950 dark:text-white/90">
 						{t(`${title}.description`)}
 					</p>
-					<ul className="mt-3 flex flex-wrap gap-2 sm:mt-auto">
+					<ul className="mt-auto flex flex-wrap gap-2 pt-4">
 						{tags.map((tag) => (
 							<li
 								className="rounded-full bg-black px-3 py-0.5 text-[0.7rem] tracking-wider text-white uppercase dark:text-white"
@@ -48,13 +56,6 @@ function Project({ title, tags, imageUrl, link }: ProjectProps) {
 						))}
 					</ul>
 				</div>
-				<Image
-					src={imageUrl}
-					alt={title}
-					quality={75}
-					sizes="(min-width: 640px) 452px, 1px"
-					className="absolute top-6 -right-40 hidden w-113 rounded-t-lg shadow-2xl transition group-even:right-[initial] group-even:-left-40 group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:scale-[1.04] group-hover:-rotate-2 group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2 sm:block"
-				/>
 			</a>
 		</motion.div>
 	);

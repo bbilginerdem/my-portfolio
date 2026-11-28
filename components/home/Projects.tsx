@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Fragment } from "react";
 import { projectsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import SectionHeading from "../ui/SectionHeader";
@@ -14,11 +13,9 @@ function Projects() {
 	return (
 		<section ref={ref} id="projects" className="mb-20 scroll-mt-28">
 			<SectionHeading mb="mb6">{t("title")}</SectionHeading>
-			<div>
+			<div className="mx-auto grid w-full max-w-5xl gap-4 sm:grid-cols-2">
 				{projectsData.map((project) => (
-					<Fragment key={project.title}>
-						<Project {...project} />
-					</Fragment>
+					<Project key={project.title} {...project} />
 				))}
 			</div>
 		</section>
