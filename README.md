@@ -51,7 +51,7 @@ content/blog/en/my-new-post.mdx
 content/blog/tr/my-new-post.mdx
 ```
 
-Frontmatter fields: `title`, `publishDate` (ISO 8601, UTC), `author`, `excerpt`, `readingTime`, `tags`, `category`. Optional: `image`, `imageAlt`, `seo`, `lastModified`. Translate the `tags` per locale — the tag filter is generated from them.
+Frontmatter fields: `title`, `publishDate` (ISO 8601, UTC), `author`, `excerpt`, `readingTime`, `tags`, `category`. Optional: `image`, `imageAlt`, `seo`, `lastModified`. Translate the `tags` per locale — the tag filter is generated from them. Use `/portfolio-post-previews` when creating or validating custom cover artwork; localized OG images are generated automatically.
 
 ## 🛠️ Getting Started
 
@@ -63,7 +63,34 @@ pnpm start       # serve the production build
 pnpm lint        # Biome check + autofix
 ```
 
-## 🎯 Roadmap (TODOs)
+## 🎯 Roadmap
+
+Focused on two outcomes: converting visitors into freelance or company conversations, and making the bilingual blog easier to discover.
+
+### Now — Win attention and trust
+
+- [x] **Sharpen the hiring story:** clear services, experience proof, measurable project outcomes, and one primary contact CTA in both locales.
+- [x] **Protect quality and trust:** fix dark-mode flash, encode tag query parameters, add security headers, and establish Lighthouse and accessibility baselines.
+
+### Next — Grow the blog audience
+
+- [x] **Improve post previews:** render cover images and add localized, branded OG images for every post.
+- [ ] **Make content discoverable:** add `BlogPosting`, `Person`, `BreadcrumbList`, and `WebSite` JSON-LD, plus RSS/Atom/JSON Feed and static search.
+- [ ] **Improve long-form reading:** enable GFM tables, linked headings, and a generated table of contents for long posts.
+- [ ] **Make publishing reliable:** validate frontmatter at build time, compute reading time automatically, and maintain a sustainable EN/TR publishing cadence.
+
+### Later — Scale after validation
+
+- [ ] **Strengthen engineering foundations:** add tests and CI, typed translations and environment variables, cache/ISR improvements, and image optimization.
+- [ ] **Add audience features selectively:** comments, newsletter, and PWA support only when they serve a proven growth goal.
+
+### Quality baseline
+
+Local production baseline captured with Lighthouse 13.6.0 on 2026-11-29:
+
+- **English homepage:** mobile 75 performance / 100 accessibility / 100 best practices / 92 SEO; desktop 99 / 100 / 100 / 92.
+- **Accessibility:** 100 on the English homepage, Turkish homepage, English blog index, and Turkish article.
+- **Local SEO note:** the canonical audit points at the production domain during localhost testing, which accounts for the 92 SEO score.
 
 ### ✅ Shipped recently
 
@@ -74,55 +101,6 @@ pnpm lint        # Biome check + autofix
 - [x] **Correct sitemap** — locale-prefixed URLs for both locales with hreflang alternates (previously every entry pointed at an unprefixed URL that 404'd).
 - [x] **Deterministic post dates** pinned to UTC, so a post cannot render as "yesterday" depending on server timezone.
 - [x] **Latest posts on the homepage** and **clickable project cards**.
-
-### 🔍 SEO & Discovery
-
-- [ ] **Dynamic OG images** per post with [`next/og`](https://nextjs.org/docs/app/api-reference/file-conventions/opengraph-image) `ImageResponse` (`opengraph-image.tsx`), localized and branded.
-- [ ] **JSON-LD structured data**: `BlogPosting`, `Person`, `BreadcrumbList` and `WebSite` with search action.
-- [ ] **RSS / Atom / JSON Feed** via a route handler (`app/feed.xml/route.ts`) so the blog is subscribable.
-- [ ] **Image sitemap entries** and `lastModified` sourced from git history rather than `publishDate`.
-- [ ] **Post cover images**: the `image` / `imageAlt` frontmatter fields exist but are unused — render them as the card hero and OG fallback.
-
-### 📦 Content Pipeline
-
-- [ ] **Type-safe content layer**: replace `gray-matter` + `as BlogMetadata` casts with [Velite](https://velite.js.org/) or [Content Collections](https://content-collections.dev/) so frontmatter is zod-validated at build time.
-- [ ] **Computed reading time** (`reading-time`) instead of a hand-maintained `readingTime` number that drifts from the actual word count.
-- [ ] **remark-gfm + rehype-slug** for tables, autolinked headings and a generated table of contents on long posts.
-- [ ] **MDX components map**: reusable callouts, figures and comparison blocks inside posts.
-
-### ⚡ Performance & Rendering
-
-- [ ] **Next.js 16 Cache Components** (`cacheComponents`) for the blog index, which is currently fully dynamic because it reads `searchParams` for the tag filter — wrap the filtered list in Suspense and keep the shell static.
-- [ ] **ISR + on-demand revalidation** (`revalidateTag` from a deploy hook) so publishing a post does not require a full rebuild.
-- [ ] **React 19 `<ViewTransition />`** page transitions (with `view-transition-name`) so a blog card morphs into the post — replacing the "Page Transitions" item that would otherwise need Framer Motion plumbing.
-- [ ] **PWA** with [Serwist](https://serwist.pages.dev/) (`@serwist/next`): manifest, offline shell, precached fonts.
-- [ ] **AVIF** in `images.formats`, explicit `sizes` on every `next/image`, and blur placeholders.
-- [ ] **Vercel Speed Insights** + Web Vitals reporting to catch regressions in the wild.
-
-### 🧪 Quality & DX
-
-- [ ] **Zero tests today** — add [Vitest](https://vitest.dev/) + React Testing Library for components, and [Playwright](https://playwright.dev/) E2E covering both locales, the tag filter and the 404 path.
-- [ ] **CI** (GitHub Actions): Biome, `tsc --noEmit`, unit + E2E tests, and a Lighthouse budget gate on every PR.
-- [ ] **axe-core** accessibility audit inside the Playwright run.
-- [ ] **Enable Biome's `a11y` and `suspicious` lint groups** and fix what they surface.
-- [ ] **Typed translations**: declare `AppConfig` messages for next-intl so `t("...")` keys are checked at compile time, and wire up the `next-intl-swc-plugin-extractor` already pinned in `pnpm-workspace.yaml`.
-- [ ] **Type-safe env** with `@t3-oss/env-nextjs` (or zod) covering `NEXT_PUBLIC_SITE_URL`, which is currently read untyped in `lib/site.ts`.
-- [ ] **Encode tag query params**: `href={`/blog?tag=${encodeURIComponent(tag)}`}` in `BlogTagFilter.tsx` and `PostTags.tsx` — tags contain spaces today.
-- [ ] **Fix the dark-mode flash (FOUC)**: `ThemeContext` initializes to `"dark"` before the effect corrects it, so light-theme users see a flash. Add a blocking inline script that reads `localStorage` before paint.
-
-### 🔒 Hardening
-
-- [ ] **Security headers** beyond HSTS: `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` in `next.config.ts`.
-- [ ] **Remove unused data**: `experiencesData` in `lib/data.ts` (plus its icon imports) is not rendered anywhere — either build the Experience section or delete it.
-- [ ] **Remove unused translation keys**: `Projects.*.title` is never read (titles come from `lib/data.ts`).
-
-### 👥 Community & Growth
-
-- [ ] **Comments** via [Giscus](https://giscus.app/) (GitHub Discussions) — no backend, no spam pipeline.
-- [ ] **Newsletter** with React Email + Resend and double opt-in (the footer already credits Resend).
-- [ ] **Global blog search**: [Pagefind](https://pagefind.app/) for build-time static search (zero runtime cost) or [Orama](https://orama.com/) / Fuse.js if it must be client-only.
-- [ ] **Launch Udemy courses** on frontend development and cross-link them from the blog.
-- [ ] **Regular blogging cadence**: industry insights, React/Next.js tutorials and career advice.
 
 ---
 

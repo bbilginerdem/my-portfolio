@@ -30,7 +30,7 @@
 		"toggleMenu": "Toggle menu",
 		"loading": "Loading",
 		"mainNavigation": "Main navigation",
-		"hireMe": "Let's talk",
+		"hireMe": "Start a project",
 		"darkTheme": "Switch to dark theme",
 		"lightTheme": "Switch to light theme",
 		"newPosts": "{count, plural, =0 {New content available} one {# new blog post available} other {# new blog posts available}}"
@@ -63,7 +63,7 @@
 		"headlineLead": "I build web products",
 		"headlineAccent": "that feel as good as they work.",
 		"description": "I'm Bilgin, a frontend developer with 5+ years turning complex ideas into clear, responsive interfaces — from AI dashboards to Web3 platforms.",
-		"contactBtn": "Let's work together",
+		"contactBtn": "Start a project",
 		"workBtn": "See my work",
 		"experience": "5+ years",
 		"experienceLabel": "building for the web",
@@ -80,21 +80,26 @@
 		"projectImageAlt": "Preview of the {title} project",
 		"sourceCode": "View source",
 		"liveProject": "View live project",
+		"outcomeLabel": "Outcome",
 		"NexArb": {
 			"category": "Open-source · Web3",
-			"description": "An open-source Solana trading platform. I build wallet-connected offer flows and responsive dashboards that make complex transactions feel simple."
+			"description": "An open-source Solana trading platform. I build wallet-connected offer flows and responsive dashboards that make complex transactions feel simple.",
+			"outcome": "3 connected surfaces shipped: wallet, offers and dashboard."
 		},
 		"ITRANSL8": {
 			"category": "AI · SaaS",
-			"description": "An AI translation and dubbing workspace. I built the landing page, authentication, and a complete MVP dashboard for video projects and generation status."
+			"description": "An AI translation and dubbing workspace. I built the landing page, authentication, and a complete MVP dashboard for video projects and generation status.",
+			"outcome": "3 connected MVP surfaces delivered: landing, auth and dashboard."
 		},
 		"Kromaweft": {
 			"category": "Creative tooling",
-			"description": "A browser-based OKLCH colour studio for designers, with interactive colour controls, live UI previews, local saving, shareable plates, and image export."
+			"description": "A browser-based OKLCH colour studio for designers, with interactive colour controls, live UI previews, local saving, shareable plates, and image export.",
+			"outcome": "4 core workflows unified: control, preview, save/share and export."
 		},
 		"Ankara Lindy Hop": {
 			"category": "Community platform",
-			"description": "The official home of Ankara's swing dance community. I built a responsive Next.js experience with events, articles, community guidelines, and SEO support."
+			"description": "The official home of Ankara's swing dance community. I built a responsive Next.js experience with events, articles, community guidelines, and SEO support.",
+			"outcome": "3 content areas unified: events, articles and community guidance."
 		}
 	},
 	"About": {
@@ -103,18 +108,36 @@
 		"description": "I partner with founders and teams to turn product ideas into reliable, polished experiences. I care about the details users feel — and the code teams can maintain.",
 		"servicesLabel": "Ways I can help",
 		"experienceLabel": "The path so far",
+		"present": "Present",
+		"proof": {
+			"years": {
+				"value": "5+",
+				"label": "Years building"
+			},
+			"builds": {
+				"value": "4",
+				"label": "Selected builds"
+			},
+			"bilingual": {
+				"value": "EN/TR",
+				"label": "UI & content"
+			}
+		},
 		"services": {
 			"product": {
 				"title": "Product interfaces",
-				"description": "Turning complex workflows into clear, responsive dashboards and user-friendly product screens."
+				"description": "Turning complex workflows into clear, responsive dashboards and user-friendly product screens.",
+				"deliverables": "Discovery · UI architecture · responsive build · handoff"
 			},
 			"websites": {
 				"title": "Marketing websites",
-				"description": "Fast, accessible websites that tell your story clearly and give visitors a reason to act."
+				"description": "Fast, accessible websites that tell your story clearly and give visitors a reason to act.",
+				"deliverables": "Positioning · design · development · SEO foundations"
 			},
 			"mvp": {
 				"title": "MVPs & integrations",
-				"description": "Taking ideas from prototype to working product, with authentication, APIs, and data flows connected."
+				"description": "Taking ideas from prototype to working product, with authentication, APIs, and data flows connected.",
+				"deliverables": "Scope · authentication · APIs · data model · deployment"
 			}
 		},
 		"experiences": {

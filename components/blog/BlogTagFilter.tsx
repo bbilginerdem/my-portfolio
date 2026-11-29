@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 
@@ -16,6 +17,7 @@ export default function BlogTagFilter({
 	selectedTag,
 	allLabel,
 }: Readonly<BlogTagFilterProps>) {
+	const t = useTranslations("Blog");
 	const selectedIndex = selectedTag ? tags.indexOf(selectedTag) : -1;
 	const isSelectedBeyondLimit = selectedIndex >= 5;
 	const [isExpanded, setIsExpanded] = useState(isSelectedBeyondLimit);
@@ -29,7 +31,7 @@ export default function BlogTagFilter({
 				className={clsx(
 					"rounded-full px-4 py-2 text-sm font-semibold transition-colors",
 					!selectedTag
-						? "bg-blue-600 text-white dark:bg-blue-500"
+						? "bg-accent-button text-white"
 						: "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10",
 				)}
 			>
@@ -38,11 +40,11 @@ export default function BlogTagFilter({
 			{visibleTags.map((tagItem) => (
 				<Link
 					key={tagItem}
-					href={`/blog?tag=${tagItem}`}
+					href={`/blog?tag=${encodeURIComponent(tagItem)}`}
 					className={clsx(
 						"rounded-full px-4 py-2 text-sm font-semibold transition-colors",
 						selectedTag === tagItem
-							? "bg-blue-600 text-white dark:bg-blue-500"
+							? "bg-accent-button text-white"
 							: "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10",
 					)}
 				>
@@ -53,8 +55,8 @@ export default function BlogTagFilter({
 				<button
 					type="button"
 					onClick={() => setIsExpanded((prev) => !prev)}
-					aria-label={isExpanded ? "Collapse tags" : "Expand tags"}
-					title={isExpanded ? "Collapse tags" : "Expand tags"}
+					aria-label={t(isExpanded ? "collapseTags" : "expandTags")}
+					title={t(isExpanded ? "collapseTags" : "expandTags")}
 					className="inline-flex cursor-pointer items-center justify-center rounded-full bg-black/5 px-3 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10"
 				>
 					{isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}

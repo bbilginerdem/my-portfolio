@@ -54,6 +54,14 @@ function Project({ title, tags, imageUrl, link, linkType, index }: ProjectProps)
 					<p className="text-muted mt-4 text-sm leading-relaxed sm:text-base">
 						{t(`${title}.description`)}
 					</p>
+					<div className="border-accent/30 bg-accent-soft/40 mt-5 border-l-2 px-4 py-3">
+						<p className="text-accent text-[0.65rem] font-bold tracking-[0.14em] uppercase">
+							{t("outcomeLabel")}
+						</p>
+						<p className="text-ink mt-1 text-sm leading-relaxed font-semibold">
+							{t(`${title}.outcome`)}
+						</p>
+					</div>
 
 					<div className="border-line mt-6 flex flex-wrap items-end justify-between gap-4 border-t pt-5">
 						<ul className="text-muted flex flex-wrap gap-x-3 gap-y-2 text-[0.65rem] font-bold tracking-[0.08em] uppercase">

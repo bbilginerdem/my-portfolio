@@ -12,6 +12,7 @@ const services = [
 ] as const;
 
 const experiences = ["first", "fullstack", "freelance"] as const;
+const proofPoints = ["years", "builds", "bilingual"] as const;
 
 function About() {
 	const { ref } = useSectionInView("About", 0.2);
@@ -28,6 +29,19 @@ function About() {
 			>
 				{t("title")}
 			</SectionHeading>
+
+			<dl className="border-line mb-12 grid grid-cols-3 divide-x divide-[var(--line)] border-y py-6">
+				{proofPoints.map((key) => (
+					<div key={key} className="flex flex-col px-3 text-center sm:px-6">
+						<dt className="text-muted order-2 mt-1 text-[0.65rem] font-bold tracking-[0.12em] uppercase sm:text-xs">
+							{t(`proof.${key}.label`)}
+						</dt>
+						<dd className="font-reading text-ink order-1 text-2xl leading-none sm:text-3xl">
+							{t(`proof.${key}.value`)}
+						</dd>
+					</div>
+				))}
+			</dl>
 
 			<div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
 				<div>
@@ -50,6 +64,9 @@ function About() {
 									<p className="text-muted mt-2 max-w-md text-sm leading-relaxed sm:text-base">
 										{t(`services.${key}.description`)}
 									</p>
+									<p className="text-accent mt-3 text-xs leading-relaxed font-semibold">
+										{t(`services.${key}.deliverables`)}
+									</p>
 								</div>
 							</article>
 						))}
@@ -62,7 +79,9 @@ function About() {
 							<p className="text-panel-subtle text-xs font-bold tracking-[0.16em] uppercase">
 								{t("experienceLabel")}
 							</p>
-							<span className="text-panel-subtle font-mono text-[0.7rem]">2020 — NOW</span>
+							<span className="text-panel-subtle font-mono text-[0.7rem]">
+								2020 — {t("present")}
+							</span>
 						</div>
 
 						<ol className="mt-7">

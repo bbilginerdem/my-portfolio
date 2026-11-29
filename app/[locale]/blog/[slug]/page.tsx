@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import PostCover from "@/components/blog/PostCover";
 import PostTags from "@/components/blog/PostTags";
 import ShareButton from "@/components/blog/ShareButton";
 import { Link } from "@/i18n/navigation";
@@ -59,12 +60,30 @@ export async function generateMetadata({ params }: Props) {
 			.map((candidate) => [candidate, `${SITE_URL}/${candidate}${path}`]),
 	);
 
+	const description = post.metadata.seo?.metaDescription || post.metadata.excerpt;
+
 	return {
 		title: `${post.metadata.title} | ${SITE_OWNER}`,
-		description: post.metadata.seo?.metaDescription || post.metadata.excerpt,
+		description,
 		alternates: {
 			canonical: `${SITE_URL}/${locale}${path}`,
 			languages,
+		},
+		openGraph: {
+			type: "article",
+			locale: locale === "tr" ? "tr_TR" : "en_US",
+			url: `${SITE_URL}/${locale}${path}`,
+			siteName: SITE_OWNER,
+			title: post.metadata.title,
+			description,
+			publishedTime: post.metadata.publishDate,
+			modifiedTime: post.metadata.lastModified ?? post.metadata.publishDate,
+			authors: [SITE_OWNER],
+		},
+		twitter: {
+			card: "summary_large_image",
+			title: post.metadata.title,
+			description,
 		},
 	};
 }
@@ -144,6 +163,13 @@ export default async function BlogPostPage({ params }: Props) {
 						</div>
 					</div>
 				</header>
+
+				<PostCover
+					post={post.metadata}
+					sizes="(min-width: 1024px) 48rem, calc(100vw - 2.5rem)"
+					priority
+					className="border-line mx-auto mb-14 max-w-3xl rounded-[1.5rem] border"
+				/>
 
 				<div className="blog-content prose prose-slate dark:prose-invert prose-headings:font-sans prose-table:block prose-table:w-full prose-table:overflow-x-auto mx-auto max-w-[68ch]">
 					<MDXRemote

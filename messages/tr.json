@@ -30,7 +30,7 @@
 		"toggleMenu": "Menüyü aç veya kapat",
 		"loading": "Yükleniyor",
 		"mainNavigation": "Ana menü",
-		"hireMe": "İletişime geç",
+		"hireMe": "Projeye başlayalım",
 		"darkTheme": "Koyu temaya geç",
 		"lightTheme": "Açık temaya geç",
 		"newPosts": "{count, plural, =0 {Yeni içerik var} one {# yeni blog yazısı yayınlandı} other {# yeni blog yazısı yayınlandı}}"
@@ -63,7 +63,7 @@
 		"headlineLead": "İyi çalışan, iyi hissettiren",
 		"headlineAccent": "web ürünleri geliştiriyorum.",
 		"description": "Ben Bilgin. 5+ yıllık deneyimimle yapay zeka panellerinden Web3 platformlarına kadar karmaşık fikirleri sade, responsive ve bakımı kolay arayüzlere dönüştürüyorum.",
-		"contactBtn": "Birlikte çalışalım",
+		"contactBtn": "Projeye başlayalım",
 		"workBtn": "Projelerimi keşfet",
 		"experience": "5+ yıl",
 		"experienceLabel": "web deneyimi",
@@ -80,21 +80,26 @@
 		"projectImageAlt": "{title} projesinden bir önizleme",
 		"sourceCode": "Kaynak kodu görüntüle",
 		"liveProject": "Canlı projeyi görüntüle",
+		"outcomeLabel": "Sonuç",
 		"NexArb": {
 			"category": "Açık kaynak · Web3",
-			"description": "Açık kaynaklı bir Solana işlem platformu. Karmaşık işlemleri sade hale getiren cüzdan bağlantılı teklif akışları ve responsive paneller geliştiriyorum."
+			"description": "Açık kaynaklı bir Solana işlem platformu. Karmaşık işlemleri sade hale getiren cüzdan bağlantılı teklif akışları ve responsive paneller geliştiriyorum.",
+			"outcome": "3 bağlantılı yüzey tamamlandı: cüzdan, teklifler ve panel."
 		},
 		"ITRANSL8": {
 			"category": "Yapay zeka · SaaS",
-			"description": "Yapay zeka destekli çeviri ve dublaj çalışma alanı. Açılış sayfası, kimlik doğrulama ve video projeleri ile üretim durumunu yöneten eksiksiz bir MVP paneli geliştirdim."
+			"description": "Yapay zeka destekli çeviri ve dublaj çalışma alanı. Açılış sayfası, kimlik doğrulama ve video projeleri ile üretim durumunu yöneten eksiksiz bir MVP paneli geliştirdim.",
+			"outcome": "3 bağlantılı MVP yüzeyi teslim edildi: açılış, giriş ve panel."
 		},
 		"Kromaweft": {
 			"category": "Yaratıcı araçlar",
-			"description": "Tasarımcılar için etkileşimli renk kontrolleri, canlı arayüz önizlemeleri, yerel kayıt, paylaşılabilir plakalar ve görsel dışa aktarımı sunan tarayıcı tabanlı OKLCH renk stüdyosu."
+			"description": "Tasarımcılar için etkileşimli renk kontrolleri, canlı arayüz önizlemeleri, yerel kayıt, paylaşılabilir plakalar ve görsel dışa aktarımı sunan tarayıcı tabanlı OKLCH renk stüdyosu.",
+			"outcome": "4 temel akış birleştirildi: kontrol, önizleme, kaydetme/paylaşma ve dışa aktarma."
 		},
 		"Ankara Lindy Hop": {
 			"category": "Topluluk platformu",
-			"description": "Ankara swing dans topluluğunun resmi web sitesi. Etkinlikler, yazılar, topluluk ilkeleri ve SEO desteği içeren responsive bir Next.js deneyimi geliştirdim."
+			"description": "Ankara swing dans topluluğunun resmi web sitesi. Etkinlikler, yazılar, topluluk ilkeleri ve SEO desteği içeren responsive bir Next.js deneyimi geliştirdim.",
+			"outcome": "3 içerik alanı birleştirildi: etkinlikler, yazılar ve topluluk rehberi."
 		}
 	},
 	"About": {
@@ -103,18 +108,36 @@
 		"description": "Kurucu ve ekiplerle birlikte ürün fikirlerini güvenilir, özenle tasarlanmış deneyimlere dönüştürüyorum. Kullanıcıların hissettiği detaylarla, ekiplerin bakımını yapabildiği kod arasında denge kuruyorum.",
 		"servicesLabel": "Size nasıl yardımcı olabilirim",
 		"experienceLabel": "Deneyim yolculuğum",
+		"present": "Bugün",
+		"proof": {
+			"years": {
+				"value": "5+",
+				"label": "Yıllık deneyim"
+			},
+			"builds": {
+				"value": "4",
+				"label": "Seçili proje"
+			},
+			"bilingual": {
+				"value": "EN/TR",
+				"label": "Arayüz ve içerik"
+			}
+		},
 		"services": {
 			"product": {
 				"title": "Ürün arayüzleri",
-				"description": "Karmaşık iş akışlarını anlaşılır, responsive panellere ve kullanıcı dostu ürün ekranlarına dönüştürüyorum."
+				"description": "Karmaşık iş akışlarını anlaşılır, responsive panellere ve kullanıcı dostu ürün ekranlarına dönüştürüyorum.",
+				"deliverables": "Keşif · arayüz mimarisi · responsive geliştirme · teslim"
 			},
 			"websites": {
 				"title": "Pazarlama siteleri",
-				"description": "Hikâyenizi net anlatan, ziyaretçilere harekete geçme nedeni veren hızlı ve erişilebilir web siteleri."
+				"description": "Hikâyenizi net anlatan, ziyaretçilere harekete geçme nedeni veren hızlı ve erişilebilir web siteleri.",
+				"deliverables": "Konumlandırma · tasarım · geliştirme · SEO temelleri"
 			},
 			"mvp": {
 				"title": "MVP ve entegrasyonlar",
-				"description": "Fikirleri çalışan ürünlere dönüştürüyor; kimlik doğrulama, API ve veri akışlarını sorunsuz birleştiriyorum."
+				"description": "Fikirleri çalışan ürünlere dönüştürüyor; kimlik doğrulama, API ve veri akışlarını sorunsuz birleştiriyorum.",
+				"deliverables": "Kapsam · kimlik doğrulama · API · veri modeli · yayına alma"
 			}
 		},
 		"experiences": {

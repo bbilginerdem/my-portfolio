@@ -1,7 +1,14 @@
 "use client";
 
 import type React from "react";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useMemo,
+	useSyncExternalStore,
+} from "react";
 
 type Theme = "light" | "dark";
 
@@ -14,63 +21,63 @@ type ThemeContextType = {
 	toggleTheme: () => void;
 };
 
+const THEME_EVENT = "portfolio-theme-change";
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
+function getThemeSnapshot(): Theme {
+	return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): Theme {
+	return "dark";
+}
+
+function subscribeToTheme(onStoreChange: () => void) {
+	globalThis.addEventListener(THEME_EVENT, onStoreChange);
+	return () => globalThis.removeEventListener(THEME_EVENT, onStoreChange);
+}
+
+function applyTheme(theme: Theme) {
+	document.documentElement.classList.toggle("dark", theme === "dark");
+	globalThis.dispatchEvent(new Event(THEME_EVENT));
+}
+
+function getStoredTheme() {
+	try {
+		return globalThis.localStorage.getItem("theme");
+	} catch {
+		return null;
+	}
+}
+
+function storeTheme(theme: Theme) {
+	try {
+		globalThis.localStorage.setItem("theme", theme);
+	} catch {
+		return;
+	}
+}
+
 export default function ThemeContextProvider({ children }: Readonly<ThemeContextProviderProps>) {
-	const [theme, setTheme] = useState<Theme>("dark");
+	const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
 	useEffect(() => {
-		const isValidTheme = (value: string | null): value is Theme => {
-			return value === "light" || value === "dark";
-		};
-		const storedTheme = localStorage.getItem("theme");
-		if (isValidTheme(storedTheme)) {
-			setTheme(storedTheme);
-			if (storedTheme === "dark") {
-				document.documentElement.classList.add("dark");
-			} else {
-				document.documentElement.classList.remove("dark");
-			}
-		} else if (globalThis.matchMedia("(prefers-color-scheme: dark)").matches) {
-			setTheme("dark");
-			document.documentElement.classList.add("dark");
-		} else {
-			setTheme("light");
-			document.documentElement.classList.remove("dark");
-		}
-
 		const mediaQuery = globalThis.matchMedia("(prefers-color-scheme: dark)");
 
-		const handleChange = (e: MediaQueryListEvent) => {
-			const systemTheme = e.matches ? "dark" : "light";
-			if (!globalThis.localStorage.getItem("theme")) {
-				setTheme(systemTheme);
-				if (systemTheme === "dark") {
-					document.documentElement.classList.add("dark");
-				} else {
-					document.documentElement.classList.remove("dark");
-				}
+		const handleChange = (event: MediaQueryListEvent) => {
+			if (!getStoredTheme()) {
+				applyTheme(event.matches ? "dark" : "light");
 			}
 		};
 
 		mediaQuery.addEventListener("change", handleChange);
-
-		return () => {
-			mediaQuery.removeEventListener("change", handleChange);
-		};
+		return () => mediaQuery.removeEventListener("change", handleChange);
 	}, []);
 
 	const toggleTheme = useCallback(() => {
-		setTheme((prev) => {
-			const newTheme = prev === "light" ? "dark" : "light";
-			globalThis.localStorage.setItem("theme", newTheme);
-			if (newTheme === "dark") {
-				document.documentElement.classList.add("dark");
-			} else {
-				document.documentElement.classList.remove("dark");
-			}
-			return newTheme;
-		});
+		const nextTheme = getThemeSnapshot() === "light" ? "dark" : "light";
+		storeTheme(nextTheme);
+		applyTheme(nextTheme);
 	}, []);
 
 	const value = useMemo(

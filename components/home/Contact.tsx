@@ -49,17 +49,9 @@ export default function Contact() {
 						{t("opportunities")}
 					</p>
 
-					<a
-						href={`mailto:${email}?subject=${encodeURIComponent(t("emailSubject"))}`}
-						className="group border-canvas/25 font-reading hover:border-panel-accent hover:text-panel-accent mt-10 inline-flex max-w-full items-center gap-3 border-b pb-2 text-2xl tracking-tight transition-colors sm:text-3xl"
-					>
+					<p className="font-reading border-canvas/25 text-panel-muted mt-10 inline-flex max-w-full border-b pb-2 text-2xl tracking-tight sm:text-3xl">
 						<span className="break-all">{t("emailLabel")}</span>
-						<ArrowUpRight
-							size={22}
-							aria-hidden="true"
-							className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-						/>
-					</a>
+					</p>
 
 					<div className="mt-8 flex w-full flex-col gap-3 min-[420px]:w-auto min-[420px]:flex-row">
 						<a
