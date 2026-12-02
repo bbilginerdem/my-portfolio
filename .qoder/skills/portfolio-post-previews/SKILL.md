@@ -1,61 +1,59 @@
 ---
 
 name: portfolio-post-previews
-description: Create, update, and validate blog cover images and localized Open Graph previews for this bilingual Next.js portfolio. Use when adding or editing MDX posts, image/imageAlt frontmatter, PostCover fallbacks, or opengraph-image.tsx. Automatically commit and push only after all preview and production checks pass.
+description: Create, update, and validate blog cover images and localized Open Graph previews for this bilingual Next.js portfolio. Use when adding or editing MDX posts, image/imageAlt frontmatter, the generated PostCover art, or opengraph-image.tsx. Automatically commit and push only after all preview and production checks pass.
 ---
 
 # Portfolio Post Previews
 
+## Source of Truth
+
+`BLOG.md` §6 (cover images) and §7 (share images) define how previews work, including the generated-cover algorithm, custom artwork specs, the image-generation prompt template, and the OG layout. `DESIGN.md` defines the brand palette. Read both before changing anything; this skill adds the workflow and gates. If your change makes those docs inaccurate, update them in the same commit.
+
 ## Workflow
 
-1. Read the target MDX files under `content/blog/en/` and `content/blog/tr/`, plus `lib/types.ts`, `components/blog/PostCover.tsx`, and `app/[locale]/blog/[slug]/opengraph-image.tsx`.
-2. Keep the same slug and publication dates across locales. Translate `imageAlt`; reuse text-free artwork across locales.
-3. Use the built-in `PostCover` fallback when no custom artwork is needed. Every post must still have a visible cover.
-4. Add custom artwork only when it improves recognition or supports the article. Do not generate decorative images merely to fill the field.
+1. Read `BLOG.md` §4–8 and the "Fixed brand colours" in `DESIGN.md`, then the target MDX files under `content/blog/en/` and `content/blog/tr/`, plus `lib/types.ts`, `components/blog/PostCover.tsx`, and `app/[locale]/blog/[slug]/opengraph-image.tsx`.
+2. Keep the same slug across locales; set `publishDate` per `BLOG.md` §4. Translate `imageAlt`; reuse text-free artwork across locales.
+3. Default to the **generated cover** (no `image` in frontmatter). It is deterministic per slug, text-free, and needs no files. Preview which layout a slug gets with the command in `BLOG.md` §6a.
+4. Add custom artwork only when it improves recognition or supports the article (`BLOG.md` §6b). Do not generate decorative images merely to fill the field.
 5. Validate the card, article hero, generated `og:image` URL, and both locales before finishing.
+
+## Editing the Generated Cover
+
+- Changing the `compositions` array or the order of `random()` calls reshuffles every existing cover; do it only deliberately and review the whole blog index afterwards.
+- Round computed SVG values, use value-based React keys, keep the art text-free and `aria-hidden`.
+- Do not add the post title, author name, or "BE" monogram to covers.
 
 ## Custom Cover Assets
 
-- Invoke the `imagegen` skill for new raster artwork.
-- Save optimized WebP or AVIF files under `public/images/blog/`.
-- Use a 1600×900 source when possible and preserve a 16:9 crop.
-- Use `/images/blog/<slug>.webp` in frontmatter. Use `<slug>-en.webp` and `<slug>-tr.webp` only when text is baked into the artwork.
-- Add `image` and meaningful, localized `imageAlt` fields to both MDX files.
-- Keep titles and critical details out of the artwork unless the asset is locale-specific.
-- Avoid decorative gradients. Prefer solid backgrounds, strong contrast, and uncluttered focal subjects.
-
-## Brand Prompt Template
-
-Use this as the starting point for `imagegen`, then adapt the subject to the article:
-
-> Create a 1600×900 editorial cover for a frontend and product development blog. Solid dark charcoal background (#191814), warm off-white typography (#F4F0E7), restrained burnt-orange accent (#FF7047), subtle off-white border, and one clear focal subject related to the article. No gradients, no logos, no embedded text, no watermarks. Leave generous negative space and keep the composition readable at small card sizes.
+- Follow the file, size, naming, frontmatter, and rights rules in `BLOG.md` §6b (`public/images/blog/<slug>.webp`, 1600×900, local files only, translated `imageAlt` in both MDX files).
+- Generate raster artwork with the `imagegen` skill, starting from the prompt template in `BLOG.md` §6b and adapting only the subject.
+- Keep titles and critical details out of the artwork unless the asset is locale-specific (`<slug>-en.webp` / `<slug>-tr.webp`).
 
 ## Open Graph Images
 
-- Keep `app/[locale]/blog/[slug]/opengraph-image.tsx` as the single source for post OG images.
-- Preserve the 1200×630 canvas, solid brand palette, localized category/title, and locale badge.
-- Do not add static per-post OG files unless replacing the dynamic system deliberately.
+- `app/[locale]/blog/[slug]/opengraph-image.tsx` is the single source for post OG images; its layout is described in `BLOG.md` §7. Do not add static per-post OG files.
+- The owner's name is intentionally not shown; keep the "BE" tile, locale badge, category, title, and footer.
 - Verify long English and Turkish titles do not overflow. Adjust truncation or font sizing in the shared renderer rather than individual posts.
-- Read the rendered page's `og:image` metadata and request that URL directly to confirm a PNG response.
+- Read the rendered page's `og:image` metadata and request that URL directly to confirm a `200 image/png` response.
 
 ## Validation
 
 Run from the repository root:
 
 ```bash
-pnpm lint
-pnpm exec biome check . --css-parse-tailwind-directives=true
+pnpm lint:check
 pnpm exec tsc --noEmit
 pnpm build
 git diff --check
 ```
 
-Inspect `/en`, `/tr`, `/en/blog`, `/tr/blog`, and at least one article in each locale at mobile and desktop widths. Check light/dark themes, image cropping, alt text, console errors, and the OG image response.
+Then work through the checklist in `BLOG.md` §8: `/en`, `/tr`, `/en/blog`, `/tr/blog`, and the article in each locale at phone (320–430 px) and desktop widths, light and dark themes, image cropping, alt text, console errors, and the OG image response.
 
 ## Publication
 
 - Follow the `portfolio-update` automatic publication gate after every preview check passes.
 - Stage only preview-related files and any directly required shared changes.
-- Exclude unrelated posts, local reports, credentials, and generated artifacts.
+- Exclude unrelated posts, credentials, and generated artifacts.
 - Commit with a message explaining the preview improvement, push the current branch normally, and verify local `HEAD` matches the remote.
 - Do not publish when checks fail, rendered verification is incomplete, or the diff contains unrelated work.
