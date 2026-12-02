@@ -44,11 +44,12 @@ function ProgressBarInner() {
 	if (!isVisible) return null;
 
 	return (
-		<progress
-			aria-valuenow={progress}
+		<div
+			role="progressbar"
+			aria-valuenow={Math.round(progress)}
 			aria-valuemin={0}
 			aria-valuemax={100}
-			className="fixed top-0 right-0 left-0 z-9999 h-[2.5px] w-full"
+			className="pointer-events-none fixed top-0 right-0 left-0 z-9999 h-[2.5px] w-full"
 			style={{
 				opacity: isComplete ? 0 : 1,
 				transition: "opacity 300ms ease-in-out",
@@ -60,7 +61,7 @@ function ProgressBarInner() {
 					width: `${progress}%`,
 				}}
 			/>
-		</progress>
+		</div>
 	);
 }
 
