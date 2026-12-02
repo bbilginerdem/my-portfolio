@@ -1,0 +1,14 @@
+# Store and check out text files with LF on every OS, overriding core.autocrlf.
+# Biome's formatter expects LF, so CRLF working copies fail `pnpm lint:check`.
+* text=auto eol=lf
+
+# Binary assets: never touch line endings or diff as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
