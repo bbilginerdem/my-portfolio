@@ -1,0 +1,139 @@
+---
+title: "Your Website Has a Second Audience Now: Building for the Agent-Readable Web"
+publishDate: "2026-12-02T09:00:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "In the space of two weeks, Cloudflare gave sites a search endpoint built for AI agents, Chrome made its web-platform skills for coding agents stable, and DevTools learned to audit agentic browsing. Here is what actually shipped, what it costs, and what frontend teams should do before it becomes table stakes."
+readingTime: 8
+tags:
+  - AI
+  - Agents
+  - Web Platform
+  - Frontend
+  - SEO
+category: "Technology"
+seo:
+  metaDescription: "What Cloudflare Search for Agents, Chrome Modern Web Guidance 1.0, and DevTools for agents mean for frontend teams: the /.well-known/search endpoint, discovery meta tags, pricing, and a practical checklist."
+  keywords:
+    - agent-readable web
+    - Cloudflare Search for Agents
+    - .well-known/search
+    - Modern Web Guidance
+    - Chrome DevTools for agents
+    - agentic browsing
+---
+
+# Your Website Has a Second Audience Now: Building for the Agent-Readable Web
+
+For twenty years, a website had two readers: people, and the crawlers that sent people to it. Every convention we rely on — semantic HTML, sitemaps, `robots.txt`, structured data — exists to serve one of those two.
+
+Late November 2026 made a third reader official. AI agents don't just index a page and send a person to it. They come to the page to *do* something: answer a question, compare products, fix a bug in the code that produced it. Three releases in a two-week window turned that from a talking point into infrastructure:
+
+- **November 10:** Chrome made Modern Web Guidance 1.0 stable — a skills pack that teaches coding agents how the web platform actually works today.
+- **November 13:** The December edition of *New in DevTools* shipped more MCP-server tooling for agents, and AI assistance in DevTools can now run `agentic-browsing` audits.
+- **November 25:** Cloudflare launched Search for Agents, which puts a search endpoint built for agents on a site's own domain behind a single dashboard toggle.
+
+None of these is a big model launch. Together they matter more for anyone who builds websites, because they move the *agent* from a visitor you tolerate to an audience you design for.
+
+## What Cloudflare actually shipped
+
+Search for Agents is the most concrete of the three, and the easiest to misread, so here are the details from Cloudflare's own documentation.
+
+When you turn it on (Dashboard → your domain → Overview → Quick Actions), Cloudflare creates an AI Search instance in your account named `search-for-agents-<ZONE_ID>`. It crawls your site from its sitemaps and links, indexes the content, and serves results at a fixed path on **your** domain:
+
+```bash
+curl --get "https://example.com/.well-known/search" \
+  --data-urlencode "q=how do I reset my password"
+```
+
+The endpoint also accepts the newer HTTP `QUERY` method, with the search sent as a plain-text or JSON body instead of in the URL.
+
+Two design decisions stand out.
+
+**It returns content, not answers.** The docs are explicit that the endpoint "returns relevant content in Markdown, not an AI-generated answer." The agent receives your passages, with source references and relevance scores, and does its own reasoning. That matters for trust: your words reach the agent without a summarizer in between.
+
+**Discovery happens in your HTML.** Pages advertise the endpoint with four meta tags: `agent:instructions`, `agent:endpoint`, `agent:method` and `agent:documentation`. The endpoint tag looks like this:
+
+```html
+<meta name="agent:endpoint" content="https://example.com/.well-known/search?q={query}" />
+<meta name="agent:method" content="GET" />
+```
+
+If you also use Cloudflare's Markdown for Agents and the request asks for `text/markdown`, the same fields appear as YAML front matter instead.
+
+The defaults are sensible for a content site:
+
+| Setting | Default |
+| --- | --- |
+| Discovery | Sitemaps and links |
+| Crawl depth | 5 link hops |
+| Page limit | 100,000 (instance limits apply) |
+| Re-sync | Every 24 hours |
+| Search mode | Hybrid (vector + keyword) |
+| Chunk size | 1,024 tokens, 10% overlap |
+| Results per query | Up to 10 chunks |
+| Subdomains | Excluded |
+
+One inconsistency is worth knowing about: the documentation calls the feature "available in beta on all plans," while the launch post says it is "available to all customers" and does not mention beta. Treat it as beta. Defaults and limits can still change.
+
+## The part nobody puts in the headline: cost
+
+The index lives in **your** Cloudflare account, so crawling, storage and queries count against your account, including queries from agents you have never heard of. AI Search billing began on December 1, 2026. Every account gets a monthly allowance — 5 million ingestion tokens, 10 GB-month of storage, 1,000 semantic queries and 1,000 full-text queries. Beyond that, Cloudflare's pricing page lists $0.75 per 1,000 semantic or hybrid queries and $0.75 per million ingestion tokens.
+
+On the Workers Free plan there is a tighter limit: 500 crawled pages per day. For a small blog that is plenty. For a 40,000-page documentation site, the first full index will take a while.
+
+A public endpoint that bills per query is an abuse surface. Cloudflare notes that requests to the endpoint "remain subject to your AI Crawl Control and Web Application Firewall (WAF) configurations." Use that. Rate-limit `/.well-known/search` the same way you would a login route, and set a spending alert before you flip the toggle, not after the first invoice.
+
+## Chrome is working on the other half
+
+Cloudflare's feature makes your site readable *to* agents. Chrome's releases are about the agents that *build* sites.
+
+**Modern Web Guidance 1.0** (November 10) is, in Chrome's words, "a set of skills that embed web platform expertise, best practices, and browser compatibility data directly into your coding agents." It installs into Claude Code, Codex, Cursor, Antigravity, Copilot, WebStorm and others:
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+Two things make 1.0 more than a prompt library. Firefox and Edge now contribute alongside Chrome, so the guidance isn't one engine's opinion. And it ships a modernization workflow — `npx modern-web-guidance@latest legacy-scan` — that pairs fast local syntax checks with agent review to find outdated patterns in existing HTML, CSS and JavaScript. Coding agents learned the web from years of Stack Overflow answers. This is a correction layer for that.
+
+**Chrome DevTools for agents** closes the loop. Its MCP server and CLI went stable with Chrome 149, and the releases since then (v1.11 to v1.13) added logpoints, virtual WebAuthn authenticators, paginated heap-snapshot analysis and parallel tool execution. So an agent can now check its own work in a real browser. The most telling detail is in the December DevTools post: AI assistance can run Lighthouse reports that include **agentic-browsing audits**. Once "how well can an agent use this page?" is a Lighthouse category, it has become a quality metric.
+
+## Why this is tomorrow's topic, not today's
+
+Every earlier shift in who reads the web followed the same arc. A big platform shipped a convention, early adopters gained an edge, and a few years later the convention was simply expected. Sitemaps went that way. So did structured data and mobile-friendly layouts.
+
+The agent-readable web is at the start of that arc. Cloudflare's meta tags and `/.well-known/search` path are one vendor's convention for now. Cloudflare's documentation presents them as a product feature, not a ratified standard, and I wouldn't hand-roll an imitation on a site that isn't on Cloudflare yet. But the direction is clear. Agents will look for a machine-friendly way into your content, and they will judge your pages with audits instead of eyes.
+
+The good news for frontend developers: almost everything that makes a site work well for agents is work we should already be doing.
+
+## A practical checklist for this week
+
+1. **Fix the boring structure first.** The crawler discovers pages through your sitemap and internal links, five hops deep by default. Orphaned pages, client-only navigation and missing `<a href>` links hurt agents as much as they ever hurt search engines.
+2. **Write chunkable content.** Results come back as roughly 1,024-token chunks. A section that starts with a clear heading and makes sense on its own will be retrieved and quoted correctly. A wall of text that depends on context from three screens up will not.
+3. **Decide what is public — deliberately.** Cloudflare's guidance is blunt: "Only index content that you intend to make publicly searchable." Use path filtering to keep account pages, internal docs and staging content out of the index.
+4. **Protect the endpoint before you announce it.** Add a rate-limiting rule for `/.well-known/search`, review your AI Crawl Control settings and set a billing alert.
+5. **Test it the way an agent will.** Query your own endpoint with `curl` and read the Markdown that comes back. If the top result for "pricing" is your cookie policy, an agent will believe that too.
+6. **Run the agentic-browsing audit.** Ask DevTools' AI assistance for a full Lighthouse run and treat agent-usability findings like accessibility findings: they are usually the same bugs.
+7. **Give your coding agent better instincts.** Install Modern Web Guidance in the repositories where agents write frontend code, and run `legacy-scan` on the oldest one.
+
+A note on this blog: it runs on Vercel, not Cloudflare, so there's no toggle to flip here. But it already serves a sitemap, plain HTML links and one self-contained section per heading, and that's most of the work.
+
+## The caveats
+
+- Search for Agents is a beta feature. Defaults, limits and pricing are dated late November 2026 and can change.
+- The meta-tag names and the `/.well-known/search` path come from a single vendor. Wait for a second provider or a standards proposal before treating them as universal.
+- "Agentic browsing" audits are new. Read them as signals, not scores to chase.
+- Making content easier for agents to read also makes it easier to reuse elsewhere. That tradeoff is the publisher's call, and AI Crawl Control is where you make it.
+
+The web added a reader. The teams that do well with it will be the ones that treat agents like any other user with unusual needs: give them structure, set limits, and test the experience instead of assuming it works.
+
+---
+
+**Sources**
+
+- Cloudflare, [Search for Agents (documentation)](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)
+- Cloudflare, [AI Search limits and pricing](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)
+- Cloudflare blog, [Search for Agents](https://blog.cloudflare.com/search-for-agents/) (November 25, 2026)
+- Chrome for Developers, [Modern Web Guidance 1.0](https://developer.chrome.com/blog/modern-web-guidance-v1) (November 10, 2026)
+- Chrome for Developers, [ICYMI: Modern Web Guidance is now stable](https://developer.chrome.com/blog/modern-web-guidance-recap) (November 13, 2026)
+- Chrome for Developers, [What's new in DevTools (Chrome 149)](https://developer.chrome.com/blog/new-in-devtools-149)
+- Chrome for Developers, [New in DevTools – December 2026](https://developer.chrome.com/blog/new-in-devtools-december-2026)

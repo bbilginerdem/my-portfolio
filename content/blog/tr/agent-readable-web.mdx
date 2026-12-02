@@ -1,0 +1,139 @@
+---
+title: "Sitenizin Artık İkinci Bir Okuru Var: Ajanların Okuyabildiği Web İçin Geliştirmek"
+publishDate: "2026-12-02T09:00:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "İki hafta içinde Cloudflare sitelere yapay zeka ajanları için bir arama uç noktası verdi, Chrome kodlama ajanlarına yönelik web platformu becerilerini kararlı sürüme taşıdı ve DevTools ajan tabanlı gezinmeyi denetlemeyi öğrendi. Gerçekte ne yayınlandı, maliyeti ne ve frontend ekipleri bu iş standart hâle gelmeden önce ne yapmalı?"
+readingTime: 8
+tags:
+  - Yapay Zeka
+  - Ajanlar
+  - Web Platformu
+  - Frontend
+  - SEO
+category: "Teknoloji"
+seo:
+  metaDescription: "Cloudflare Search for Agents, Chrome Modern Web Guidance 1.0 ve DevTools for agents frontend ekipleri için ne anlama geliyor: /.well-known/search uç noktası, keşif meta etiketleri, fiyatlandırma ve pratik bir kontrol listesi."
+  keywords:
+    - ajanların okuyabildiği web
+    - Cloudflare Search for Agents
+    - .well-known/search
+    - Modern Web Guidance
+    - Chrome DevTools for agents
+    - ajan tabanlı gezinme
+---
+
+# Sitenizin Artık İkinci Bir Okuru Var: Ajanların Okuyabildiği Web İçin Geliştirmek
+
+Yirmi yıl boyunca bir web sitesinin iki okuru oldu: insanlar ve insanları siteye yönlendiren tarayıcı botları. Güvendiğimiz her alışkanlık — semantik HTML, site haritaları, `robots.txt`, yapılandırılmış veri — bu ikisinden birine hizmet etmek için var.
+
+Kasım 2026'nın son haftaları üçüncü okuru resmîleştirdi. Yapay zeka ajanları bir sayfayı dizine ekleyip birini oraya göndermekle yetinmiyor. Sayfaya bir şey *yapmak* için geliyorlar: bir soruyu yanıtlamak, ürünleri karşılaştırmak, o sayfayı üreten koddaki bir hatayı düzeltmek. İki haftalık bir aralıkta yayınlanan üç şey, bunu bir konuşma konusu olmaktan çıkarıp altyapıya dönüştürdü:
+
+- **10 Kasım:** Chrome, Modern Web Guidance 1.0'ı kararlı sürüme taşıdı. Bu, kodlama ajanlarına web platformunun bugün gerçekte nasıl çalıştığını öğreten bir beceri paketi.
+- **13 Kasım:** *New in DevTools* serisinin Aralık sayısı, ajanlar için yeni MCP sunucusu özellikleri getirdi. DevTools'taki yapay zeka asistanı artık `agentic-browsing` denetimleri çalıştırabiliyor.
+- **25 Kasım:** Cloudflare, Search for Agents'ı duyurdu. Tek bir panel anahtarıyla, sitenin kendi alan adında ajanlara özel bir arama uç noktası açılıyor.
+
+Hiçbiri büyük bir model lansmanı değil. Ama web sitesi geliştiren herkes için birlikte daha önemliler. Çünkü *ajanı* katlanılan bir ziyaretçi olmaktan çıkarıp tasarım yapılan bir okur hâline getiriyorlar.
+
+## Cloudflare gerçekte ne yayınladı?
+
+Üçü arasında en somut olanı Search for Agents. Yanlış anlaşılmaya da en açık olanı bu, o yüzden ayrıntıları doğrudan Cloudflare'in kendi dokümantasyonundan aktarıyorum.
+
+Özelliği açtığınızda (Panel → alan adınız → Overview → Quick Actions), Cloudflare hesabınızda `search-for-agents-<ZONE_ID>` adında bir AI Search örneği oluşturur. Siteyi site haritaları ve bağlantılar üzerinden tarar, içeriği dizine ekler ve sonuçları **sizin** alan adınızdaki sabit bir yoldan sunar:
+
+```bash
+curl --get "https://example.com/.well-known/search" \
+  --data-urlencode "q=şifremi nasıl sıfırlarım"
+```
+
+Uç nokta, sorguyu URL yerine düz metin ya da JSON gövdesinde gönderen yeni HTTP `QUERY` yöntemini de kabul ediyor.
+
+İki tasarım kararı öne çıkıyor.
+
+**Cevap değil, içerik döndürüyor.** Dokümantasyon bu konuda net: uç nokta, yapay zekanın ürettiği bir cevap yerine ilgili içeriği Markdown olarak döndürüyor. Ajan, kaynak referansları ve alaka puanlarıyla birlikte sizin metin parçalarınızı alıyor ve yorumu kendisi yapıyor. Güven açısından bu önemli: sizin cümleleriniz ajana arada bir özetleyici olmadan ulaşıyor.
+
+**Keşif HTML'nizde gerçekleşiyor.** Sayfalar uç noktayı dört meta etiketle duyuruyor: `agent:instructions`, `agent:endpoint`, `agent:method` ve `agent:documentation`. Uç nokta etiketi şöyle görünüyor:
+
+```html
+<meta name="agent:endpoint" content="https://example.com/.well-known/search?q={query}" />
+<meta name="agent:method" content="GET" />
+```
+
+Cloudflare'in Markdown for Agents özelliğini de kullanıyorsanız ve istek `text/markdown` istiyorsa, aynı alanlar YAML ön bilgisi (front matter) olarak geliyor.
+
+Varsayılan ayarlar bir içerik sitesi için makul:
+
+| Ayar | Varsayılan |
+| --- | --- |
+| Keşif | Site haritaları ve bağlantılar |
+| Tarama derinliği | 5 bağlantı adımı |
+| Sayfa sınırı | 100.000 (örnek sınırlarına tabi) |
+| Yeniden senkronizasyon | 24 saatte bir |
+| Arama modu | Hibrit (vektör + anahtar kelime) |
+| Parça boyutu | 1.024 token, %10 örtüşme |
+| Sorgu başına sonuç | En fazla 10 parça |
+| Alt alan adları | Hariç |
+
+Bilinmesi gereken bir tutarsızlık var: Dokümantasyon özelliği "tüm planlarda beta olarak" sunulan bir özellik diye tanımlıyor. Duyuru yazısı ise "tüm müşterilere açık" diyor ve betadan hiç bahsetmiyor. Siz beta olarak değerlendirin. Varsayılanlar ve sınırlar hâlâ değişebilir.
+
+## Manşete girmeyen kısım: maliyet
+
+Dizin **sizin** Cloudflare hesabınızda duruyor. Yani tarama, depolama ve sorgular, adını hiç duymadığınız ajanlardan gelen sorgular dahil, sizin hesabınıza yazılıyor. AI Search faturalandırması 1 Aralık 2026'da başladı. Her hesabın aylık bir kotası var: 5 milyon alım (ingestion) token'ı, 10 GB-ay depolama, 1.000 anlamsal sorgu ve 1.000 tam metin sorgusu. Kotanın üzerinde Cloudflare'in fiyat sayfası, her 1.000 anlamsal ya da hibrit sorgu için 0,75 dolar, her milyon alım token'ı için 0,75 dolar listeliyor.
+
+Workers Free planında daha sıkı bir sınır var: günde 500 taranan sayfa. Küçük bir blog için bu fazlasıyla yeterli. 40.000 sayfalık bir dokümantasyon sitesinde ise ilk tam dizinleme epey zaman alacak.
+
+Sorgu başına ücretlendirilen herkese açık bir uç nokta, kötüye kullanıma açık bir yüzeydir. Cloudflare, uç noktaya gelen isteklerin AI Crawl Control ve Web Application Firewall (WAF) yapılandırmalarınıza tabi olduğunu belirtiyor. Bunu kullanın. `/.well-known/search` yolunu, bir giriş sayfasına uyguladığınız gibi hız sınırlamasına alın ve harcama uyarısını ilk faturadan sonra değil, anahtarı açmadan önce kurun.
+
+## Chrome diğer yarı üzerinde çalışıyor
+
+Cloudflare'in özelliği sitenizi ajanlar *için* okunabilir kılıyor. Chrome'un yayınları ise siteleri *inşa eden* ajanlarla ilgili.
+
+**Modern Web Guidance 1.0** (10 Kasım), Chrome'un tanımıyla web platformu uzmanlığını, en iyi uygulamaları ve tarayıcı uyumluluk verilerini doğrudan kodlama ajanlarınıza yerleştiren bir beceri seti. Claude Code, Codex, Cursor, Antigravity, Copilot, WebStorm ve diğerlerine kuruluyor:
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+1.0'ı bir prompt kütüphanesinden fazlası yapan iki şey var. Firefox ve Edge artık Chrome'la birlikte katkı veriyor, yani rehberlik tek bir motorun görüşü değil. Ayrıca bir modernizasyon akışıyla geliyor: `npx modern-web-guidance@latest legacy-scan`, hızlı yerel sözdizimi kontrollerini ajan incelemesiyle birleştirip mevcut HTML, CSS ve JavaScript'teki eskimiş kalıpları buluyor. Kodlama ajanları web'i yıllarca birikmiş Stack Overflow cevaplarından öğrendi. Bu, o mirası düzelten bir katman.
+
+**Chrome DevTools for agents** döngüyü kapatıyor. MCP sunucusu ve CLI'ı Chrome 149 ile kararlı hâle geldi. O zamandan bu yana çıkan sürümler (v1.11 ile v1.13 arası) logpoint'ler, sanal WebAuthn doğrulayıcıları, sayfalanmış heap snapshot analizi ve paralel araç çalıştırma ekledi. Yani bir ajan artık kendi işini gerçek bir tarayıcıda kontrol edebiliyor. En dikkat çekici ayrıntı Aralık DevTools yazısında: Yapay zeka asistanı, **ajan tabanlı gezinme (agentic browsing) denetimlerini** de içeren Lighthouse raporları çalıştırabiliyor. "Bir ajan bu sayfayı ne kadar iyi kullanabiliyor?" sorusu bir Lighthouse kategorisi olduysa, artık bir kalite ölçütüdür.
+
+## Neden bugünün değil, yarının konusu?
+
+Web'i kimin okuduğuna dair her değişim aynı yolu izledi: Büyük bir platform bir alışkanlık yayınladı, erken benimseyenler avantaj kazandı ve birkaç yıl sonra o alışkanlık sıradan bir beklentiye dönüştü. Site haritaları da böyle oldu, yapılandırılmış veri ve mobil uyumlu tasarım da.
+
+Ajanların okuyabildiği web bu yolun başında. Cloudflare'in meta etiketleri ve `/.well-known/search` yolu şimdilik tek bir sağlayıcının yaklaşımı. Cloudflare'in dokümantasyonu bunları onaylanmış bir standart olarak değil, bir ürün özelliği olarak sunuyor. Cloudflare'de olmayan bir sitede bunun taklidini elle kurmazdım. Ama yön belli: Ajanlar içeriğinize makine dostu bir giriş kapısı arayacak ve sayfalarınızı gözle değil, denetimlerle değerlendirecek.
+
+Frontend geliştiriciler için iyi haber şu: Bir siteyi ajanlar için iyi çalışır hâle getiren şeylerin neredeyse tamamı zaten yapmamız gereken işler.
+
+## Bu hafta için pratik bir kontrol listesi
+
+1. **Önce sıkıcı yapıyı düzeltin.** Tarayıcı, sayfaları site haritanız ve iç bağlantılarınız üzerinden, varsayılan olarak beş adım derinliğe kadar keşfediyor. Hiçbir yerden bağlantı almayan sayfalar, yalnızca istemci tarafında çalışan gezinme ve eksik `<a href>` bağlantıları, arama motorlarına ne kadar zarar verdiyse ajanlara da o kadar zarar veriyor.
+2. **Parçalanabilir içerik yazın.** Sonuçlar yaklaşık 1.024 token'lık parçalar hâlinde dönüyor. Net bir başlıkla açılan ve kendi başına anlam taşıyan bir bölüm doğru şekilde bulunur ve doğru alıntılanır. Üç ekran yukarıdaki bağlama muhtaç bir metin duvarı ise bulunmaz.
+3. **Neyin herkese açık olacağına bilinçli karar verin.** Cloudflare'in tavsiyesi açık: yalnızca herkesin arayabilmesini istediğiniz içeriği dizine ekleyin. Hesap sayfalarını, iç dokümanları ve test ortamı içeriğini dizinin dışında tutmak için yol filtrelemeyi kullanın.
+4. **Uç noktayı duyurmadan önce koruyun.** `/.well-known/search` için bir hız sınırlama kuralı ekleyin, AI Crawl Control ayarlarınızı gözden geçirin ve bir fatura uyarısı kurun.
+5. **Bir ajanın yapacağı gibi test edin.** Kendi uç noktanızı `curl` ile sorgulayın ve dönen Markdown'u okuyun. "Fiyatlandırma" sorgusunda en üstte çerez politikanız çıkıyorsa, ajan da buna inanacaktır.
+6. **Ajan tabanlı gezinme denetimini çalıştırın.** DevTools'un yapay zeka asistanından tam bir Lighthouse çalıştırması isteyin. Ajan kullanılabilirliği bulgularını erişilebilirlik bulguları gibi ele alın. Çoğu zaman aynı hatalardır.
+7. **Kodlama ajanınıza daha iyi refleksler kazandırın.** Ajanların frontend kodu yazdığı depolara Modern Web Guidance'ı kurun ve en eski depoda `legacy-scan` çalıştırın.
+
+Bu blog hakkında bir not: Site Cloudflare'de değil Vercel'de çalışıyor, o yüzden burada açılacak bir anahtar yok. Ama zaten bir site haritası, düz HTML bağlantıları ve her başlık altında kendi başına anlamlı bölümler sunuyor. İşin büyük kısmı bu.
+
+## Çekinceler
+
+- Search for Agents bir beta özelliği. Varsayılanlar, sınırlar ve fiyatlar Kasım 2026 sonu itibarıyla geçerli ve değişebilir.
+- Meta etiket adları ve `/.well-known/search` yolu tek bir sağlayıcıdan geliyor. Bunları evrensel kabul etmeden önce ikinci bir sağlayıcıyı ya da bir standart önerisini bekleyin.
+- "Ajan tabanlı gezinme" denetimleri yeni. Bunları kovalanacak puanlar olarak değil, sinyaller olarak okuyun.
+- İçeriği ajanların okuyabileceği hâle getirmek, onu başka yerlerde yeniden kullanılabilir hâle de getiriyor. Bu dengeyi kurmak yayıncının kararı ve bu kararın verileceği yer AI Crawl Control.
+
+Web'e yeni bir okur eklendi. Bu dönemde başarılı olacak ekipler, ajanlara alışılmadık ihtiyaçları olan herhangi bir kullanıcı gibi davrananlar olacak: yapı sunacak, sınır koyacak ve deneyimin çalıştığını varsaymak yerine test edecekler.
+
+---
+
+**Kaynaklar**
+
+- Cloudflare, [Search for Agents (dokümantasyon)](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)
+- Cloudflare, [AI Search sınırları ve fiyatlandırma](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)
+- Cloudflare blog, [Search for Agents](https://blog.cloudflare.com/search-for-agents/) (25 Kasım 2026)
+- Chrome for Developers, [Modern Web Guidance 1.0](https://developer.chrome.com/blog/modern-web-guidance-v1) (10 Kasım 2026)
+- Chrome for Developers, [ICYMI: Modern Web Guidance is now stable](https://developer.chrome.com/blog/modern-web-guidance-recap) (13 Kasım 2026)
+- Chrome for Developers, [What's new in DevTools (Chrome 149)](https://developer.chrome.com/blog/new-in-devtools-149)
+- Chrome for Developers, [New in DevTools – December 2026](https://developer.chrome.com/blog/new-in-devtools-december-2026)
