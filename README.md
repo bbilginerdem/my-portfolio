@@ -29,6 +29,12 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 - **Safe contact**: email-copy functionality and social links — no contact-form backend to abuse.
 - **Fast builds**: Turbopack for development and production.
 
+## 🤖 Docs for agents
+
+- [`SPEC.md`](SPEC.md) — product goals, architecture, routes, data, SEO, security and quality gates.
+- [`DESIGN.md`](DESIGN.md) — colour tokens, typography, layout, components, motion and accessibility rules.
+- [`BLOG.md`](BLOG.md) — writing bilingual posts, frontmatter, tags, generated and custom cover images, share images and the publishing checklist.
+
 ## 📂 Project Structure
 
 - `app/[locale]/`: localized routes (home, blog index, blog post, 404) plus the root layout.
@@ -50,7 +56,7 @@ content/blog/en/my-new-post.mdx
 content/blog/tr/my-new-post.mdx
 ```
 
-Frontmatter fields: `title`, `publishDate` (ISO 8601, UTC), `author`, `excerpt`, `readingTime`, `tags`, `category`. Optional: `image`, `imageAlt`, `seo`, `lastModified`. Translate the `tags` per locale — the tag filter is generated from them. Use `/portfolio-post-previews` when creating or validating custom cover artwork; localized OG images are generated automatically.
+Frontmatter fields: `title`, `publishDate` (ISO 8601, UTC), `author`, `excerpt`, `readingTime`, `tags`, `category`. Optional: `image`, `imageAlt`, `seo`, `lastModified`. Translate the `tags` per locale — the tag filter is generated from them. Posts without an `image` get a generated cover; see [`BLOG.md`](BLOG.md) for the full workflow, custom artwork and OG images.
 
 ## 🛠️ Getting Started
 
@@ -59,7 +65,8 @@ pnpm install     # install dependencies
 pnpm dev         # development server
 pnpm build       # production build
 pnpm start       # serve the production build
-pnpm lint        # Biome check + autofix
+pnpm lint        # Biome check + autofix (pinned Biome)
+pnpm lint:check  # Biome check without writing
 ```
 
 ## 🎯 Roadmap
