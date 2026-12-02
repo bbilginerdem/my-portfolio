@@ -31,6 +31,7 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 
 ## 🤖 Docs for agents
 
+- [`AGENTS.md`](AGENTS.md) — start here: which doc to read for which task, commands, key rules and git workflow.
 - [`SPEC.md`](SPEC.md) — product goals, architecture, routes, data, SEO, security and quality gates.
 - [`DESIGN.md`](DESIGN.md) — colour tokens, typography, layout, components, motion and accessibility rules.
 - [`BLOG.md`](BLOG.md) — writing bilingual posts, frontmatter, tags, generated and custom cover images, share images and the publishing checklist.
