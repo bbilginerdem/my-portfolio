@@ -1,42 +1,57 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
+.pnpm-store/
 
-# testing
-/coverage
-
-# next.js
+# build output
 /.next/
 /out/
+/build/
+/dist/
 
-# production
-/build
+# caches
+.cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
 
-# misc
-.DS_Store
-*.pem
+# testing & audits
+/coverage/
+/reports/
 
-# debug
+# logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
-# local env files
-.env*.local
+# env files (keep the example template)
 .env
+.env.*
+!.env.example
+
+# secrets
+*.pem
 
 # vercel
 .vercel
 
-# typescript
-*.tsbuildinfo
+# next.js generated types
 next-env.d.ts
 
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
 
-# AI coding tools
+# AI coding tools (.qoder/skills is intentionally tracked)
 .claude/
 .qodo/
 .antigravity/
