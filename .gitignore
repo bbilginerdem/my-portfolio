@@ -18,9 +18,8 @@ node_modules/
 .eslintcache
 *.tsbuildinfo
 
-# testing & audits
+# testing
 /coverage/
-/reports/
 
 # logs
 *.log
@@ -51,7 +50,7 @@ desktop.ini
 .vscode/
 *.swp
 
-# AI coding tools (.qoder/skills is intentionally tracked)
+# AI coding tools (already-tracked .qoder/skills files stay tracked)
 .claude/
-.qodo/
+.qoder/
 .antigravity/

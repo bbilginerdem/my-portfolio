@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { type Locale, routing } from "@/i18n/routing";
 import { getPostBySlug } from "@/lib/blog";
-import { SITE_OWNER } from "@/lib/site";
 
 export const alt = "Blog post preview";
 export const size = { width: 1200, height: 630 };
@@ -43,24 +42,21 @@ export default async function OpenGraphImage({ params }: Props) {
 			}}
 		>
 			<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-				<div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-					<div
-						style={{
-							display: "flex",
-							alignItems: "center",
-							justifyContent: "center",
-							width: 58,
-							height: 58,
-							borderRadius: 14,
-							backgroundColor: "#f4f0e7",
-							color: "#191814",
-							fontSize: 24,
-							fontWeight: 700,
-						}}
-					>
-						BE
-					</div>
-					<div style={{ display: "flex", fontSize: 24, fontWeight: 600 }}>{SITE_OWNER}</div>
+				<div
+					style={{
+						display: "flex",
+						alignItems: "center",
+						justifyContent: "center",
+						width: 58,
+						height: 58,
+						borderRadius: 14,
+						backgroundColor: "#f4f0e7",
+						color: "#191814",
+						fontSize: 24,
+						fontWeight: 700,
+					}}
+				>
+					BE
 				</div>
 				<div
 					style={{

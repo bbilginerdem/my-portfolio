@@ -3,30 +3,30 @@ import path from "node:path";
 import matter from "gray-matter";
 import type { BlogMetadata } from "./types";
 
-const BLOG_DIRECTORY = path.resolve(process.cwd(), "content/blog");
-
 // Slugs come from the URL, so reject anything that could escape the blog directory.
-const SAFE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SAFE_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function resolvePost(slug: string, locale: string) {
+// Every path is built inline from process.cwd() and literal segments so the bundler can
+// scope file tracing to content/blog instead of shipping the whole project.
+function safeSlug(slug: string, locale: string) {
 	const realSlug = slug.replace(/\.mdx$/, "");
 
-	if (!SAFE_SLUG.test(realSlug)) {
+	if (!SAFE_SEGMENT.test(realSlug) || !SAFE_SEGMENT.test(locale)) {
 		return null;
 	}
 
-	return { realSlug, filePath: path.resolve(BLOG_DIRECTORY, locale, `${realSlug}.mdx`) };
+	return realSlug;
 }
 
 export async function postExists(slug: string, locale: string) {
-	const post = resolvePost(slug, locale);
+	const realSlug = safeSlug(slug, locale);
 
-	if (!post) {
+	if (!realSlug) {
 		return false;
 	}
 
 	try {
-		await fs.access(post.filePath);
+		await fs.access(path.join(process.cwd(), "content", "blog", locale, `${realSlug}.mdx`));
 		return true;
 	} catch {
 		return false;
@@ -35,19 +35,22 @@ export async function postExists(slug: string, locale: string) {
 
 export async function getPostBySlug(slug: string, locale = "en") {
 	try {
-		const post = resolvePost(slug, locale);
+		const realSlug = safeSlug(slug, locale);
 
-		if (!post) {
+		if (!realSlug) {
 			return null;
 		}
 
-		const fileContent = await fs.readFile(post.filePath, "utf-8");
+		const fileContent = await fs.readFile(
+			path.join(process.cwd(), "content", "blog", locale, `${realSlug}.mdx`),
+			"utf-8",
+		);
 		const { data, content } = matter(fileContent);
 
 		return {
 			metadata: {
 				...data,
-				slug: post.realSlug,
+				slug: realSlug,
 			} as BlogMetadata,
 			content,
 		};
@@ -58,7 +61,11 @@ export async function getPostBySlug(slug: string, locale = "en") {
 
 export async function getAllPosts(locale = "en") {
 	try {
-		const localeDir = path.resolve(BLOG_DIRECTORY, locale);
+		if (!SAFE_SEGMENT.test(locale)) {
+			return [];
+		}
+
+		const localeDir = path.join(process.cwd(), "content", "blog", locale);
 
 		try {
 			await fs.access(localeDir);
@@ -70,7 +77,7 @@ export async function getAllPosts(locale = "en") {
 		const mdxFiles = files.filter((file) => file.endsWith(".mdx"));
 
 		const postsPromises = mdxFiles.map(async (file) => {
-			const filePath = path.resolve(localeDir, file);
+			const filePath = path.join(localeDir, file);
 			const fileContent = await fs.readFile(filePath, "utf-8");
 			const { data } = matter(fileContent);
 			return {

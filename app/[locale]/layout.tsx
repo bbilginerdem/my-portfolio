@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 import Footer from "@/components/layout/Footer";
 import LanguageSwitch from "@/components/layout/LanguageSwitch";
 import PageBackdrop from "@/components/layout/PageBackdrop";
+import ThemeScript from "@/components/layout/ThemeScript";
 import ThemeSwitch from "@/components/layout/ThemeSwitch";
 import ActiveSectionContextProvider from "@/context/ActiveSectionContextProvider";
 import ThemeContextProvider from "@/context/ThemeContext";
@@ -29,8 +30,6 @@ const newsreader = Newsreader({
 	subsets: ["latin", "latin-ext"],
 	variable: "--font-newsreader",
 });
-
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.classList.toggle("dark",t==="dark")}catch(e){document.documentElement.classList.add("dark")}})()`;
 
 export async function generateMetadata({
 	params,
@@ -109,7 +108,7 @@ export default async function RootLayout({
 			suppressHydrationWarning
 		>
 			<head>
-				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+				<ThemeScript />
 			</head>
 			<body className="relative pt-24 sm:pt-28">
 				<PageBackdrop />
