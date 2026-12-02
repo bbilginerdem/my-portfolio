@@ -123,8 +123,10 @@ export default async function RootLayout({
 							<Toaster position="top-right" richColors closeButton />
 							{process.env.VERCEL === "1" && <Analytics />}
 						</ActiveSectionContextProvider>
-						<ThemeSwitch />
-						<LanguageSwitch />
+						<div className="fixed right-5 bottom-5 z-50 hidden flex-col gap-4 lg:flex">
+							<LanguageSwitch className="shadow-xl backdrop-blur-md" />
+							<ThemeSwitch className="shadow-xl backdrop-blur-md" />
+						</div>
 					</ThemeContextProvider>
 				</NextIntlClientProvider>
 			</body>

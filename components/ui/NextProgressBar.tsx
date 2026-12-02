@@ -64,13 +64,9 @@ function ProgressBarInner() {
 	);
 }
 
-function ProgressBarFallback() {
-	return null;
-}
-
 export default function NextProgressBar() {
 	return (
-		<Suspense fallback={<ProgressBarFallback />}>
+		<Suspense fallback={null}>
 			<ProgressBarInner />
 		</Suspense>
 	);

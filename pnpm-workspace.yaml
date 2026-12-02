@@ -3,19 +3,6 @@ allowBuilds:
   "@swc/core": true
   sharp: true
 minimumReleaseAgeExclude:
-  - motion/react@12.40.0
-  - motion-dom@12.40.0 || 14.10.0 || 14.12.0
-  - "@biomejs/biome@2.6.3 || 2.6.7"
-  - "@biomejs/cli-android-arm64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-android-x64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-darwin-arm64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-darwin-x64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-linux-arm64-musl@2.6.3 || 2.6.7"
-  - "@biomejs/cli-linux-arm64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-linux-x64-musl@2.6.3 || 2.6.7"
-  - "@biomejs/cli-linux-x64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-win32-arm64@2.6.3 || 2.6.7"
-  - "@biomejs/cli-win32-x64@2.6.3 || 2.6.7"
   - "@next/env@16.4.5 || 16.4.6"
   - "@next/swc-darwin-arm64@16.4.5 || 16.4.6"
   - "@next/swc-darwin-x64@16.4.5 || 16.4.6"
@@ -27,11 +14,8 @@ minimumReleaseAgeExclude:
   - "@next/swc-win32-x64-msvc@16.4.5 || 16.4.6"
   - lucide-react@1.67.0 || 1.70.0 || 1.71.0 || 1.78.0 || 1.81.0 || 1.82.0 || 1.83.0
   - next@16.4.5 || 16.4.6
-  - framer-motion@14.10.0 || 14.12.0
-  - motion@14.10.0 || 14.12.0
   - icu-minify@4.15.1 || 4.15.3
   - next-intl-swc-plugin-extractor@4.15.1
-  - next-intl@4.15.1 || 4.16.0
   - use-intl@4.15.1
   - "@types/node@26.6.11"
   - "@types/react@19.3.3"

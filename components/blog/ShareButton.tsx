@@ -6,8 +6,6 @@ import { toast } from "sonner";
 
 type ShareButtonProps = {
 	title?: string;
-	onShareSuccess?: () => void;
-	onShareError?: (error: Error) => void;
 };
 
 type ManualCopyLabels = {
@@ -25,25 +23,25 @@ const isAbortError = (error: unknown): error is DOMException => {
 
 // Markup is static; every dynamic string (including the URL) is assigned via
 // textContent so a crafted address can never inject nodes into the dialog.
-const showManualCopyDialog = (url: string, labels: ManualCopyLabels, onDismiss: () => void) => {
+const showManualCopyDialog = (url: string, labels: ManualCopyLabels) => {
 	const dialog = document.createElement("div");
 	dialog.setAttribute("role", "dialog");
 	dialog.setAttribute("aria-modal", "true");
 	dialog.setAttribute("aria-labelledby", "share-dialog-title");
 	dialog.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4";
 	dialog.innerHTML = `
-    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6">
-      <h2 id="share-dialog-title" class="text-lg font-semibold mb-3 text-gray-900 dark:text-white"></h2>
-      <p id="share-dialog-body" class="text-sm text-gray-600 dark:text-gray-300 mb-4"></p>
+    <div class="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-xl">
+      <h2 id="share-dialog-title" class="mb-3 text-lg font-semibold text-ink"></h2>
+      <p id="share-dialog-body" class="mb-4 text-sm text-muted"></p>
       <div class="relative mb-4">
-        <code id="share-url-text" class="block w-full p-3 bg-gray-100 dark:bg-gray-700 rounded text-sm break-all pr-16 text-gray-800 dark:text-gray-200"></code>
+        <code id="share-url-text" class="block w-full break-all rounded-lg bg-canvas p-3 pr-16 text-sm text-ink"></code>
         <button
           id="manual-copy-btn"
-          class="absolute right-2 top-2 py-1 px-2 text-xs font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400"
+          class="absolute top-2 right-2 px-2 py-1 text-xs font-bold text-accent hover:text-accent-strong"
         ></button>
       </div>
       <button id="close-dialog-btn"
-        class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded font-medium transition"
+        class="w-full rounded-full bg-accent-button px-4 py-2.5 font-bold text-white transition hover:bg-accent-button-hover"
       ></button>
     </div>
   `;
@@ -84,13 +82,11 @@ const showManualCopyDialog = (url: string, labels: ManualCopyLabels, onDismiss: 
 
 	closeButton?.addEventListener("click", () => {
 		dialog.remove();
-		onDismiss();
 	});
 
 	dialog.addEventListener("click", (e) => {
 		if (e.target === dialog) {
 			dialog.remove();
-			onDismiss();
 		}
 	});
 
@@ -98,7 +94,6 @@ const showManualCopyDialog = (url: string, labels: ManualCopyLabels, onDismiss: 
 		if (e.key === "Escape") {
 			dialog.remove();
 			document.removeEventListener("keydown", handleEscape);
-			onDismiss();
 		}
 	};
 	document.addEventListener("keydown", handleEscape);
@@ -107,11 +102,7 @@ const showManualCopyDialog = (url: string, labels: ManualCopyLabels, onDismiss: 
 	closeButton?.focus();
 };
 
-export default function ShareButton({
-	title,
-	onShareSuccess,
-	onShareError,
-}: Readonly<ShareButtonProps>) {
+export default function ShareButton({ title }: Readonly<ShareButtonProps>) {
 	const t = useTranslations("Share");
 	const [isSharing, setIsSharing] = useState(false);
 
@@ -131,16 +122,13 @@ export default function ShareButton({
 		};
 
 		const promptManualCopy = () => {
-			showManualCopyDialog(url, labels, () => {
-				onShareError?.(new Error("User prompted to copy manually"));
-			});
+			showManualCopyDialog(url, labels);
 			toast.info(t("errorFallback"), { duration: 5000 });
 		};
 
 		try {
 			if (navigator.share) {
 				await navigator.share({ title: shareTitle, url });
-				onShareSuccess?.();
 				toast.success(t("successShared"));
 				return;
 			}
@@ -149,14 +137,12 @@ export default function ShareButton({
 				setIsSharing(false);
 				return;
 			}
-			onShareError?.(error as Error);
 		}
 
 		try {
 			if (navigator.clipboard && window.isSecureContext) {
 				await navigator.clipboard.writeText(url);
 				toast.success(t("successCopied"));
-				onShareSuccess?.();
 				return;
 			}
 
@@ -170,7 +156,7 @@ export default function ShareButton({
 		} finally {
 			setIsSharing(false);
 		}
-	}, [isSharing, title, t, onShareSuccess, onShareError]);
+	}, [isSharing, title, t]);
 
 	const ariaLabel = title ? t("ariaLabel", { title }) : t("ariaLabelFallback");
 
@@ -181,7 +167,7 @@ export default function ShareButton({
 			disabled={isSharing}
 			aria-label={ariaLabel}
 			aria-busy={isSharing}
-			className="text-sm font-bold text-blue-600 transition hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-blue-400 dark:focus:ring-offset-gray-900"
+			className="text-accent hover:text-accent-strong min-h-11 text-sm font-bold transition hover:underline disabled:cursor-not-allowed disabled:opacity-50"
 		>
 			<span className="sr-only" aria-live="polite">
 				{isSharing ? t("inProgress") : ""}

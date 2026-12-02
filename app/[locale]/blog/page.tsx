@@ -8,6 +8,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getAllPosts } from "@/lib/blog";
+import { SITE_OWNER } from "@/lib/site";
 import { formatPostDate } from "@/lib/utils";
 
 type Props = {
@@ -19,7 +20,7 @@ export async function generateMetadata(props: Props) {
 	const { locale } = await props.params;
 	const t = await getTranslations({ locale, namespace: "Blog" });
 	return {
-		title: `${t("title")} | Behzat Bilgin Erdem`,
+		title: `${t("title")} | ${SITE_OWNER}`,
 		description: t("description"),
 	};
 }

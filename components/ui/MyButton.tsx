@@ -1,11 +1,11 @@
 import type React from "react";
 import { cn } from "@/lib/utils";
 
-interface MyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	className?: string;
-}
-
-const MyButton: React.FC<MyButtonProps> = ({ className, children, ...props }) => {
+export default function MyButton({
+	className,
+	children,
+	...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
 	return (
 		<button
 			className={cn(
@@ -17,6 +17,4 @@ const MyButton: React.FC<MyButtonProps> = ({ className, children, ...props }) =>
 			{children}
 		</button>
 	);
-};
-
-export default MyButton;
+}

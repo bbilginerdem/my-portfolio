@@ -1,10 +1,8 @@
-import type React from "react";
 import type { links } from "./data";
 
 export type SectionName = (typeof links)[number]["name"];
 
 export type BlogMetadata = {
-	id?: number;
 	title: string;
 	slug: string;
 	publishDate: string;
@@ -21,5 +19,4 @@ export type BlogMetadata = {
 		canonicalUrl?: string;
 	};
 	lastModified?: string;
-	Content?: React.ComponentType;
 };

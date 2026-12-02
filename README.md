@@ -8,7 +8,6 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 - **UI & Logic**: [React 19](https://react.dev/)
 - **Language**: [TypeScript 7](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) + [@tailwindcss/typography](https://github.com/tailwindlabs/tailwindcss-typography)
-- **Animations**: [Motion](https://motion.dev/) (`motion/react`)
 - **i18n**: [next-intl 4](https://next-intl.dev/) — `en` / `tr`, locale-prefixed routes
 - **Content**: MDX via [next-mdx-remote](https://github.com/hashicorp/next-mdx-remote/rsc) + [gray-matter](https://github.com/jonschlinkert/gray-matter)
 - **Code Highlighting**: [Shiki 4](https://shiki.style/) (`@shikijs/rehype`)
@@ -16,7 +15,7 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 - **Notifications**: [Sonner](https://sonner.emilkowal.ski/)
 - **Linting & Formatting**: [Biome](https://biomejs.dev/)
 - **Analytics**: [Vercel Analytics](https://vercel.com/docs/analytics)
-- **Typography**: [DM Sans](https://fonts.google.com/specimen/DM+Sans) (via `next/font`)
+- **Typography**: [DM Sans](https://fonts.google.com/specimen/DM+Sans) + [Newsreader](https://fonts.google.com/specimen/Newsreader) (via `next/font`)
 - **Hosting**: [Vercel](https://vercel.com/)
 
 ## ✨ Key Features
@@ -25,7 +24,7 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 - **Statically generated blog**: all posts are prerendered at build time via `generateStaticParams`; unknown slugs return a real `404` (no soft 404s).
 - **SEO**: dynamic `sitemap.xml` (both locales + hreflang), `robots.txt`, canonical URLs, `metadataBase` and server-rendered metadata.
 - **Tag filtering**: `/blog?tag=...` with an expandable tag list derived from frontmatter.
-- **Modern UI/UX**: glassmorphism, scroll-linked entrance animations, interactive hover states.
+- **Modern UI/UX**: CSS entrance animations, interactive hover states, and generated per-post cover art when a post has no image.
 - **Dark mode**: fully integrated toggle with a persistent theme context.
 - **Safe contact**: email-copy functionality and social links — no contact-form backend to abuse.
 - **Fast builds**: Turbopack for development and production.

@@ -7,7 +7,6 @@
 	color-scheme: light;
 	--canvas: #f4f1e9;
 	--surface: #fffdf8;
-	--surface-strong: #ffffff;
 	--ink: #191814;
 	--muted: #6d685f;
 	--line: rgb(25 24 20 / 12%);
@@ -29,7 +28,6 @@
 	color-scheme: dark;
 	--canvas: #11110f;
 	--surface: #1a1916;
-	--surface-strong: #22211d;
 	--ink: #f4f0e7;
 	--muted: #aaa398;
 	--line: rgb(244 240 231 / 13%);
@@ -52,7 +50,6 @@
 	--font-reading: var(--font-newsreader), Georgia, "Times New Roman", serif;
 	--color-canvas: var(--canvas);
 	--color-surface: var(--surface);
-	--color-surface-strong: var(--surface-strong);
 	--color-ink: var(--ink);
 	--color-muted: var(--muted);
 	--color-line: var(--line);
@@ -75,7 +72,6 @@
 }
 
 html {
-	--line-color: var(--line);
 	scroll-behavior: smooth;
 	scroll-padding-top: 7rem;
 }
@@ -200,14 +196,6 @@ body {
 
 .cool-card {
 	background-color: var(--surface);
-}
-
-.borderBlack {
-	@apply border border-line;
-}
-
-.glass-container {
-	@apply border border-line bg-surface/80 shadow-xl backdrop-blur-md;
 }
 
 pre.shiki {

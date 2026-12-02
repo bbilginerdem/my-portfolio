@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
 				<div className="mx-auto mb-10 w-full max-w-3xl">
 					<Link
 						href="/blog"
-						className="group inline-flex items-center gap-2 rounded text-sm font-medium text-gray-700 transition-colors hover:text-gray-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:text-gray-300 dark:hover:text-white"
+						className="group text-muted hover:text-ink inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium transition-colors"
 					>
 						<span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">
 							&larr;
@@ -119,49 +119,43 @@ export default async function BlogPostPage({ params }: Props) {
 
 				<header className="mx-auto mb-14 w-full max-w-3xl">
 					<PostTags tags={post.metadata.tags} variant="header" maxVisible={5} />
-					<h1 className="text-4xl leading-[1.08] font-bold tracking-[-0.035em] text-balance text-gray-950 sm:text-5xl dark:text-white">
+					<h1 className="text-ink text-[clamp(2rem,8vw,3rem)] leading-[1.08] font-bold tracking-[-0.035em] text-balance">
 						{post.metadata.title}
 					</h1>
-					<p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-gray-600 sm:text-xl dark:text-gray-400">
+					<p className="text-muted mt-6 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl">
 						{post.metadata.excerpt}
 					</p>
-					<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 border-y border-black/10 py-5 text-sm dark:border-white/10">
+					<dl className="border-line mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-y py-5 text-sm sm:flex sm:flex-wrap sm:items-center">
 						<div className="flex flex-col">
-							<span className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+							<dt className="text-muted text-xs font-semibold tracking-wider uppercase">
 								{t("published")}
-							</span>
-							<time
-								className="mt-1 font-medium text-gray-900 dark:text-gray-200"
-								dateTime={post.metadata.publishDate}
-							>
-								{formatPostDate(post.metadata.publishDate, locale, {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})}
-							</time>
+							</dt>
+							<dd className="text-ink mt-1 font-medium">
+								<time dateTime={post.metadata.publishDate}>
+									{formatPostDate(post.metadata.publishDate, locale, {
+										year: "numeric",
+										month: "long",
+										day: "numeric",
+									})}
+								</time>
+							</dd>
 						</div>
-						<div className="hidden h-9 w-px bg-black/10 sm:block dark:bg-white/10" />
+						<div className="bg-line hidden h-9 w-px sm:block" aria-hidden="true" />
 						<div className="flex flex-col">
-							<span className="text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400">
+							<dt className="text-muted text-xs font-semibold tracking-wider uppercase">
 								{t("readTime")}
-							</span>
-							<span className="mt-1 font-medium text-gray-900 dark:text-gray-200">
+							</dt>
+							<dd className="text-ink mt-1 font-medium">
 								{post.metadata.readingTime} {t("minRead")}
-							</span>
+							</dd>
 						</div>
-						<div className="flex items-center gap-3 sm:ml-auto">
-							<div
-								aria-hidden="true"
-								className="bg-accent-soft text-accent flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold"
-							>
-								BE
-							</div>
-							<span className="hidden font-semibold text-gray-900 sm:inline dark:text-gray-200">
-								{post.metadata.author}
-							</span>
+						<div className="flex flex-col sm:ml-auto sm:text-right">
+							<dt className="text-muted text-xs font-semibold tracking-wider uppercase">
+								{t("writtenBy")}
+							</dt>
+							<dd className="text-ink mt-1 font-medium">{post.metadata.author}</dd>
 						</div>
-					</div>
+					</dl>
 				</header>
 
 				<PostCover
@@ -184,7 +178,7 @@ export default async function BlogPostPage({ params }: Props) {
 					/>
 				</div>
 
-				<footer className="mx-auto mt-16 flex w-full max-w-3xl flex-wrap items-center justify-between gap-6 border-t border-black/10 pt-8 dark:border-white/10">
+				<footer className="border-line mx-auto mt-16 flex w-full max-w-3xl flex-wrap items-center justify-between gap-6 border-t pt-8">
 					<PostTags tags={post.metadata.tags} variant="footer" maxVisible={5} />
 					<ShareButton title={post.metadata.title} />
 				</footer>

@@ -10,6 +10,7 @@
 		"backToBlogs": "Back to all posts",
 		"published": "Published",
 		"readTime": "Read time",
+		"writtenBy": "Written by",
 		"minRead": "min read",
 		"eyebrow": "Field notes",
 		"latestTitle": "Thinking out loud.",
@@ -21,11 +22,9 @@
 		"postNotFound": "Post Not Found"
 	},
 	"Navigation": {
-		"Home": "Home",
 		"Projects": "Work",
 		"About": "About",
 		"Skills": "Stack",
-		"Contact": "Contact",
 		"Blog": "Writing",
 		"toggleMenu": "Toggle menu",
 		"loading": "Loading",
@@ -76,7 +75,6 @@
 		"eyebrow": "Selected work",
 		"title": "Built to solve real problems.",
 		"description": "A selection of product interfaces, creative tools, and community experiences — each shaped around the people who use it.",
-		"openProject": "Visit {title}",
 		"projectImageAlt": "Preview of the {title} project",
 		"sourceCode": "View source",
 		"liveProject": "View live project",
@@ -186,7 +184,7 @@
 		"info": "Based in Ankara, Turkey · Available remotely"
 	},
 	"Footer": {
-		"rights": "© 2026 Behzat Bilgin Erdem. All rights reserved.",
+		"rights": "© 2026 · All rights reserved.",
 		"aboutStr": "Designed & built with <b>Next.js</b>, <b>TypeScript</b>, and <b>Tailwind CSS</b>.",
 		"backToTop": "Back to top"
 	}

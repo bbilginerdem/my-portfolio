@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { useActiveSectionContext } from "@/context/ActiveSectionContextProvider";
 import { Link } from "@/i18n/navigation";
 import { links } from "@/lib/data";
+import LanguageSwitch from "./LanguageSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 
 type HeaderProps = {
 	hasNewBlogContent?: boolean;
@@ -132,16 +134,20 @@ export default function Header({
 					/>
 				</Link>
 
-				<button
-					type="button"
-					className="border-line bg-surface text-ink hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors lg:hidden"
-					onClick={() => setIsOpen((open) => !open)}
-					aria-label={t("toggleMenu")}
-					aria-expanded={isOpen}
-					aria-controls="mobile-navigation"
-				>
-					{isOpen ? <X size={20} /> : <Menu size={20} />}
-				</button>
+				<div className="flex items-center gap-2 lg:hidden">
+					<LanguageSwitch className="h-10 w-10" />
+					<ThemeSwitch className="h-10 w-10" />
+					<button
+						type="button"
+						className="border-line bg-surface text-ink hover:border-accent/40 hover:text-accent grid h-11 w-11 place-items-center rounded-full border transition-colors"
+						onClick={() => setIsOpen((open) => !open)}
+						aria-label={t("toggleMenu")}
+						aria-expanded={isOpen}
+						aria-controls="mobile-navigation"
+					>
+						{isOpen ? <X size={20} /> : <Menu size={20} />}
+					</button>
+				</div>
 			</div>
 
 			{isOpen && (

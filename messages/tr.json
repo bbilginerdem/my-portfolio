@@ -10,6 +10,7 @@
 		"backToBlogs": "Tüm yazılara dön",
 		"published": "Yayınlanma",
 		"readTime": "Okuma süresi",
+		"writtenBy": "Yazan",
 		"minRead": "dk okuma",
 		"eyebrow": "Saha notları",
 		"latestTitle": "Düşüncelerimi paylaşıyorum.",
@@ -21,11 +22,9 @@
 		"postNotFound": "Yazı Bulunamadı"
 	},
 	"Navigation": {
-		"Home": "Ana Sayfa",
 		"Projects": "Projeler",
 		"About": "Hakkımda",
 		"Skills": "Teknolojiler",
-		"Contact": "İletişim",
 		"Blog": "Yazılar",
 		"toggleMenu": "Menüyü aç veya kapat",
 		"loading": "Yükleniyor",
@@ -76,7 +75,6 @@
 		"eyebrow": "Seçili projeler",
 		"title": "Gerçek problemler için üretilen deneyimler.",
 		"description": "Ürün arayüzleri, yaratıcı araçlar ve topluluk projelerinden bir seçki. Her birini kullanıcılarını merkeze alarak şekillendirdim.",
-		"openProject": "{title} projesini ziyaret et",
 		"projectImageAlt": "{title} projesinden bir önizleme",
 		"sourceCode": "Kaynak kodu görüntüle",
 		"liveProject": "Canlı projeyi görüntüle",
@@ -186,7 +184,7 @@
 		"info": "Ankara, Türkiye merkezli · Uzaktan çalışmaya açık"
 	},
 	"Footer": {
-		"rights": "© 2026 Behzat Bilgin Erdem. Tüm hakları saklıdır.",
+		"rights": "© 2026 · Tüm hakları saklıdır.",
 		"aboutStr": "<b>Next.js</b>, <b>TypeScript</b> ve <b>Tailwind CSS</b> ile tasarlandı ve geliştirildi.",
 		"backToTop": "Başa dön"
 	}

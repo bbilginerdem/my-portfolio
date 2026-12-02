@@ -32,7 +32,7 @@ export default function BlogTagFilter({
 					"rounded-full px-4 py-2 text-sm font-semibold transition-colors",
 					!selectedTag
 						? "bg-accent-button text-white"
-						: "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10",
+						: "bg-ink/5 text-muted hover:bg-ink/10 hover:text-ink",
 				)}
 			>
 				{allLabel}
@@ -45,7 +45,7 @@ export default function BlogTagFilter({
 						"rounded-full px-4 py-2 text-sm font-semibold transition-colors",
 						selectedTag === tagItem
 							? "bg-accent-button text-white"
-							: "bg-black/5 text-gray-600 hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10",
+							: "bg-ink/5 text-muted hover:bg-ink/10 hover:text-ink",
 					)}
 				>
 					{tagItem}
@@ -57,7 +57,7 @@ export default function BlogTagFilter({
 					onClick={() => setIsExpanded((prev) => !prev)}
 					aria-label={t(isExpanded ? "collapseTags" : "expandTags")}
 					title={t(isExpanded ? "collapseTags" : "expandTags")}
-					className="inline-flex cursor-pointer items-center justify-center rounded-full bg-black/5 px-3 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-black/10 dark:bg-white/5 dark:text-gray-400 dark:hover:bg-white/10"
+					className="bg-ink/5 text-muted hover:bg-ink/10 hover:text-ink inline-flex cursor-pointer items-center justify-center rounded-full px-3 py-2 text-sm font-semibold transition-colors"
 				>
 					{isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
 				</button>
