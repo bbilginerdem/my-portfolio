@@ -22,7 +22,9 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 
 - **Bilingual by default**: every page, UI string and blog post is localized (`/en/...`, `/tr/...`) with hreflang alternates.
 - **Statically generated blog**: all posts are prerendered at build time via `generateStaticParams`; unknown slugs return a real `404` (no soft 404s).
-- **SEO**: dynamic `sitemap.xml` (both locales + hreflang), `robots.txt`, canonical URLs, `metadataBase` and server-rendered metadata.
+- **SEO**: dynamic `sitemap.xml` (both locales + hreflang), `robots.txt`, canonical URLs, `metadataBase`, server-rendered metadata, and JSON-LD graphs for `Person`, `WebSite`, `BlogPosting` and `BreadcrumbList`.
+- **Feeds**: static RSS 2.0, Atom and JSON Feed 1.1 endpoints for each locale, advertised in page metadata and linked from the blog index.
+- **Static search**: a build-time full-text term index per locale powers instant blog search with no runtime service or third-party script.
 - **Tag filtering**: `/blog?tag=...` with an expandable tag list derived from frontmatter.
 - **Modern UI/UX**: CSS entrance animations, interactive hover states, and generated per-post cover art when a post has no image.
 - **Dark mode**: fully integrated toggle with a persistent theme context.
@@ -39,11 +41,13 @@ A high-performance, bilingual (EN/TR) personal portfolio and blog built with the
 ## 📂 Project Structure
 
 - `app/[locale]/`: localized routes (home, blog index, blog post, 404) plus the root layout.
+- `app/feeds/[locale]/` and `app/search-index/[locale]/`: static feed and full-text search routes.
+- `components/seo/`: safe JSON-LD rendering.
 - `components/layout/`: persistent shells (Header, Footer, language & theme switches).
 - `components/home/`: landing page sections (Intro, Projects, Skills, Blogs, Contact).
-- `components/blog/`: post tags, tag filter, share button.
+- `components/blog/`: post cards, search explorer, tags, tag filter and share button.
 - `components/ui/`: reusable primitives.
-- `content/blog/{en,tr}/`: MDX posts — **adding a file here is all it takes to publish**. The listing page, tag filter, sitemap and "new post" badge all pick it up automatically.
+- `content/blog/{en,tr}/`: MDX posts — **adding a file here is all it takes to publish**. The listing page, tag filter, static search index, feeds, sitemap and "new post" badge all pick it up automatically.
 - `messages/{en,tr}.json`: UI translations (keep the key sets in sync).
 - `i18n/`: routing, navigation helpers and request config.
 - `lib/`: blog loader, content helpers, static data, types, utilities, site config.
@@ -82,7 +86,7 @@ Focused on two outcomes: converting visitors into freelance or company conversat
 ### Next — Grow the blog audience
 
 - [x] **Improve post previews:** render cover images and add localized, branded OG images for every post.
-- [ ] **Make content discoverable:** add `BlogPosting`, `Person`, `BreadcrumbList`, and `WebSite` JSON-LD, plus RSS/Atom/JSON Feed and static search.
+- [x] **Make content discoverable:** add `BlogPosting`, `Person`, `BreadcrumbList`, and `WebSite` JSON-LD, plus RSS/Atom/JSON Feed and static search.
 - [ ] **Improve long-form reading:** enable GFM tables, linked headings, and a generated table of contents for long posts.
 - [ ] **Make publishing reliable:** validate frontmatter at build time, compute reading time automatically, and maintain a sustainable EN/TR publishing cadence.
 

@@ -82,18 +82,20 @@ Patterns:
 
 ## Components and patterns
 
-| Pattern            | Classes / file                                                                                                                |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Primary button     | `bg-accent-button hover:bg-accent-button-hover text-white rounded-full min-h-13 px-7 py-3.5 text-sm font-bold`                |
-| Secondary button   | `border border-line bg-surface/60 text-ink hover:border-cool-indigo/40 hover:text-cool-indigo rounded-full`                   |
-| Icon button        | `grid h-11 w-11 place-items-center rounded-full border border-line` (`h-10 w-10` in the mobile header)                        |
-| Card               | `.cool-card` (surface background) + `border-line rounded-[1.5rem]`                                                            |
-| Icon tile          | `.cool-icon` (indigo-tinted square, `rounded-xl`/`rounded-2xl`)                                                               |
-| Divider rule / dot | `.cool-rule`, `.cool-dot`                                                                                                     |
-| Inverted panel     | `bg-ink text-canvas rounded-[2rem]` with `panel-*` text tokens                                                                |
-| Tags               | `components/blog/PostTags.tsx` — `card` (static pills), `header` (accent-soft links), `footer` (`#tag` links)                 |
-| Post cover         | `components/blog/PostCover.tsx` — see `BLOG.md`                                                                               |
-| Icons              | `lucide-react`, sizes 14–22, always `aria-hidden="true"` when decorative; GitHub/LinkedIn come from `components/ui/Icons.tsx` |
+| Pattern            | Classes / file                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Primary button     | `bg-accent-button hover:bg-accent-button-hover text-white rounded-full min-h-13 px-7 py-3.5 text-sm font-bold`                      |
+| Secondary button   | `border border-line bg-surface/60 text-ink hover:border-cool-indigo/40 hover:text-cool-indigo rounded-full`                         |
+| Icon button        | `grid h-11 w-11 place-items-center rounded-full border border-line` (`h-10 w-10` in the mobile header)                              |
+| Card               | `.cool-card` (surface background) + `border-line rounded-[1.5rem]`                                                                  |
+| Icon tile          | `.cool-icon` (indigo-tinted square, `rounded-xl`/`rounded-2xl`)                                                                     |
+| Divider rule / dot | `.cool-rule`, `.cool-dot`                                                                                                           |
+| Inverted panel     | `bg-ink text-canvas rounded-[2rem]` with `panel-*` text tokens                                                                      |
+| Tags               | `components/blog/PostTags.tsx` — `card` (static pills), `header` (accent-soft links), `footer` (`#tag` links)                       |
+| Blog search        | `components/blog/BlogExplorer.tsx` — full-width search pill, icon-only clear button (`h-11`), live result count, existing card grid |
+| Feed links         | Blog index pills using the secondary-button treatment; RSS/Atom/JSON Feed names stay compact and locale-independent                 |
+| Post cover         | `components/blog/PostCover.tsx` — see `BLOG.md`                                                                                     |
+| Icons              | `lucide-react`, sizes 14–22, always `aria-hidden="true"` when decorative; GitHub/LinkedIn come from `components/ui/Icons.tsx`       |
 
 ## Motion
 

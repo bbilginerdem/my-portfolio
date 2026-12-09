@@ -6,10 +6,18 @@ import remarkGfm from "remark-gfm";
 import PostCover from "@/components/blog/PostCover";
 import PostTags from "@/components/blog/PostTags";
 import ShareButton from "@/components/blog/ShareButton";
+import JsonLd from "@/components/seo/JsonLd";
 import { Link } from "@/i18n/navigation";
 import { type Locale, routing } from "@/i18n/routing";
 import { getAllPosts, getPostBySlug, postExists } from "@/lib/blog";
+import { getFeedAlternateTypes } from "@/lib/feeds";
 import { SITE_OWNER, SITE_URL } from "@/lib/site";
+import {
+	createBlogPostingSchema,
+	createBreadcrumbSchema,
+	createJsonLdGraph,
+	createPersonSchema,
+} from "@/lib/structured-data";
 import { formatPostDate } from "@/lib/utils";
 
 type Props = Readonly<{
@@ -68,6 +76,7 @@ export async function generateMetadata({ params }: Props) {
 		alternates: {
 			canonical: `${SITE_URL}/${locale}${path}`,
 			languages,
+			types: getFeedAlternateTypes(locale),
 		},
 		openGraph: {
 			type: "article",
@@ -95,15 +104,29 @@ export default async function BlogPostPage({ params }: Props) {
 		notFound();
 	}
 
-	const post = await getPostBySlug(slug, locale);
-	const t = await getTranslations("Blog");
+	const [post, t, breadcrumbs] = await Promise.all([
+		getPostBySlug(slug, locale),
+		getTranslations({ locale, namespace: "Blog" }),
+		getTranslations({ locale, namespace: "Breadcrumbs" }),
+	]);
 
 	if (!post) {
 		notFound();
 	}
 
+	const structuredData = createJsonLdGraph([
+		createPersonSchema(locale),
+		createBlogPostingSchema(locale, post.metadata),
+		createBreadcrumbSchema([
+			{ name: breadcrumbs("home"), url: `${SITE_URL}/${locale}` },
+			{ name: breadcrumbs("blog"), url: `${SITE_URL}/${locale}/blog` },
+			{ name: post.metadata.title, url: `${SITE_URL}/${locale}/blog/${slug}` },
+		]),
+	]);
+
 	return (
 		<main className="relative px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
+			<JsonLd data={structuredData} />
 			<article className="mx-auto w-full max-w-4xl">
 				<div className="mx-auto mb-10 w-full max-w-3xl">
 					<Link

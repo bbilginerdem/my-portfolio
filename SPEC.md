@@ -40,6 +40,17 @@ A bilingual (English / Turkish) personal portfolio and blog for a freelance fron
 | `/robots.txt`                           | `app/robots.ts`                     | Static    | Allow all, points to sitemap                                                             |
 | 404                                     | `app/[locale]/not-found.tsx`        | —         | Localized                                                                                |
 
+### Discovery routes
+
+| Path                        | File                                    | Rendering | Notes                                                |
+| --------------------------- | --------------------------------------- | --------- | ---------------------------------------------------- |
+| `/feeds/[locale]/rss.xml`   | `app/feeds/[locale]/rss.xml/route.ts`   | SSG       | Localized RSS 2.0 feed                               |
+| `/feeds/[locale]/atom.xml`  | `app/feeds/[locale]/atom.xml/route.ts`  | SSG       | Localized Atom feed                                  |
+| `/feeds/[locale]/feed.json` | `app/feeds/[locale]/feed.json/route.ts` | SSG       | JSON Feed 1.1                                        |
+| `/search-index/[locale]`    | `app/search-index/[locale]/route.ts`    | SSG       | Weighted full-text term index for the blog search UI |
+
+Feed and search-index handlers use `generateStaticParams`, `dynamicParams = false` and `dynamic = "force-static"`; they bypass the locale middleware because their root paths are not `/en/*` or `/tr/*`.
+
 `app/[locale]/layout.tsx` is the root layout: fonts, theme script, metadata (canonical, `en`/`tr`/`x-default` alternates, OpenGraph with `/images/pp.jpg`), providers, header, footer, toaster, floating toggles.
 
 ## Data sources
@@ -65,6 +76,8 @@ A bilingual (English / Turkish) personal portfolio and blog for a freelance fron
 - **Theme**: `dark` class on `<html>`. `ThemeScript` (in `<head>`) sets it before paint from `localStorage.theme` or `prefers-color-scheme`, and renders only during SSR and hydration to avoid React's client-rendered-script warning. `ThemeContext` uses `useSyncExternalStore` and follows system changes while no preference is stored.
 - **Locale switch**: `LanguageSwitch` calls `router.replace(pathname, { locale })`; stays on the same page.
 - **Active section**: `useSectionInView` + `ActiveSectionContext`; clicks suppress scroll updates for 1 s.
+- **Blog search**: `BlogExplorer` fetches the static `/search-index/[locale]` term index, requires every query token to match, ranks title/tags/category above body text, combines with the active tag, and keeps `?q=` shareable via `history.replaceState`.
+- **Feed discovery**: every localized page advertises RSS, Atom and JSON Feed through `alternates.types`; the blog index also renders visible feed links.
 - **Navigation progress**: `NextProgressBar` starts on same-origin link clicks and completes when the route key changes; renders a `div role="progressbar"`.
 - **Mobile header**: below `lg`, language and theme toggles sit in the header next to the menu button; at `lg+` they float bottom-right.
 - **Share**: Web Share API → clipboard → manual-copy dialog (all strings localized, URL inserted with `textContent`).
@@ -74,6 +87,9 @@ A bilingual (English / Turkish) personal portfolio and blog for a freelance fron
 - Per-page `generateMetadata` with canonical URL and language alternates; post pages only list locales where the post exists.
 - Post metadata uses `seo.metaDescription` when present, else `excerpt`; OpenGraph type `article` with published/modified times.
 - OG images are generated per post (`opengraph-image.tsx`); do not add static per-post OG files.
+- JSON-LD is emitted as a graph: `Person` + `WebSite` (`SearchAction`) on the home page, `BreadcrumbList` on the blog index, and `Person` + `BlogPosting` + `BreadcrumbList` on posts. Serialize it through `serializeJsonLd` so content cannot close the script element.
+- RSS 2.0, Atom and JSON Feed 1.1 are generated statically per locale. Feed links are advertised in metadata and on the blog index.
+- The blog search index is generated statically from titles, tags, categories, excerpts and MDX bodies; no runtime search service or third-party script is used.
 - Sitemap and robots are generated; never hand-edit XML.
 
 ## Security
@@ -112,14 +128,17 @@ A change is done when all four pass and the affected pages were checked in a bro
 
 ```
 app/[locale]/            routes, root layout, loading, 404
+app/feeds/[locale]/     static RSS, Atom and JSON Feed route handlers
+app/search-index/       static per-locale full-text term index
 app/sitemap.ts, robots.ts
 components/home/         page sections (Intro, Projects/Project, About, Skills, Blogs, Contact)
-components/blog/         PostCover, PostTags, BlogTagFilter, ShareButton
+components/blog/         BlogCard, BlogExplorer, PostCover, PostTags, BlogTagFilter, ShareButton
 components/layout/       Header, Footer, ThemeScript, ThemeSwitch, LanguageSwitch, PageBackdrop
+components/seo/          JsonLd
 components/ui/           SectionHeader, MyButton, NextProgressBar, Icons
 context/                 ThemeContext, ActiveSectionContextProvider
 i18n/                    routing, navigation (Link, usePathname, useRouter), request config
-lib/                     blog loader, content helpers, static data, types, utils, site config
+lib/                     blog loader, feeds, search, structured data, content helpers, static data, types, utils, site config
 messages/                en.json, tr.json
 content/blog/{en,tr}/    MDX posts
 public/images/           portrait (pp.webp, pp.jpg for OG) and project covers

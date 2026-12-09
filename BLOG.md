@@ -11,7 +11,7 @@ How to add a post to the bilingual blog, end to end: research, writing in both l
 5. Decide on the cover: the generated cover (default) or custom artwork (§6).
 6. Run the checks in §8, look at the result in a browser, then commit and push.
 
-Adding the two `.mdx` files is all it takes to publish: the listing, tag filter, sitemap, static routes, share image and "new post" badge pick them up automatically.
+Adding the two `.mdx` files is all it takes to publish: the listing, tag filter, static search index, RSS/Atom/JSON feeds, sitemap, static routes, share image and "new post" badge pick them up automatically.
 
 ## 2. Research and sourcing standards
 
@@ -214,6 +214,7 @@ Then, with `pnpm dev`, check:
 - [ ] No horizontal scroll at 320 and 390 px (`document.documentElement.scrollWidth === clientWidth`).
 - [ ] The page's `og:image` URL returns `200 image/png`.
 - [ ] Tag links filter correctly; new tags exist in both languages.
+- [ ] The post appears in both locale feeds and can be found by a distinctive title or body term in blog search.
 - [ ] Every number, date and price matches the cited source; the Sources list is complete.
 
 Commit the two `.mdx` files (and any image) with a message that names the topic, then push.

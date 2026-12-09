@@ -19,7 +19,24 @@
 		"viewAll": "Tüm yazıları oku",
 		"expandTags": "Etiketleri genişlet",
 		"collapseTags": "Etiketleri daralt",
-		"postNotFound": "Yazı Bulunamadı"
+		"postNotFound": "Yazı Bulunamadı",
+		"searchLabel": "Yazılarda ara",
+		"searchPlaceholder": "Başlıklarda, konularda ve yazı içeriğinde ara",
+		"clearSearch": "Aramayı temizle",
+		"searchLoading": "Aranıyor…",
+		"searchError": "Arama şu anda kullanılamıyor.",
+		"searchResults": "{count, plural, =0 {Yazı bulunamadı} one {# yazı bulundu} other {# yazı bulundu}}",
+		"subscribe": "Bloga abone ol",
+		"rss": "RSS",
+		"atom": "Atom",
+		"jsonFeed": "JSON Feed",
+		"rssLabel": "RSS ile abone ol",
+		"atomLabel": "Atom ile abone ol",
+		"jsonFeedLabel": "JSON Feed ile abone ol"
+	},
+	"Breadcrumbs": {
+		"home": "Ana Sayfa",
+		"blog": "Blog"
 	},
 	"Navigation": {
 		"Projects": "Projeler",

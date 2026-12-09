@@ -19,7 +19,24 @@
 		"viewAll": "Read all posts",
 		"expandTags": "Expand tags",
 		"collapseTags": "Collapse tags",
-		"postNotFound": "Post Not Found"
+		"postNotFound": "Post Not Found",
+		"searchLabel": "Search posts",
+		"searchPlaceholder": "Search titles, topics and article text",
+		"clearSearch": "Clear search",
+		"searchLoading": "Searching…",
+		"searchError": "Search is unavailable right now.",
+		"searchResults": "{count, plural, =0 {No posts found} one {# post found} other {# posts found}}",
+		"subscribe": "Subscribe to the blog",
+		"rss": "RSS",
+		"atom": "Atom",
+		"jsonFeed": "JSON Feed",
+		"rssLabel": "Subscribe via RSS",
+		"atomLabel": "Subscribe via Atom",
+		"jsonFeedLabel": "Subscribe via JSON Feed"
+	},
+	"Breadcrumbs": {
+		"home": "Home",
+		"blog": "Blog"
 	},
 	"Navigation": {
 		"Projects": "Work",

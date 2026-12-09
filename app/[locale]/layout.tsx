@@ -19,6 +19,7 @@ import ActiveSectionContextProvider from "@/context/ActiveSectionContextProvider
 import ThemeContextProvider from "@/context/ThemeContext";
 import { routing } from "@/i18n/routing";
 import { getRecentPostsInfo } from "@/lib/content";
+import { getFeedAlternateTypes } from "@/lib/feeds";
 import { SITE_OWNER, SITE_URL } from "@/lib/site";
 
 const dmSans = DM_Sans({
@@ -54,6 +55,7 @@ export async function generateMetadata({
 				tr: "/tr",
 				"x-default": "/en",
 			},
+			types: getFeedAlternateTypes(locale),
 		},
 		openGraph: {
 			type: "website",
