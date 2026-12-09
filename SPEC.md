@@ -62,7 +62,7 @@ Feed and search-index handlers use `generateStaticParams`, `dynamicParams = fals
 | Projects         | `lib/data.ts` → `projectsData`         | Copy lives in `messages.*.Projects["<title>"]` (category, description, outcome); cover images imported statically from `public/images/*-cover.webp` |
 | Skills           | `lib/data.ts` → `skillGroups`          | Group labels in `messages.*.Skills.groups`                                                                                                          |
 | Blog posts       | `content/blog/{en,tr}/<slug>.mdx`      | Loaded by `lib/blog.ts`; see `BLOG.md`                                                                                                              |
-| Site URL / owner | `lib/site.ts`                          | `NEXT_PUBLIC_SITE_URL` (default `https://behzatbilgin.com`), `SITE_OWNER`                                                                           |
+| Site URL / owner | `lib/site.ts`                          | `NEXT_PUBLIC_SITE_URL` (default `https://www.behzatbilginerdem.com`), `SITE_OWNER`                                                                  |
 
 ### Blog loader rules (`lib/blog.ts`)
 
