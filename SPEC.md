@@ -23,7 +23,7 @@ A bilingual (English / Turkish) personal portfolio and blog for a freelance fron
 | i18n            | `next-intl` 4, locales `en` (default) and `tr`, always prefixed                                                              |
 | Content         | MDX in `content/blog/{en,tr}/`, `gray-matter` frontmatter, `next-mdx-remote/rsc`, `remark-gfm`, Shiki (`github-dark-dimmed`) |
 | UI libs         | `lucide-react`, `sonner` (toasts), `react-intersection-observer`, `clsx` + `tailwind-merge` (`cn`)                           |
-| Lint/format     | Biome 2.6.9 (pinned devDependency; config in `biome.json`)                                                                   |
+| Lint/format     | Biome 2.6.10 (pinned devDependency; config in `biome.json`)                                                                  |
 | Package manager | pnpm 12 (`packageManager` field); `pnpm-workspace.yaml` holds build allow-list, release-age exclusions and overrides         |
 | Hosting         | Vercel; `@vercel/analytics` renders only when `VERCEL=1`                                                                     |
 
