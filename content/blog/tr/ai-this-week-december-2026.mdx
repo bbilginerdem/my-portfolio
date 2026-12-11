@@ -1,0 +1,132 @@
+---
+title: "Yapay Zeka Bu Hafta Daha Ucuz, Daha Düzenlenebilir ve Daha Sabırsız Oldu"
+publishDate: "2026-12-11T22:15:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "8–11 Aralık 2026 arasında Google düzenlenebilir katman ve SVG döndüren bir görsel modeli yayınladı, Meta 1 milyon token'lık bağlamda bir ajan modelinin maliyetini kesti, transkripsiyon %37 ucuzladı ve Claude yavaş araçları beklemeyi bıraktı. Doğrulananlar, üretici iddiaları ve 15 Aralık'taki deadline'lar."
+readingTime: 8
+tags:
+  - Yapay Zeka
+  - Ajanlar
+  - Geliştirici Araçları
+  - Frontend
+category: "Teknoloji"
+seo:
+  metaDescription: "8–11 Aralık 2026 yapay zeka gelişmeleri: Nano Banana 3 SVG katmanları, Muse Ember 1.1 fiyatı, ucuzlayan transkripsiyon, async tools ve 15 Aralık deadline'ları."
+  keywords:
+    - yapay zeka haberleri Aralık 2026
+    - Nano Banana 3
+    - Muse Ember 1.1
+    - async tools
+    - model deprecations
+---
+
+# Yapay Zeka Bu Hafta Daha Ucuz, Daha Düzenlenebilir ve Daha Sabırsız Oldu
+
+Bu hafta hiçbir laboratuvar akıl yürütme tavanını yükseltmedi. Anthropic'in 8–10 Aralık sürüm notlarında yeni bir model yok, yalnızca platform özellikleri var; OpenAI tarafında ise haftanın en büyük haberi bir emeklilikti. 8–11 Aralık 2026 arasında yayınlananlar ise bir kıyaslama tablosundan daha işe yarar şeyler: düzenlenebilir katman ve SVG döndüren bir görsel modeli, uzun bağlamda selefinin maliyetinin çok altına inen bir ajan modeli, %37 ucuzlayan transkripsiyon ve ajanınızı yavaş araçlara bekletmeyi bırakan bir API.
+
+Bir de 15 Aralık'ta birikmiş deadline'lar var; ikisi çalışan bir servisi kırabilir, o yüzden onlara ayrı bir bölüm ayırdım.
+
+Aşağıdakilerin tamamı üreticilerin kendi changelog'larından, fiyat sayfalarından ve duyuru yazılarından geliyor; hepsini 11–12 Aralık'ta açıp okudum. Bir rakam üreticinin kendi ölçümüyse yazıda bunu belirtiyorum.
+
+## Nano Banana 3 piksel değil katman döndürüyor
+
+Google, `gemini-nano-banana-3` modelini 8 Aralık'ta yayınladı. Duyuru yazısı 8 Aralık tarihli ve 9 Aralık'ta güncellenmiş; Gemini API changelog'u ise genel kullanıma açılışı (general availability) 8 Aralık olarak tarihliyor. Bu bir görsel üretim ve düzenleme modeli; yalnızca ücretli katmanda var, ücretsiz katmanı yok.
+
+Arayüz geliştiren biri için ilginç olan kısım API'dan ne çıktığı:
+
+- **Katman ayrıştırma (layer decomposition):** düz bir görseli tek çağrıda 3–6 adet tam tuval raster PNG katmanına bölüyor.
+- **Nesne segmentasyonu:** tek veya birden fazla nesneyi şeffaf PNG'lere çıkarıyor.
+- **Yerel alfa şeffaflığı:** doğrudan şeffaf RGBA PNG üretip düzenliyor.
+- **Sert maske düzenleme:** düzenlemeyi ikili (binary) bir PNG maskenin beyaz bölgeleriyle sınırlıyor, maskenin dışındaki piksellere dokunmuyor.
+- **Katmanlı SVG üretimi:** düzleştirilmiş bir PNG önizlemesinin yanında, `<text>` ve `<g>` grupları içeren, kendi kendine yeten ve düzenlenebilir bir `image/svg+xml` dosyası veriyor.
+- **Doğrudan büyütme:** 2K, 4K veya 8K'ya çıkarma; ayrıca düşünme seviyeleri (`minimal`, varsayılan `medium`, `high`) ve arama tabanlı grounding.
+
+Frontend tarafında manşet SVG çıktısı. Gerçek metin düğümleri ve gruplar içeren bir SVG olarak dönen bir posteri, yeniden prompt yazmak yerine kodda yeniden biçimlendirebilir, temaya göre renklendirebilir veya canlandırabilirsiniz. Google'ın kendi ifadesiyle: metni vektör dosyasının içinde yeniden yazabilir, yeniden biçimlendirebilir ya da taşıyabilirsiniz; gölgeler kayar, etiketler eğri yüzeylere oturur.
+
+Fiyat listesini ezberlemekte fayda var, çünkü görsel modelleri genellikle megapiksel başına fiyatlanırken bu model token başına fiyatlanıyor:
+
+| Çıktı | Standart fiyat |
+| --- | --- |
+| Girdi token'ları | 1,50 dolar / 1 milyon |
+| Metin ve düşünme çıktısı | 7,50 dolar / 1 milyon |
+| Görsel çıktısı | 30,00 dolar / 1 milyon |
+| Bir adet 1K görsel | 0,0336 dolar |
+| Bir adet 2K görsel | 0,0504 dolar |
+| Bir adet 4K görsel | 0,113 dolar |
+| Bir adet 8K görsel | 0,3402 dolar |
+
+Katmanlı SVG çıktısı ayrı bir fiyat katmanına girmiyor, bu standart oranları kullanıyor. `gemini-nano-banana-2.1` açıklanmış bir kapanış tarihi olmadan kullanılabilir durumda ve üretilen her görsel Google'ın SynthID filigranını ve C2PA içerik kimlik bilgilerini taşıyor.
+
+## Muse Ember 1.1: bağlam uzadıkça ucuz kalan model
+
+Meta, Muse Ember 1.1'i 8 Aralık'ta `muse-ember-1.1` olarak yayınladı. 15 Aralık'a kadar ücretsiz; sonrasında milyon girdi token'ı başına 0,07 dolar ve milyon çıktı token'ı başına 0,35 dolar, yani Muse Ember 1.0'dan %30 ucuz. Önbellekten okunan girdi milyon başına 0,002 dolar, uzun prompt primi kaldırılmış, 1 milyon token'lık bağlam penceresi ve 512K'ya kadar çıktı var. Muse Code ve Meta Model API'da, ayrıca Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel ve Box üzerinde çalışıyor. Meta'nın yazısında indirilebilir ağırlıklardan söz edilmiyor, yani şimdilik yalnızca API.
+
+Önemli olan rakam etiket fiyatı değil. Meta, 256K token'lık bağlamda Ember 1.1'in üretilen token başına maliyetinin, Ember 1.0'ın 48K'daki maliyetiyle yaklaşık aynı olduğunu söylüyor. GPU başına ölçülen sunum hızından tahmin edilen ve Ember 1.0'ın 32K bağlamını 1× kabul eden göreli maliyet tablosu farkı gösteriyor:
+
+| Bağlam uzunluğu | Ember 1.0 girdi maliyeti | Ember 1.1 girdi maliyeti |
+| --- | --- | --- |
+| 32K | 1,0× | 0,8× |
+| 128K | 2,1× | 0,9× |
+| 256K | 3,5× | 1,0× |
+| 512K | 6,6× | 1,2× |
+| 1M | 11,9× | 1,9× |
+
+Ajan işlerinin bütün cazibesi burada: her araç sonucu ve her dosya okuması yeniden prompt'a giriyor. Meta'nın çerçevesi açıkça alt ajan (subagent) kalıbı: Muse Wonder gibi büyük bir model planlıyor, Ember hacmi taşıyor.
+
+Yetenek tarafında rakamlar Meta'nın kendi ölçümleri ve maksimum akıl yürütme çabasında: Artificial Analysis Index'te 41; Ember 1.0 için 36, Claude Haiku 5.5 için 37, GPT-6 Luna için 28. Terminal-Bench 4.1-AA'da 54,0; diğerlerinde sırasıyla 41,9, 33,3 ve 12,6. Meta'nın görev başına maliyet grafiğinde Ember 1.1 görev başına 0,077 dolara oturuyor; Claude Haiku 5.5'in 36,5'e ulaşmak için 0,411 dolara ihtiyacı var. Meta temiz bir galibiyet iddia etmiyor: FrontierCode 2.0.1-AA'da Ember 1.1 29,7 alıyor, Claude Haiku 5.5 34,9 ile önde.
+
+## Transkripsiyon %37 ucuzladı; fiyat listesi de aynı şeyi söylüyor
+
+Google, 10 Aralık'ta `gemini-3.5-transcribe` modelinin yerine geçen `gemini-transcribe-1`'i ve akış için `gemini-transcribe-live-1`'i yayınladı. Kayıt modeli 8 saate kadar ses alıyor, kelime düzeyinde zaman damgası veriyor, 15 dakikaya kadar 8 konuşmacılı diarizasyon yapıyor, 1.000 terimlik özel sözlük destekliyor ve 93 dile kadar çıkıyor.
+
+Google ücretli katmandaki fiyatın yerini aldığı modelden %37 düşük olduğunu söylüyor; fiyat sayfası bunu doğruluyor: milyon ses girdisi token'ı başına 1,25 dolar ve milyon metin çıktısı token'ı başına 7,50 dolar; harmanlanmış oran dakika başına yaklaşık 0,0032 dolar, yani saatte 0,19 dolar. Gemini 3.5 Transcribe ise 2,00 ve 12,00 dolar, dakika başına yaklaşık 0,005 dolardı. Canlı sürüm 2,50 ve 15,00 dolar, dakika başına yaklaşık 0,0064 dolar.
+
+Aynı changelog kaydı, aynı gün itibarıyla `gemini-omni-1.1-flash` isteklerini sessizce 1.2 oranlarıyla `gemini-omni-1.2-flash` modeline yönlendiriyor.
+
+## Ajanınız yavaş araçları beklemeyi bırakıyor
+
+Anthropic'in 9 Aralık kaydı haftanın en ilginç API değişikliği ve en gösterişsiz olanı. Messages API'daki async tools sayesinde uygulamanız yavaş bir araç çağrısına anında, `status` değeri `"running"` olan bir `tool_result` bloğuyla yanıt verebiliyor. Claude çalışmaya devam ediyor, sonucu hazır olduğunda siz gönderiyorsunuz. `tools` içinde bir bekleme aracı tanımlıyorsunuz; Claude'ın sonuç gelene kadar yapacak başka işi ya da söyleyecek sözü kalmadığında onu çağırıyor.
+
+Bir ajan turunun ortasında 40 saniyelik bir derlemenin beklemesini izlediyseniz çözüm bu. Kullanılabilirlik platforma ve modele göre değişiyor; Models API bunu model başına `capabilities` → `async_tools` → `supported` altında bildiriyor. Async tools ayrıca Claude Managed Agents için beta aşamasında ve oturum oluştururken `async_tools` değerini `{"type": "enabled"}` yaparak açılıyor.
+
+Aynı gün Managed Agents'taki özel araçlar için izin politikaları geldi: `auto` her çağrıyı sunucuya denetletiyor, `always_ask` her birini size onaylatıyor. Yanıtlar artık politikası olmayan özel araçlarda `always_allow` gösteriyor, bu yüzden bir sonraki `ant apply` öncesinde `ant` CLI'ını güncelleyin. 10 Aralık'ta ise API, Message Batch istekleri için OpenTelemetry span'leri yaymaya başladı; faydalı, ama büyük bir batch çok fazla span gönderebilir ve Full content ile bunlar prompt'ları ve yanıtları da içerir.
+
+## Deadline'lar
+
+11 Aralık'ta kapanan altı OpenAI modeli `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` ve `o3-pro`. Yerlerine `gpt-6.2-sol`, `gpt-6.1-terra` ve `gpt-6-luna` geliyor; iki pro modelin karşılığı ise `reasoning.mode: pro` ile `gpt-6.2-sol`.
+
+| Tarih | Ne değişiyor | Sizin için anlamı |
+| --- | --- | --- |
+| 11 Ara 2026 | OpenAI'ın GPT-5 ve o3 modelleri kapanıyor | İstekler hata dönüyor; GPT-6 ailesine geçin |
+| 15 Ara 2026 | `gemini-4-argon` istekleri `gemini-4-carbon`'a yönleniyor | Hiçbir şey kırılmıyor, ama Carbon daha fazla düşünme token'ı harcayabildiği için çıktı harcaması ve gecikme artabilir |
+| 15 Ara 2026 | `lyria-realtime-exp` kapanıyor | REST çağrıları `4xx` dönüyor, Live Music oturumları WebSocket kapanış hatalarıyla kesiliyor ve gerçek zamanlı bir karşılığı yok |
+| 15 Ara 2026 | OpenAI'ın self-serve fine-tuning API'si ve paneli kalkıyor | Yeni iş açılamıyor, sonrasında iş durumu, olaylar ve checkpoint'ler de görünmüyor |
+| 15 Ara 2026 | Muse Ember 1.1 ücretsiz dönemi bitiyor | Faturalandırma milyon token başına 0,07 ve 0,35 dolardan başlıyor |
+| 12 Oca 2027 | Gemini 4 önbellek yazımları temel girdi oranının 1,25 katı | Daha yüksek önbellek yazım faturası, 0,05× okuma indirimi için varsayılan 5 dakikalık minimum TTL ve erken çıkabileceğiniz bir opt-out |
+
+OpenAI, 11 Aralık kapanışları için 11 Haziran'dan itibaren altı aylık süre tanıdı. Fine-tuning tarafında ise tarih duyurulandan erkene çekildi: sayfa, kesim tarihinin 6 Ocak 2027'den öne alındığını söylüyor.
+
+## Bu hafta ne yapmalı
+
+- **Config'inizde emekli model kimliklerini arayın.** OpenAI'ın `GET /v1/models` uç noktası model başına isteğe bağlı bir `shutdown_date` alanı döndürüyor; yani bunu bir törenden çok zamanlanmış bir kontrole çevirebilirsiniz.
+- **Argon çağırıyorsanız 15 Aralık'tan önce bir hedef seçin.** Carbon aynı şemayı, hız limitlerini ve 4 / 20 dolarlık fiyatı koruyor; ama `gemini-4-neon` aynı 1 milyon token'lık bağlamla 3 / 15 dolar ve Google daha hızlı yanıt ile tur başına daha düşük harcama için onu işaret ediyor. Her iki durumda da `thinking_level`, `max_output_tokens` ve istemci zaman aşımı ayarlarınızı gözden geçirin.
+- **Fine-tuning işlerinizi dışa aktarın.** İş kimliklerini, eğitim olaylarını, checkpoint metriklerini ve dosya kimliklerini şimdi kaydedin. Fine-tune edilmiş modeller temel modelleri kapanana kadar çıkarım için çalışmaya devam ediyor, ama geçmiş kayboluyor.
+- **Katmanlı SVG yolunu ücretli bir anahtarla deneyin.** 2K görsel başına yaklaşık 0,05 dolar bütçeleyin ve üzerine bir şey kurmadan önce `<text>` düğümlerinin beklediğiniz gibi döndüğünü kontrol edin.
+- **Async tools'u bilerek tasarlayın.** Önce bu yola bakın — `capabilities` → `async_tools` → `supported` — çünkü bekleme aracı sözleşmesi istemcinizin araç çağrılarına nasıl yanıt vereceğini değiştiriyor.
+
+## Uyarılar
+
+- Muse Ember 1.1 bölümündeki kıyaslama rakamları Meta'nın kendi değerlendirme paketi ile 8 Aralık'ta yayınlanan Artificial Analysis sonuçlarından oluşuyor. Yeniden çalıştırmadım.
+- "En hassas görsel modeli" ve "görev başına yaklaşık yarı maliyet" gibi iddialar Google'ın ve Meta'nın. Fiyatlar, tarihler, limitler ve yönlendirme kuralları üreticilerin changelog'larından ve fiyat sayfalarından geliyor.
+- Kontrol ettiğim sayfalarda 12 Aralık'ta yayınlanmış bir şey yok; en yeni kayıt Google'ın 11 Aralık tarihli önbellek duyurusu.
+- Özelliklerin kullanılabilirliği ürüne göre değişiyor: Google'ın duyuru yazısı, Nano Banana 3 özelliklerinin Gemini uygulaması, Flow ve API arasında farklılık gösterdiğini söylüyor.
+- Async tools her platformda ve her modelde yok.
+
+## Kaynaklar
+
+- [Nano Banana 3 brings precise creative control to your images — Google, 8 Aralık 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+- [Gemini API release notes — Google](https://aistudio.google.com/docs/changelog)
+- [Gemini Developer API pricing — Google](https://aistudio.google.com/docs/pricing)
+- [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier — Meta, 8 Aralık 2026](https://research.meta.ai/blog/muse-ember-1-1)
+- [API deprecations — OpenAI](https://developers.openai.com/api/docs/deprecations)
+- [Claude Platform release notes — Anthropic](https://platform.claude.com/docs/en/release-notes/overview)

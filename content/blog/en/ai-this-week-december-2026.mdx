@@ -1,0 +1,132 @@
+---
+title: "AI Got Cheaper, More Editable and Less Patient This Week"
+publishDate: "2026-12-11T22:15:00Z"
+author: "Behzat Bilgin Erdem"
+excerpt: "Between 8 and 11 December 2026, Google shipped an image model that returns editable layers and SVG, Meta cut what a 1M-context agent model costs at long context, transcription got 37% cheaper, and Claude stopped waiting for slow tools. Here is what is verified, what is a vendor claim, and which deadlines can break a running service."
+readingTime: 9
+tags:
+  - AI
+  - Agents
+  - Developer Tools
+  - Frontend
+category: "Technology"
+seo:
+  metaDescription: "Verified AI changes from 8–11 December 2026: Nano Banana 3 SVG layers, Muse Ember 1.1 pricing, cheaper transcription, async tools, and the 15 December deadlines."
+  keywords:
+    - AI news December 2026
+    - Nano Banana 3
+    - Muse Ember 1.1
+    - async tools
+    - model deprecations
+---
+
+# AI Got Cheaper, More Editable and Less Patient This Week
+
+No lab raised the reasoning ceiling this week. Anthropic's release notes for 8–10 December list platform features and no new model, and OpenAI's biggest news was a retirement. What did land, between 8 and 11 December 2026, is more useful than a benchmark chart: an image model that hands back editable layers and SVG, an agent model that costs a fraction of its predecessor at long context, transcription that is 37% cheaper, and an API that stops making your agent wait for slow tools.
+
+There is also a pile of deadlines on 15 December, two of which can break a running service, so they get their own section.
+
+Everything below comes from the vendors' own changelogs, pricing pages and launch posts, which I opened on 11–12 December. Where a number is a vendor's own measurement, the post says so.
+
+## Nano Banana 3 hands back layers, not just pixels
+
+Google released `gemini-nano-banana-3` on 8 December. The launch post is dated the 8th and was updated on the 9th, and the Gemini API changelog dates general availability to the 8th. It is an image generation and editing model, on the paid tier only, with no free tier.
+
+The interesting part for anyone who builds interfaces is what comes out of the API:
+
+- **Layer decomposition:** split a flat image into 3 to 6 full-canvas raster PNG layers in one call.
+- **Object segmentation:** pull single or multiple objects onto transparent PNGs.
+- **Native alpha transparency:** generate and edit transparent RGBA PNGs directly.
+- **Hard mask editing:** constrain an edit to the white regions of a binary PNG mask and leave every unmasked pixel untouched.
+- **Layered SVG generation:** get a self-contained, editable `image/svg+xml` file, with `<text>` and `<g>` groups, alongside a flattened PNG preview.
+- **Direct upsampling:** upscale an existing image to 2K, 4K or 8K while preserving composition, plus thinking levels (`minimal`, default `medium`, `high`) and search grounding.
+
+The SVG one is the headline for a frontend developer. A generated poster that comes back as SVG with real text nodes and groups is something you can restyle, re-theme or animate in code instead of re-prompting. Google's own description: rewrite, restyle or reposition copy inside the vector file, with shadows that shift and labels that conform to curved surfaces.
+
+The price list is worth memorising, because image models are usually priced per megapixel and this one is priced per token:
+
+| Output | Standard price |
+| --- | --- |
+| Input tokens | $1.50 per 1M |
+| Text and thinking output | $7.50 per 1M |
+| Image output | $30.00 per 1M |
+| One 1K image | $0.0336 |
+| One 2K image | $0.0504 |
+| One 4K image | $0.113 |
+| One 8K image | $0.3402 |
+
+Layered SVG output shares those standard rates instead of getting a tier of its own. `gemini-nano-banana-2.1` stays available with no announced shutdown date, and every image carries Google's SynthID watermark and C2PA content credentials.
+
+## Muse Ember 1.1: the cheap model that stays cheap with context
+
+Meta released Muse Ember 1.1 on 8 December as `muse-ember-1.1`. It is free until 15 December, then $0.07 per million input tokens and $0.35 per million output tokens, 30% below Muse Ember 1.0, with cached input at $0.002 per million, no long-prompt premium, a 1M-token context window and up to 512K output tokens. It runs on Muse Code and the Meta Model API, plus Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box. Meta's post does not mention downloadable weights, so treat it as API-only.
+
+The number that matters is not the sticker price. Meta says that at 256K tokens of context, Ember 1.1 costs about as much per generated token as Ember 1.0 did at 48K. Its published relative-cost table, estimated from measured serving throughput per GPU with Ember 1.0 at 32K context as 1×, shows the gap:
+
+| Context length | Ember 1.0 input cost | Ember 1.1 input cost |
+| --- | --- | --- |
+| 32K | 1.0× | 0.8× |
+| 128K | 2.1× | 0.9× |
+| 256K | 3.5× | 1.0× |
+| 512K | 6.6× | 1.2× |
+| 1M | 11.9× | 1.9× |
+
+That is the whole pitch for agent work, where every tool result and every file read goes back into the prompt. Meta's framing is explicitly the subagent pattern: a larger model such as Muse Wonder plans, Ember handles the volume.
+
+On capability, the numbers are Meta's own at maximum reasoning effort: 41 on the Artificial Analysis Index against 36 for Ember 1.0, 37 for Claude Haiku 5.5 and 28 for GPT-6 Luna, and 54.0 on Terminal-Bench 4.1-AA against 41.9, 33.3 and 12.6. On Meta's cost-per-task chart, Ember 1.1 lands at $0.077 per task, while Claude Haiku 5.5 needs $0.411 to reach 36.5. Meta is not claiming a clean sweep: on FrontierCode 2.0.1-AA, Ember 1.1 scores 29.7 and Claude Haiku 5.5 wins with 34.9.
+
+## Transcription got 37% cheaper, and the price list agrees
+
+On 10 December Google released `gemini-transcribe-1`, a drop-in upgrade from `gemini-3.5-transcribe`, and `gemini-transcribe-live-1` for streaming. The batch model takes up to 8 hours of audio, gives word-level timestamps, does 8-speaker diarization for up to 15 minutes, supports a 1,000-term custom vocabulary and covers up to 93 languages.
+
+Google says paid-tier pricing is 37% lower than the model it replaces, and the pricing page backs it: $1.25 per million audio input tokens and $7.50 per million text output tokens, a blended rate of about $0.0032 per minute, or $0.19 per hour, against $2.00 and $12.00, about $0.005 per minute, for Gemini 3.5 Transcribe. The live version is $2.50 and $15.00, roughly $0.0064 per minute.
+
+The same changelog entry quietly rerouted `gemini-omni-1.1-flash` requests to `gemini-omni-1.2-flash` at the 1.2 rates, effective the same day.
+
+## Your agent stops waiting for slow tools
+
+Anthropic's 9 December entry is the most interesting API change of the week and the least flashy. Async tools on the Messages API let your application answer a slow tool call immediately with a `tool_result` block whose `status` is `"running"`. Claude keeps working, and you send the result when it is ready. You declare a wait tool in `tools`, and Claude calls it when it has nothing else to do until a result arrives.
+
+If you have ever watched a 40-second build sit in the middle of an agent turn, this is the fix. Availability varies by platform and model, and the Models API reports it per model under `capabilities` → `async_tools` → `supported`. Async tools are also in beta for Claude Managed Agents, enabled by setting `async_tools` to `{"type": "enabled"}` when you create a session.
+
+The same day brought permission policies for custom tools in Managed Agents: `auto` lets the server check each call, `always_ask` makes you approve each one. Responses now show `always_allow` on custom tools that have no policy, so update the `ant` CLI before your next `ant apply`. On 10 December the API started emitting OpenTelemetry spans for Message Batch requests, which is useful, but a large batch can send many spans, and with Full content they include prompts and replies.
+
+## The deadlines
+
+The six OpenAI models that went dark on 11 December are `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3` and `o3-pro`. The replacements are `gpt-6.2-sol`, `gpt-6.1-terra` and `gpt-6-luna`, with `gpt-6.2-sol` in `reasoning.mode: pro` standing in for the two pro models.
+
+| Date | What changes | What it means for you |
+| --- | --- | --- |
+| 11 Dec 2026 | OpenAI's GPT-5 and o3 models shut down | Requests fail; move to the GPT-6 family |
+| 15 Dec 2026 | `gemini-4-argon` routes to `gemini-4-carbon` | Nothing breaks, but Carbon can spend more thinking tokens, so output spend and latency can rise |
+| 15 Dec 2026 | `lyria-realtime-exp` shuts down | REST calls return `4xx`, Live Music sessions fail with WebSocket close errors, and there is no real-time replacement |
+| 15 Dec 2026 | OpenAI's self-serve fine-tuning API and dashboard go away | No new jobs, and no job status, events or checkpoints afterwards |
+| 15 Dec 2026 | Muse Ember 1.1 free period ends | Billing starts at $0.07 and $0.35 per million tokens |
+| 12 Jan 2027 | Gemini 4 cache writes cost 1.25× the base input rate | Higher cache-write bills, a default 5-minute minimum TTL for the 0.05× read discount, and an opt-out you can take early |
+
+OpenAI gave six months' notice for the 11 December shutdowns, from 11 June. The fine-tuning cutoff moved earlier than announced: the page says the date moved up from 6 January 2027.
+
+## What to do this week
+
+- **Search your config for retired model ids.** OpenAI's `GET /v1/models` returns an optional `shutdown_date` per model, so this can be a scheduled check instead of a ritual.
+- **If you call Argon, pick a destination before 15 December.** Carbon keeps the same schema, rate limits and $4 / $20 price, but `gemini-4-neon` is $3 / $15 with the same 1M context, and Google points at it for faster responses and lower per-turn spend. Review `thinking_level`, `max_output_tokens` and your client timeouts either way.
+- **Export your fine-tuning jobs.** Save job ids, training events, checkpoint metrics and file ids now. Fine-tuned models keep serving inference until their base model shuts down, but the history goes away.
+- **Try the layered SVG path on a paid key.** Budget about $0.05 per 2K image, and check that the `<text>` nodes come back the way your pipeline expects before you build on it.
+- **Design around async tools deliberately.** Check that path first — `capabilities` → `async_tools` → `supported` — because the wait-tool contract changes how your client answers tool calls.
+
+## Caveats
+
+- The benchmark numbers in the Muse Ember 1.1 section are Meta's own evaluation suite plus Artificial Analysis results as published on 8 December. I did not re-run them.
+- Claims such as "most precise image model" and "about half the cost per task" are Google's and Meta's. Prices, dates, limits and deprecation routes come from the vendors' changelogs and pricing pages.
+- Nothing shipped on 12 December itself on the pages I checked; the newest entry is Google's 11 December caching notice.
+- Feature availability varies by product: Google's launch post says Nano Banana 3 features differ across the Gemini app, Flow and the API.
+- Async tools are not available on every platform and model.
+
+## Sources
+
+- [Nano Banana 3 brings precise creative control to your images — Google, 8 December 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+- [Gemini API release notes — Google](https://aistudio.google.com/docs/changelog)
+- [Gemini Developer API pricing — Google](https://aistudio.google.com/docs/pricing)
+- [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier — Meta, 8 December 2026](https://research.meta.ai/blog/muse-ember-1-1)
+- [API deprecations — OpenAI](https://developers.openai.com/api/docs/deprecations)
+- [Claude Platform release notes — Anthropic](https://platform.claude.com/docs/en/release-notes/overview)
