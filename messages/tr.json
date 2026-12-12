@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"title": "Behzat Bilgin Erdem — Frontend & Ürün Geliştiricisi",
-		"description": "React, Next.js ve TypeScript ile hızlı, erişilebilir ve özenli web ürünleri geliştiren, 5+ yıllık deneyime sahip frontend geliştirici."
+		"title": "Behzat Bilgin Erdem — Ürün Mühendisi",
+		"description": "React, Next.js ve TypeScript ile hızlı, erişilebilir ve özenli web ürünleri geliştiren, 7+ yıllık deneyime sahip ürün mühendisi."
 	},
 	"Blog": {
 		"title": "Saha Notları",
@@ -74,14 +74,14 @@
 	},
 	"Intro": {
 		"availability": "Freelance ve tam zamanlı işlere açığım",
-		"role": "Frontend & ürün geliştirici",
+		"role": "Ürün mühendisi",
 		"location": "Ankara, Türkiye · Uzaktan çalışmaya uygun",
 		"headlineLead": "İyi çalışan, iyi hissettiren",
 		"headlineAccent": "web ürünleri geliştiriyorum.",
-		"description": "Ben Bilgin. 5+ yıllık deneyimimle yapay zeka panellerinden Web3 platformlarına kadar karmaşık fikirleri sade, responsive ve bakımı kolay arayüzlere dönüştürüyorum.",
+		"description": "Ben Bilgin. 7+ yıllık deneyimimle yapay zeka panellerinden Web3 platformlarına kadar karmaşık fikirleri sade, responsive ve bakımı kolay arayüzlere dönüştürüyorum.",
 		"contactBtn": "Projeye başlayalım",
 		"workBtn": "Projelerimi keşfet",
-		"experience": "5+ yıl",
+		"experience": "7+ yıl",
 		"experienceLabel": "web deneyimi",
 		"portraitAlt": "Behzat Bilgin Erdem",
 		"linkedinLabel": "LinkedIn profilimi görüntüle",
@@ -126,7 +126,7 @@
 		"present": "Bugün",
 		"proof": {
 			"years": {
-				"value": "5+",
+				"value": "7+",
 				"label": "Yıllık deneyim"
 			},
 			"builds": {

@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"title": "Behzat Bilgin Erdem — Frontend & Product Developer",
-		"description": "Frontend developer with 5+ years of experience building fast, accessible, and thoughtful web products with React, Next.js, and TypeScript."
+		"title": "Behzat Bilgin Erdem — Product Engineer",
+		"description": "Product engineer with 7+ years of experience building fast, accessible, and thoughtful web products with React, Next.js, and TypeScript."
 	},
 	"Blog": {
 		"title": "Field Notes",
@@ -74,14 +74,14 @@
 	},
 	"Intro": {
 		"availability": "Available for freelance & full-time",
-		"role": "Frontend & product developer",
+		"role": "Product engineer",
 		"location": "Ankara, Turkey · Remote-first",
 		"headlineLead": "I build web products",
 		"headlineAccent": "that feel as good as they work.",
-		"description": "I'm Bilgin, a frontend developer with 5+ years turning complex ideas into clear, responsive interfaces — from AI dashboards to Web3 platforms.",
+		"description": "I'm Bilgin, a product engineer with 7+ years turning complex ideas into clear, responsive interfaces — from AI dashboards to Web3 platforms.",
 		"contactBtn": "Start a project",
 		"workBtn": "See my work",
-		"experience": "5+ years",
+		"experience": "7+ years",
 		"experienceLabel": "building for the web",
 		"portraitAlt": "Behzat Bilgin Erdem",
 		"linkedinLabel": "View my LinkedIn profile",
@@ -126,7 +126,7 @@
 		"present": "Present",
 		"proof": {
 			"years": {
-				"value": "5+",
+				"value": "7+",
 				"label": "Years building"
 			},
 			"builds": {

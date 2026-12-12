@@ -4,7 +4,7 @@ What this site is, how it is built, and the rules that keep it working. Pair wit
 
 ## Product
 
-A bilingual (English / Turkish) personal portfolio and blog for a freelance frontend and product developer.
+A bilingual (English / Turkish) personal portfolio and blog for a freelance product engineer.
 
 **Goals, in priority order**
 
