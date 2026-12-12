@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Behzat Bilgin Erdem — Product Engineer",
-		"description": "Product engineer with 7+ years of experience building fast, accessible, and thoughtful web products with React, Next.js, and TypeScript."
+		"description": "Product engineer with 7+ years of experience building fast, accessible, and thoughtful software — web apps, mobile, browser extensions, and secure systems."
 	},
 	"Blog": {
 		"title": "Field Notes",
@@ -73,16 +73,17 @@
 		"backHome": "Go back home"
 	},
 	"Intro": {
-		"availability": "Available for freelance & full-time",
+		"availability": "Open to select projects",
 		"role": "Product engineer",
-		"location": "Ankara, Turkey · Remote-first",
-		"headlineLead": "I build web products",
-		"headlineAccent": "that feel as good as they work.",
-		"description": "I'm Bilgin, a product engineer with 7+ years turning complex ideas into clear, responsive interfaces — from AI dashboards to Web3 platforms.",
+		"location": "Ankara · Remote-first",
+		"headlineLead": "I build software",
+		"headlineAccent": "that feels as good as it works.",
+		"description": "I'm Bilgin, a product engineer with 7+ years turning complex ideas into software people rely on — web apps, mobile, browser extensions, and security-hardened platforms.",
 		"contactBtn": "Start a project",
 		"workBtn": "See my work",
 		"experience": "7+ years",
-		"experienceLabel": "building for the web",
+		"experienceLabel": "shipping software",
+		"techStrip": "Software / Mobile / Extensions / Security / AI",
 		"portraitAlt": "Behzat Bilgin Erdem",
 		"linkedinLabel": "View my LinkedIn profile",
 		"githubLabel": "View my GitHub profile",
@@ -153,6 +154,11 @@
 				"title": "MVPs & integrations",
 				"description": "Taking ideas from prototype to working product, with authentication, APIs, and data flows connected.",
 				"deliverables": "Scope · authentication · APIs · data model · deployment"
+			},
+			"security": {
+				"title": "Extensions & security",
+				"description": "Browser extensions and security work: hardening applications, reviewing code for vulnerabilities, and protecting auth and data flows.",
+				"deliverables": "Browser extensions · security review · hardening · auth & data protection"
 			}
 		},
 		"experiences": {
@@ -184,6 +190,8 @@
 			"frontend": "Frontend",
 			"mobile": "Mobile",
 			"backend": "Backend & data",
+			"extensions": "Extensions",
+			"security": "Security",
 			"workflow": "Workflow"
 		}
 	},

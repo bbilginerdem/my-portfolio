@@ -1,6 +1,6 @@
 "use client";
 
-import { Code2, Database, Smartphone, Wrench } from "lucide-react";
+import { Code2, Database, Puzzle, ShieldCheck, Smartphone, Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { skillGroups } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
@@ -10,6 +10,8 @@ const groupIcons = {
 	frontend: Code2,
 	mobile: Smartphone,
 	backend: Database,
+	extensions: Puzzle,
+	security: ShieldCheck,
 	workflow: Wrench,
 };
 
@@ -29,7 +31,7 @@ function Skills() {
 				{t("title")}
 			</SectionHeading>
 
-			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+			<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{skillGroups.map((group, index) => {
 					const Icon = groupIcons[group.key];
 					return (

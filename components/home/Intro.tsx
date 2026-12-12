@@ -137,9 +137,14 @@ function Intro() {
 
 			<div className="border-line mt-16 flex flex-wrap items-center justify-between gap-5 border-t pt-6 sm:mt-20">
 				<p className="text-muted text-[0.7rem] font-bold tracking-[0.16em] uppercase">
-					React <span className="text-cool-indigo mx-2">/</span> Next.js{" "}
-					<span className="text-cool-indigo mx-2">/</span> TypeScript{" "}
-					<span className="text-cool-indigo mx-2">/</span> React Native
+					{t("techStrip")
+						.split("/")
+						.map((item, index) => (
+							<span key={item.trim()}>
+								{index > 0 && <span className="text-cool-indigo mx-2">/</span>}
+								{item.trim()}
+							</span>
+						))}
 				</p>
 				<a
 					href="#projects"

@@ -75,6 +75,14 @@ export const skillGroups = [
 		skills: ["Node.js", "Prisma", "PostgreSQL", "MongoDB", "GraphQL"],
 	},
 	{
+		key: "extensions",
+		skills: ["Chrome MV3", "WebExtensions API", "WXT"],
+	},
+	{
+		key: "security",
+		skills: ["OWASP Top 10", "CSP", "OAuth 2.0", "Threat modeling"],
+	},
+	{
 		key: "workflow",
 		skills: ["Git", "Vite", "Python", "PWA"],
 	},

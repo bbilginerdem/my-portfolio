@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Behzat Bilgin Erdem — Ürün Mühendisi",
-		"description": "React, Next.js ve TypeScript ile hızlı, erişilebilir ve özenli web ürünleri geliştiren, 7+ yıllık deneyime sahip ürün mühendisi."
+		"description": "7+ yıllık deneyime sahip ürün mühendisi: hızlı, erişilebilir ve özenli yazılımlar — web uygulamaları, mobil, tarayıcı eklentileri ve güvenli sistemler."
 	},
 	"Blog": {
 		"title": "Saha Notları",
@@ -73,16 +73,17 @@
 		"backHome": "Ana sayfaya dön"
 	},
 	"Intro": {
-		"availability": "Freelance ve tam zamanlı işlere açığım",
+		"availability": "Seçili projelere açık",
 		"role": "Ürün mühendisi",
-		"location": "Ankara, Türkiye · Uzaktan çalışmaya uygun",
+		"location": "Ankara · Uzaktan çalışıyorum",
 		"headlineLead": "İyi çalışan, iyi hissettiren",
-		"headlineAccent": "web ürünleri geliştiriyorum.",
-		"description": "Ben Bilgin. 7+ yıllık deneyimimle yapay zeka panellerinden Web3 platformlarına kadar karmaşık fikirleri sade, responsive ve bakımı kolay arayüzlere dönüştürüyorum.",
+		"headlineAccent": "yazılımlar geliştiriyorum.",
+		"description": "Ben Bilgin. 7+ yıllık deneyimimle karmaşık fikirleri insanların güvendiği yazılımlara dönüştürüyorum — web uygulamaları, mobil, tarayıcı eklentileri ve güvenliği sıkı platformlar.",
 		"contactBtn": "Projeye başlayalım",
 		"workBtn": "Projelerimi keşfet",
 		"experience": "7+ yıl",
-		"experienceLabel": "web deneyimi",
+		"experienceLabel": "yazılım deneyimi",
+		"techStrip": "Yazılım / Mobil / Eklentiler / Güvenlik / Yapay zeka",
 		"portraitAlt": "Behzat Bilgin Erdem",
 		"linkedinLabel": "LinkedIn profilimi görüntüle",
 		"githubLabel": "GitHub profilimi görüntüle",
@@ -153,6 +154,11 @@
 				"title": "MVP ve entegrasyonlar",
 				"description": "Fikirleri çalışan ürünlere dönüştürüyor; kimlik doğrulama, API ve veri akışlarını sorunsuz birleştiriyorum.",
 				"deliverables": "Kapsam · kimlik doğrulama · API · veri modeli · yayına alma"
+			},
+			"security": {
+				"title": "Eklentiler ve güvenlik",
+				"description": "Tarayıcı eklentileri ve güvenlik işleri: uygulamaları sertleştirme, kodda açık arama, kimlik doğrulama ve veri akışlarını koruma.",
+				"deliverables": "Tarayıcı eklentileri · güvenlik incelemesi · sertleştirme · kimlik ve veri koruma"
 			}
 		},
 		"experiences": {
@@ -184,6 +190,8 @@
 			"frontend": "Frontend",
 			"mobile": "Mobil",
 			"backend": "Backend & veri",
+			"extensions": "Eklentiler",
+			"security": "Güvenlik",
 			"workflow": "İş akışı"
 		}
 	},

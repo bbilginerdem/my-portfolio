@@ -1,6 +1,6 @@
 "use client";
 
-import { Blocks, Globe2, MapPin, Rocket } from "lucide-react";
+import { Blocks, Globe2, MapPin, Rocket, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useSectionInView } from "@/lib/hooks";
 import SectionHeading from "../ui/SectionHeader";
@@ -9,6 +9,7 @@ const services = [
 	{ key: "product", icon: Blocks },
 	{ key: "websites", icon: Globe2 },
 	{ key: "mvp", icon: Rocket },
+	{ key: "security", icon: ShieldCheck },
 ] as const;
 
 const experiences = ["first", "fullstack", "freelance"] as const;

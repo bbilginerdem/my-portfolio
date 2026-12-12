@@ -71,7 +71,7 @@ Patterns:
 | `sm` 640  | More padding, header shows name + role, rounded-full header                                                            |
 | `md` 768  | Project grid goes 2-up                                                                                                 |
 | `lg` 1024 | Desktop nav and "Start a project" appear; theme/language toggles move from the header to floating buttons bottom-right |
-| `xl` 1280 | Skills grid goes 4-up                                                                                                  |
+| `xl` 1280 | Skills grid goes 3-up                                                                                                  |
 
 ## Shape and depth
 
